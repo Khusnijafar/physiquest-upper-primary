@@ -1,0 +1,262 @@
+import React, { useState } from 'react';
+import { LangMode } from '../../types/curriculum';
+import { Bi } from '../CollageDecor';
+
+interface EnergySpaceLabProps {
+  lang: LangMode;
+  onInteract?: () => void;
+}
+
+const ENERGY_CHAINS = [
+  { id: 'solar', emoji: '☀️', device: { en: 'Solar Panel', id: 'Panel Surya' }, input: { en: 'Light (Solar) Energy', id: 'Energi Cahaya Matahari' }, output: { en: 'Electrical Energy', id: 'Energi Listrik' }, renewable: true },
+  { id: 'wind', emoji: '🌬️', device: { en: 'Wind Turbine', id: 'Turbin Angin' }, input: { en: 'Kinetic Energy (Wind)', id: 'Energi Gerak Angin' }, output: { en: 'Electrical Energy', id: 'Energi Listrik' }, renewable: true },
+  { id: 'torch', emoji: '🔦', device: { en: 'Flashlight', id: 'Senter Baterai' }, input: { en: 'Chemical Energy (Cell)', id: 'Energi Kimia Baterai' }, output: { en: 'Light + Heat Energy', id: 'Energi Cahaya + Panas' }, renewable: false },
+  { id: 'fan', emoji: '🌀', device: { en: 'Electric Fan', id: 'Kipas Angin' }, input: { en: 'Electrical Energy', id: 'Energi Listrik' }, output: { en: 'Kinetic (Spin) + Sound', id: 'Energi Gerak + Bunyi' }, renewable: false },
+  { id: 'bike', emoji: '🚲', device: { en: 'Cycling Kid', id: 'Bersepeda' }, input: { en: 'Chemical Energy (Food)', id: 'Energi Kimia Makanan' }, output: { en: 'Kinetic + Body Heat', id: 'Energi Gerak + Panas Tubuh' }, renewable: true },
+  { id: 'campfire', emoji: '🔥', device: { en: 'Campfire', id: 'Api Unggun' }, input: { en: 'Chemical Energy (Wood)', id: 'Energi Kimia Kayu' }, output: { en: 'Thermal (Heat) + Light', id: 'Energi Panas + Cahaya' }, renewable: false },
+];
+
+const SEASONS = [
+  { idx: 0, month: { en: 'June (Solstice)', id: 'Juni' }, x: 540, y: 115, north: { en: 'Summer ☀️', id: 'Musim Panas ☀️' }, south: { en: 'Winter ❄️', id: 'Musim Dingin ❄️' }, indo: { en: 'Dry Season (Kemarau) 🌴', id: 'Musim Kemarau 🌴' } },
+  { idx: 1, month: { en: 'September (Equinox)', id: 'September' }, x: 350, y: 38, north: { en: 'Autumn 🍂', id: 'Musim Gugur 🍂' }, south: { en: 'Spring 🌸', id: 'Musim Semi 🌸' }, indo: { en: 'Transition / Pancaroba 🌤️', id: 'Peralihan / Pancaroba 🌤️' } },
+  { idx: 2, month: { en: 'December (Solstice)', id: 'Desember' }, x: 160, y: 115, north: { en: 'Winter ❄️', id: 'Musim Dingin ❄️' }, south: { en: 'Summer ☀️', id: 'Musim Panas ☀️' }, indo: { en: 'Rainy Season (Hujan) 🌧️', id: 'Musim Hujan 🌧️' } },
+  { idx: 3, month: { en: 'March (Equinox)', id: 'Maret' }, x: 350, y: 192, north: { en: 'Spring 🌸', id: 'Musim Semi 🌸' }, south: { en: 'Autumn 🍂', id: 'Musim Gugur 🍂' }, indo: { en: 'Transition / Pancaroba 🌦️', id: 'Peralihan / Pancaroba 🌦️' } },
+];
+
+export const EnergySpaceLab: React.FC<EnergySpaceLabProps> = ({ lang, onInteract }) => {
+  const [subTab, setSubTab] = useState<'energy' | 'heat' | 'space'>('energy');
+  const [selectedChain, setSelectedChain] = useState('solar');
+  const [heatMode, setHeatMode] = useState<'conduction' | 'convection' | 'radiation'>('conduction');
+  const [seasonIdx, setSeasonIdx] = useState(0);
+
+  const chain = ENERGY_CHAINS.find((c) => c.id === selectedChain) || ENERGY_CHAINS[0];
+  const season = SEASONS[seasonIdx];
+
+  return (
+    <div className="scrapbook-card rounded-2xl p-5 bg-[#FFFDF7] space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span className="inline-block px-3 py-1 rounded-full text-xs font-fun font-bold bg-[#E3ECFA] text-[#1D3E63] border border-[#224E7A]">
+            🪐 <Bi inline lang={lang} text={{ en: '3-in-1 Energy, Heat & Space Simulator', id: 'Simulator Energi, Kalor & Tata Surya 3-in-1' }} />
+          </span>
+          <h3 className="text-xl font-editorial font-bold mt-1.5">
+            <Bi lang={lang} text={{ en: 'Transform Energy, Trace Heat & Orbit the Sun!', id: 'Ubah Energi, Lacak Kalor & Mengorbit Matahari!' }} />
+          </h3>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {[
+            { id: 'energy', label: { en: '⚡ Energy Chain', id: '⚡ Energi' } },
+            { id: 'heat', label: { en: '🔥 Heat Transfer', id: '🔥 Kalor' } },
+            { id: 'space', label: { en: '🌍 Earth Orbit', id: '🌍 Orbit Bumi' } },
+          ].map((t) => (
+            <button
+              key={t.id}
+              onClick={() => { setSubTab(t.id as 'energy' | 'heat' | 'space'); onInteract?.(); }}
+              className={`px-3.5 py-2 rounded-xl font-fun font-bold text-sm border-2 border-[#2A343D] cursor-pointer ${
+                subTab === t.id ? 'bg-[#224E7A] text-white shadow-[3px_3px_0px_#1F2933]' : 'bg-white hover:bg-[#E3ECFA]'
+              }`}
+            >
+              {lang === 'id' ? t.label.id : t.label.en}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* SUBTAB 1: ENERGY TRANSFORMATION */}
+      {subTab === 'energy' && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+            {ENERGY_CHAINS.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => { setSelectedChain(c.id); onInteract?.(); }}
+                className={`p-3 rounded-xl border-2 border-[#2A343D] text-center cursor-pointer transition ${
+                  selectedChain === c.id ? 'bg-[#F7CB3D] shadow-[3px_3px_0px_#1F2933] -translate-y-0.5' : 'bg-white hover:bg-[#FFF8D6]'
+                }`}
+              >
+                <div className="text-2xl">{c.emoji}</div>
+                <div className="font-fun font-bold text-xs mt-1">{lang === 'id' ? c.device.id : c.device.en}</div>
+              </button>
+            ))}
+          </div>
+
+          <div className="rounded-2xl border-2 border-[#2A343D] bg-[#FAF5E8] p-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
+              <div className="rounded-xl bg-[#FFF0DB] border-2 border-[#EE7B24] p-4">
+                <div className="text-xs font-fun font-bold uppercase text-[#B84710]">1. Input Energy / Masukan</div>
+                <div className="font-editorial font-bold text-lg mt-1">
+                  <Bi lang={lang} text={chain.input} />
+                </div>
+              </div>
+              <div className="flex flex-col items-center">
+                <div className="text-5xl animate-bounce">{chain.emoji}</div>
+                <div className="font-fun font-bold text-sm mt-1">➜ Transforms via {lang === 'id' ? chain.device.id : chain.device.en} ➜</div>
+              </div>
+              <div className="rounded-xl bg-[#E5F6DF] border-2 border-[#3A7D34] p-4">
+                <div className="text-xs font-fun font-bold uppercase text-[#225824]">2. Output Energy / Keluaran</div>
+                <div className="font-editorial font-bold text-lg mt-1">
+                  <Bi lang={lang} text={chain.output} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* SUBTAB 2: HEAT TRANSFER */}
+      {subTab === 'heat' && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-3 gap-2">
+            {([
+              { id: 'conduction', emoji: '🥄', en: 'Conduction (Solid)', idL: 'Konduksi (Padat)' },
+              { id: 'convection', emoji: '🍲', en: 'Convection (Fluid)', idL: 'Konveksi (Cair/Gas)' },
+              { id: 'radiation', emoji: '☀️', en: 'Radiation (Waves)', idL: 'Radiasi (Pancaran)' },
+            ] as const).map((h) => (
+              <button
+                key={h.id}
+                onClick={() => { setHeatMode(h.id); onInteract?.(); }}
+                className={`p-3 rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#2A343D] cursor-pointer ${
+                  heatMode === h.id ? 'bg-[#EE7B24] text-white shadow-[3px_3px_0px_#1F2933]' : 'bg-white hover:bg-[#FFF0DB]'
+                }`}
+              >
+                {h.emoji} {lang === 'id' ? h.idL : h.en}
+              </button>
+            ))}
+          </div>
+
+          <div className="rounded-2xl border-2 border-[#2A343D] bg-[#1A2433] p-4 text-white">
+            <svg viewBox="0 0 700 200" className="w-full h-auto select-none">
+              {/* Stove Flames */}
+              <path d="M 270 185 Q 290 140 310 175 Q 335 125 355 175 Q 380 140 400 185 Z" fill="#F97316" />
+              <path d="M 295 185 Q 320 150 340 180 Q 360 150 380 185 Z" fill="#FACC15" />
+
+              {/* Pot */}
+              <rect x="260" y="70" width="160" height="82" rx="10" fill="#64748B" stroke="#E2E8F0" strokeWidth="3" />
+              {/* Boiling Water */}
+              <rect x="268" y="88" width="144" height="58" rx="6" fill="#38BDF8" opacity="0.65" />
+
+              {/* Metal Handle (Conduction highlight) */}
+              <rect
+                x="420"
+                y="86"
+                width="145"
+                height="16"
+                rx="6"
+                fill={heatMode === 'conduction' ? '#EF4444' : '#94A3B8'}
+                stroke="#FFF"
+                strokeWidth="2"
+              />
+              {heatMode === 'conduction' && (
+                <>
+                  <line x1="426" y1="94" x2="555" y2="94" stroke="#FDE047" strokeWidth="4" strokeDasharray="6 6" className="animate-dash-flow" />
+                  <text x="492" y="72" textAnchor="middle" fill="#FDE047" fontSize="13" fontWeight="800">CONDUCTION → Hot Metal!</text>
+                </>
+              )}
+
+              {/* Convection Arrows inside water */}
+              {heatMode === 'convection' && (
+                <g>
+                  <path d="M 340 140 L 340 94" stroke="#EF4444" strokeWidth="4" strokeDasharray="5 5" className="animate-dash-flow" />
+                  <path d="M 295 96 L 295 140" stroke="#BAE6FD" strokeWidth="4" strokeDasharray="5 5" className="animate-dash-flow" />
+                  <path d="M 385 96 L 385 140" stroke="#BAE6FD" strokeWidth="4" strokeDasharray="5 5" className="animate-dash-flow" />
+                  <text x="340" y="54" textAnchor="middle" fill="#7DD3FC" fontSize="13" fontWeight="800">CONVECTION: Warm rises ↑ Cool sinks ↓</text>
+                </g>
+              )}
+
+              {/* Radiation Waves */}
+              {heatMode === 'radiation' && (
+                <g>
+                  <path d="M 250 155 Q 200 135 145 145" fill="none" stroke="#FACC15" strokeWidth="4" strokeDasharray="6 6" className="animate-dash-flow" />
+                  <path d="M 250 170 Q 190 175 135 165" fill="none" stroke="#F97316" strokeWidth="4" strokeDasharray="6 6" className="animate-dash-flow" />
+                  <text x="145" y="122" textAnchor="middle" fill="#FDE047" fontSize="13" fontWeight="800">RADIATION: Warmth waves!</text>
+                  <text x="95" y="160" fontSize="34">✋</text>
+                </g>
+              )}
+            </svg>
+            <p className="text-center text-sm font-semibold mt-2 text-[#FEF3C7]">
+              {heatMode === 'conduction' && <Bi inline lang={lang} text={{ en: 'Conduction passes heat directly through solid metal particles — that is why safe pots use wooden/plastic handle grips!', id: 'Konduksi menghantarkan panas langsung lewat partikel logam padat — makanya panci aman memakai gagang kayu/plastik!' }} />}
+              {heatMode === 'convection' && <Bi inline lang={lang} text={{ en: 'Convection circulates warm water upward and cooler water downward in a loop!', id: 'Konveksi memutar air hangat naik ke atas dan air lebih dingin turun ke bawah!' }} />}
+              {heatMode === 'radiation' && <Bi inline lang={lang} text={{ en: 'Radiation sends heat outward as invisible waves — you feel warmth beside a fire or from the Sun 150 million km away!', id: 'Radiasi memancarkan panas lewat gelombang tak terlihat — terasa hangat di samping api atau dari Matahari!' }} />}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* SUBTAB 3: EARTH ORBIT & SEASONS */}
+      {subTab === 'space' && (
+        <div className="space-y-4">
+          <div className="rounded-2xl border-2 border-[#2A343D] bg-[#0F1E36] p-3">
+            <svg viewBox="0 0 700 230" className="w-full h-auto select-none">
+              {/* Orbit Ellipse */}
+              <ellipse cx="350" cy="115" rx="190" ry="77" fill="none" stroke="#9EC8DB" strokeWidth="2.5" strokeDasharray="8 6" opacity="0.65" />
+
+              {/* Center Sun */}
+              <circle cx="350" cy="115" r="34" fill="#FACC15" stroke="#F97316" strokeWidth="5" />
+              <text x="350" y="121" textAnchor="middle" fill="#7C2D12" fontSize="13" fontWeight="900">SUN ☀️</text>
+
+              {/* 4 clickable Orbit Stations */}
+              {SEASONS.map((s) => (
+                <g key={s.idx} onClick={() => { setSeasonIdx(s.idx); onInteract?.(); }} className="cursor-pointer">
+                  <circle
+                    cx={s.x}
+                    cy={s.y}
+                    r={seasonIdx === s.idx ? 24 : 15}
+                    fill={seasonIdx === s.idx ? '#38BDF8' : '#1E3A5F'}
+                    stroke={seasonIdx === s.idx ? '#F7CB3D' : '#9EC8DB'}
+                    strokeWidth={seasonIdx === s.idx ? 3.5 : 2}
+                  />
+                  {/* Tilted 23.5 deg Earth Axis */}
+                  {seasonIdx === s.idx && (
+                    <>
+                      <line x1={s.x - 10} y1={s.y - 28} x2={s.x + 10} y2={s.y + 28} stroke="#F7CB3D" strokeWidth="2.5" />
+                      <text x={s.x} y={s.y + 6} textAnchor="middle" fontSize="20">🌍</text>
+                    </>
+                  )}
+                  <text
+                    x={s.x}
+                    y={s.idx === 1 ? s.y - 24 : s.idx === 3 ? s.y + 36 : s.y + 42}
+                    textAnchor="middle"
+                    fill="#FAF5E8"
+                    fontSize="12"
+                    fontWeight="800"
+                  >
+                    {lang === 'id' ? s.month.id : s.month.en}
+                  </text>
+                </g>
+              ))}
+            </svg>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {SEASONS.map((s) => (
+              <button
+                key={s.idx}
+                onClick={() => { setSeasonIdx(s.idx); onInteract?.(); }}
+                className={`py-2 px-3 rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#2A343D] cursor-pointer ${
+                  seasonIdx === s.idx ? 'bg-[#F7CB3D] text-[#1F2933] shadow-[3px_3px_0px_#1F2933]' : 'bg-white'
+                }`}
+              >
+                🌍 {lang === 'id' ? s.month.id : s.month.en}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+            <div className="rounded-xl bg-[#EEF6FA] border-2 border-[#2A343D] p-3">
+              <div className="text-xs font-fun font-bold opacity-75">Northern Hemisphere (Utara)</div>
+              <div className="font-fun font-bold text-base mt-1">{lang === 'id' ? season.north.id : season.north.en}</div>
+            </div>
+            <div className="rounded-xl bg-[#FFF8D6] border-2 border-[#2A343D] p-3">
+              <div className="text-xs font-fun font-bold opacity-75">🇮🇩 Indonesia (Equator / Khatulistiwa)</div>
+              <div className="font-fun font-bold text-base mt-1">{lang === 'id' ? season.indo.id : season.indo.en}</div>
+            </div>
+            <div className="rounded-xl bg-[#EDF7E8] border-2 border-[#2A343D] p-3">
+              <div className="text-xs font-fun font-bold opacity-75">Southern Hemisphere (Selatan)</div>
+              <div className="font-fun font-bold text-base mt-1">{lang === 'id' ? season.south.id : season.south.en}</div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

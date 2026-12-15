@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-fun: 'Fredoka', 'Nunito', sans-serif;
+    --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --collage-cream: #FAF5E8;
+    --collage-parchment: #F3EAD6;
+    --collage-orange: #EE7B24;
+    --collage-terracotta: #D95B24;
+    --collage-yellow: #F7CB3D;
+    --collage-gold: #F5B82E;
+    --collage-green: #3A7D34;
+    --collage-meadow: #629E3B;
+    --collage-forest: #245728;
+    --collage-ocean: #224E7A;
+    --collage-sky: #9EC8DB;
+    --collage-ink: #1F2933;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--collage-cream);
+    color: var(--collage-ink);
+    background-image:
+      radial-gradient(rgba(217, 91, 36, 0.06) 1.5px, transparent 1.5px),
+      radial-gradient(rgba(34, 78, 122, 0.05) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    background-position: 0 0, 14px 14px;
+    overflow-x: hidden;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+  }
+
+  .font-fun {
+    font-family: var(--font-fun);
+  }
+}
+
+/* Tactile Paper & Collage Effects */
+.paper-grain {
+  position: relative;
+}
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+.crumpled-yellow {
+  background-color: #F8CE46;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 245, 190, 0.72) 0%, transparent 40%),
+    radial-gradient(circle at 82% 78%, rgba(226, 152, 22, 0.35) 0%, transparent 45%),
+    linear-gradient(128deg, rgba(255, 255, 255, 0.25) 0%, transparent 45%, rgba(209, 130, 14, 0.18) 100%);
+}
+
+.crumpled-blue {
+  background-color: #24527E;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(125, 185, 220, 0.35) 0%, transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(18, 39, 66, 0.65) 0%, transparent 48%);
+}
+
+.crumpled-green {
+  background-color: #3B7C36;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(132, 196, 86, 0.4) 0%, transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(25, 68, 28, 0.45) 0%, transparent 50%);
+}
+
+.crumpled-orange {
+  background-color: #EC7A23;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(255, 210, 140, 0.45) 0%, transparent 42%),
+    radial-gradient(circle at 80% 82%, rgba(186, 67, 18, 0.35) 0%, transparent 48%);
+}
+
+.scrapbook-card {
+  background: #FFFDF7;
+  border: 2.5px solid #2A343D;
+  box-shadow: 5px 6px 0px rgba(31, 41, 51, 0.16);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.scrapbook-card-hover:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+  box-shadow: 8px 10px 0px rgba(31, 41, 51, 0.2);
+}
+
+.torn-note {
+  background: #FBF7EC;
+  box-shadow: 0 8px 24px rgba(31, 41, 51, 0.14);
+  clip-path: polygon(
+    0% 1.5%, 4% 0%, 10% 1.2%, 17% 0.2%, 25% 1.4%, 33% 0.1%, 42% 1.3%, 51% 0.2%,
+    60% 1.2%, 69% 0.1%, 78% 1.3%, 87% 0.2%, 95% 1.1%, 100% 0.3%,
+    99.4% 98.4%, 94% 99.8%, 86% 98.7%, 77% 99.9%, 68% 98.8%, 58% 99.8%, 49% 98.6%,
+    39% 99.7%, 29% 98.7%, 20% 99.8%, 11% 98.8%, 3% 99.7%, 0.4% 98.5%
+  );
+}
+
+.sticker-frame {
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 8px 20px rgba(31, 41, 51, 0.22), 0 0 0 1.5px rgba(31, 41, 51, 0.12);
+}
+
+.washi-tape {
+  background: linear-gradient(180deg, rgba(247, 236, 200, 0.92), rgba(236, 221, 178, 0.86));
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  border-left: 2px dashed rgba(168, 146, 98, 0.35);
+  border-right: 2px dashed rgba(168, 146, 98, 0.35);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -36; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.2s linear infinite;
+}
+
+/* Custom playful scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F3EAD6;
+}
+::-webkit-scrollbar-thumb {
+  background: #D98B3A;
+  border-radius: 999px;
+  border: 2px solid #F3EAD6;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C4681C;
+}

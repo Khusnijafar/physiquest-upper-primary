@@ -1,0 +1,143 @@
+export type LangMode = 'bilingual' | 'id' | 'en';
+
+export interface BiText {
+  en: string;
+  id: string;
+}
+
+export interface VideoLesson {
+  id: string;
+  youtubeId: string;
+  title: BiText;
+  channel: string;
+  duration: string;
+  summary: BiText;
+  watchQuestions: BiText[];
+}
+
+export interface QuickCheck {
+  question: BiText;
+  options: BiText[];
+  correctIndex: number;
+  explanation: BiText;
+}
+
+export interface ConceptCard {
+  id: string;
+  title: BiText;
+  badge: BiText;
+  body: BiText;
+  realWorldExample: BiText;
+  funFact: BiText;
+  quickCheck?: QuickCheck;
+}
+
+export interface FairTestGuide {
+  investigationTitle: BiText;
+  question: BiText;
+  changeVar: BiText;      // Independent variable
+  measureVar: BiText;     // Dependent variable
+  keepSameVars: BiText[]; // Controlled variables
+  predictionPrompt: BiText;
+  conclusion: BiText;
+}
+
+export interface VocabTerm {
+  termEn: string;
+  termId: string;
+  pronunciation: string;
+  definition: BiText;
+  example: BiText;
+  emoji: string;
+}
+
+export interface QuizQuestion {
+  id: string;
+  chapterId: string;
+  type: 'concept' | 'cambridge-enquiry' | 'application';
+  difficulty: 'Explorer' | 'Scientist' | 'Master';
+  question: BiText;
+  options: BiText[];
+  correctIndex: number;
+  explanation: BiText;
+}
+
+export interface TrueFalseItem {
+  id: string;
+  statement: BiText;
+  isTrue: boolean;
+  explanation: BiText;
+}
+
+export interface MatchPair {
+  id: string;
+  left: BiText;
+  right: BiText;
+}
+
+export interface Chapter {
+  id: string;
+  number: number;
+  slug: string;
+  title: BiText;
+  subtitle: BiText;
+  gradeTag: BiText;
+  merdekaRef: BiText;
+  cambridgeRef: BiText;
+  image: string;
+  themeColor: string;
+  accentBg: string;
+  badgeBg: string;
+  emoji: string;
+  learningGoals: BiText[];
+  concepts: ConceptCard[];
+  videos: VideoLesson[];
+  fairTest: FairTestGuide;
+  vocab: VocabTerm[];
+  quiz: QuizQuestion[];
+  trueFalse: TrueFalseItem[];
+  matchPairs: MatchPair[];
+}
+
+export interface FairTestChallenge {
+  id: string;
+  chapterId: string;
+  title: BiText;
+  scenario: BiText;
+  question: BiText;
+  options: BiText[];
+  correctIndex: number;
+  explanation: BiText;
+  enquirySkill: BiText;
+}
+
+export interface MythBusterItem {
+  id: string;
+  chapterId: string;
+  claim: BiText;
+  isFact: boolean;
+  reveal: BiText;
+}
+
+export interface BadgeDef {
+  id: string;
+  title: BiText;
+  desc: BiText;
+  emoji: string;
+  color: string;
+}
+
+export interface UserProgress {
+  xp: number;
+  completedChapters: string[];
+  watchedVideos: string[];
+  labsTried: string[];
+  chapterQuizBest: Record<string, { score: number; total: number }>;
+  chapterTFBest: Record<string, { score: number; total: number }>;
+  chapterMatchDone: string[];
+  megaExamBest: { score: number; total: number } | null;
+  fairTestBest: { score: number; total: number } | null;
+  lightningHighScore: number;
+  mythsSolved: string[];
+  masteredVocab: string[];
+}
