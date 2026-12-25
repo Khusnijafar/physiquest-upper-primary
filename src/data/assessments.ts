@@ -27,6 +27,56 @@ export const FAIR_TEST_CHALLENGES: FairTestChallenge[] = [
     },
   },
   {
+    id: 'ft-9',
+    chapterId: 'plants-photosynthesis',
+    title: { en: 'The Thirsty Mung Bean Sprouts', id: 'Kecambah Kacang Hijau yang Haus' },
+    enquirySkill: { en: 'Fair Test Design (Grade 4 Biology)', id: 'Desain Uji Adil Biologi Kelas 4' },
+    scenario: {
+      en: 'Kira tests whether mung beans grow faster with sunlight. She puts Pot A outside in bright sunshine and waters it daily, while Pot B goes in a dark box with NO water at all.',
+      id: 'Kira menguji apakah kacang hijau tumbuh lebih cepat di bawah cahaya matahari. Pot A ditaruh di luar ruangan terang dan disiram tiap hari, sementara Pot B di kotak gelap dan TIDAK disiram sama sekali.',
+    },
+    question: {
+      en: 'How should Kira fix her investigation to make it a FAIR TEST of sunlight?',
+      id: 'Bagaimana Kira harus memperbaiki percobaannya agar benar-benar adil menguji pengaruh cahaya matahari?',
+    },
+    options: [
+      { en: 'Give BOTH Pot A and Pot B the exact same amount of water every day — only change sunlight!', id: 'Siram Pot A dan Pot B dengan jumlah air yang PERSIS SAMA tiap hari — hanya ubah cahaya matahari!' },
+      { en: 'Stop watering both pots.', id: 'Berhenti menyiram kedua pot.' },
+      { en: 'Put mango seeds in Pot A and beans in Pot B.', id: 'Tanam mangga di Pot A dan kacang di Pot B.' },
+      { en: 'Paint both pots blue.', id: 'Mengecat kedua pot berwarna biru.' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      en: 'If Pot B lacks BOTH sunlight and water, Kira cannot know which missing factor stopped growth!',
+      id: 'Jika Pot B kekurangan cahaya SEKALIGUS air, Kira tak bisa membuktikan faktor mana penyebabnya!',
+    },
+  },
+  {
+    id: 'ft-10',
+    chapterId: 'states-of-matter',
+    title: { en: 'Fastest Evaporation Race', id: 'Lomba Penguapan Air Tercepat' },
+    enquirySkill: { en: 'Spot Independent & Dependent Variables', id: 'Kenali Variabel Bebas & Terikat' },
+    scenario: {
+      en: 'Class 4 pours 50 mL of water into a tall narrow test tube and 50 mL into a wide shallow saucer, placing both side-by-side on the same sunny table. They measure how much water remains after 4 hours.',
+      id: 'Kelas 4 menuang 50 mL air ke tabung sempit tinggi dan 50 mL ke piring ceper lebar, ditaruh berdampingan di meja terang yang sama. Mereka mengukur sisa air setelah 4 jam.',
+    },
+    question: {
+      en: 'What will the class observe, and what is the INDEPENDENT variable they changed?',
+      id: 'Apa hasil pengamatannya, dan apa VARIABEL BEBAS yang mereka ubah?',
+    },
+    options: [
+      { en: 'Water evaporates faster from the wide saucer; Independent variable = exposed surface area!', id: 'Air menguap lebih cepat di piring lebar; Variabel bebas = luas permukaan terbuka!' },
+      { en: 'Water evaporates faster from the narrow tube; Independent variable = time.', id: 'Air menguap lebih cepat di tabung sempit; Variabel bebas = waktu.' },
+      { en: 'Both stay at 50 mL forever.', id: 'Keduanya tetap 50 mL selamanya.' },
+      { en: 'Water freezes in sunlight.', id: 'Air membeku di bawah sinar matahari.' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      en: 'A wider surface lets far more water particles escape into the air at once, speeding up evaporation!',
+      id: 'Permukaan lebih lebar memberi jalan lebih banyak partikel air menguap ke udara sekaligus!',
+    },
+  },
+  {
     id: 'ft-2',
     chapterId: 'light-shadows',
     title: { en: 'The Growing Puppet Shadow', id: 'Bayangan Wayang Membesar' },
@@ -52,6 +102,31 @@ export const FAIR_TEST_CHALLENGES: FairTestChallenge[] = [
     },
   },
   {
+    id: 'ft-11',
+    chapterId: 'ecosystems-earth',
+    title: { en: 'The Rice Field Ecosystem Alert!', id: 'Alarm Keseimbangan Ekosistem Sawah!' },
+    enquirySkill: { en: 'Predict Ecological Cause & Effect', id: 'Prediksi Sebab-Akibat Ekosistem' },
+    scenario: {
+      en: 'In a village rice-field food web (Rice → Field Rat → Rice Snake → Eagle), heavy hunting removes almost all rice snakes from the area over 6 months.',
+      id: 'Pada jaring makanan sawah desa (Padi → Tikus Sawah → Ular Sawah → Elang), perburuan masif menghilangkan hampir semua ular sawah selama 6 bulan.',
+    },
+    question: {
+      en: 'What ecological chain reaction will farmers observe next season?',
+      id: 'Reaksi berantai ekosistem apakah yang akan diamati petani pada musim panen berikutnya?',
+    },
+    options: [
+      { en: 'Field rats multiply out of control and damage rice harvests, while eagles lose a key food source!', id: 'Populasi tikus sawah meledak merusak panen padi, sedangkan elang kekurangan mangsa!' },
+      { en: 'Rats magically turn into frogs.', id: 'Tikus berubah menjadi katak.' },
+      { en: 'Rice grows twice as tall with zero pests.', id: 'Padi tumbuh dua kali lebih tinggi tanpa hama.' },
+      { en: 'Rainfall stops forever.', id: 'Hujan berhenti turun selamanya.' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      en: 'Natural predators like rice snakes keep pest populations balanced — protecting biodiversity protects farmers too!',
+      id: 'Predator alami seperti ular sawah mengendalikan hama tikus — menjaga ekosistem berarti menjaga pangan kita!',
+    },
+  },
+  {
     id: 'ft-3',
     chapterId: 'sound-vibrations',
     title: { en: 'Ear Muffler Inventors', id: 'Penemu Penutup Telinga Peredam' },
@@ -74,6 +149,31 @@ export const FAIR_TEST_CHALLENGES: FairTestChallenge[] = [
     explanation: {
       en: 'Lower decibels (52 dB) = quieter sound reaching the meter = most sound energy absorbed by the soft wool!',
       id: 'Desibel lebih rendah (52 dB) = suara terdengar paling pelan = energi bunyi paling banyak diserap oleh wol empuk!',
+    },
+  },
+  {
+    id: 'ft-12',
+    chapterId: 'human-body-systems',
+    title: { en: 'Heartbeat & Exercise Data Table', id: 'Tabel Data Detak Jantung & Olahraga' },
+    enquirySkill: { en: 'Interpret Human Biology Evidence', id: 'Membaca Bukti Data Biologi Manusia' },
+    scenario: {
+      en: 'Grade 6 records Dina’s pulse: Sitting quietly = 80 BPM; Brisk walking = 104 BPM; 2 min Running = 136 BPM; After 5 min rest = 82 BPM.',
+      id: 'Kelas 6 mencatat denyut nadi Dina: Duduk tenang = 80 BPM; Jalan cepat = 104 BPM; Lari 2 menit = 136 BPM; Istirahat 5 menit = 82 BPM.',
+    },
+    question: {
+      en: 'What scientific conclusion does Dina’s data support?',
+      id: 'Kesimpulan ilmiah manakah yang didukung data pengukuran Dina?',
+    },
+    options: [
+      { en: 'Higher physical exercise raises heart rate to deliver more oxygen to muscles, then resting returns it near normal!', id: 'Aktivitas fisik lebih berat menaikkan denyut jantung untuk memasok oksigen otot, lalu istirahat menurunkannya kembali!' },
+      { en: 'Walking makes the heart beat faster than running.', id: 'Jalan cepat membuat jantung berdetak lebih cepat daripada berlari.' },
+      { en: 'Heart rate stays locked at 80 BPM no matter what you do.', id: 'Denyut jantung selalu tetap 80 BPM apa pun aktivitasnya.' },
+      { en: 'Resting increases heart rate above 150 BPM.', id: 'Istirahat menaikkan detak jantung di atas 150 BPM.' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      en: 'Your circulatory and respiratory systems dynamically adapt to fuel active muscles and recover during rest!',
+      id: 'Sistem peredaran darah dan pernapasan beradaptasi cepat memasok energi saat aktif lalu pulih saat istirahat!',
     },
   },
   {
@@ -127,6 +227,30 @@ export const FAIR_TEST_CHALLENGES: FairTestChallenge[] = [
     },
   },
   {
+    id: 'ft-13',
+    chapterId: 'culture-economy',
+    title: { en: 'Smart Village Cooperative Analysis', id: 'Analisis Koperasi Desa Cerdas' },
+    enquirySkill: { en: 'Social & Economic Reasoning', id: 'Penalaran Sosial & Ekonomi' },
+    scenario: {
+      en: 'In a coastal village, fishers catch fresh tuna every dawn, an ice-truck cooperative delivers fish to inland cities, and families cook grilled fish for dinner.',
+      id: 'Di desa pesisir, nelayan menangkap ikan tuna segar tiap fajar, koperasi truk pendingin mengirim ikan ke kota pegunungan, dan keluarga memasaknya untuk makan malam.',
+    },
+    question: {
+      en: 'How does this economic chain show geographical interdependence between regions?',
+      id: 'Bagaimana rantai ekonomi ini menunjukkan saling ketergantungan antarwilayah?',
+    },
+    options: [
+      { en: 'Coastal producers share ocean resources with inland consumers via distributors — both regions benefit!', id: 'Produsen pesisir menyalurkan hasil laut ke konsumen pegunungan melalui distributor — kedua wilayah saling diuntungkan!' },
+      { en: 'Inland cities never need coastal fish.', id: 'Kota pegunungan tidak pernah butuh hasil laut.' },
+      { en: 'Only distributors earn money.', id: 'Hanya distributor yang bekerja.' },
+      { en: 'This is an example of photosynthesis.', id: 'Ini adalah contoh fotosintesis.' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      en: 'Different landscapes (coast vs. highland) produce different goods — trade connects communities harmoniously!',
+      id: 'Bentang alam berbeda (pantai vs. pegunungan) menghasilkan sumber daya berbeda — perdagangan saling melengkapi!' },
+  },
+  {
     id: 'ft-6',
     chapterId: 'energy-heat-space',
     title: { en: 'Hot Chocolate Insulation Race', id: 'Lomba Termos Cokelat Panas' },
@@ -152,53 +276,28 @@ export const FAIR_TEST_CHALLENGES: FairTestChallenge[] = [
     },
   },
   {
-    id: 'ft-7',
-    chapterId: 'forces-motion',
-    title: { en: 'Floating Clay Boat Engineering', id: 'Rekayasa Perahu Plastisin Mengapung' },
-    enquirySkill: { en: 'Connect Observation to Physics Concept', id: 'Menghubungkan Pengamatan ke Konsep' },
+    id: 'ft-14',
+    chapterId: 'indonesia-history-world',
+    title: { en: 'ASEAN Youth Climate Summit', id: 'Konferensi Iklim Pemuda ASEAN' },
+    enquirySkill: { en: 'Global Perspectives & Evidence', id: 'Perspektif Global & Bukti' },
     scenario: {
-      en: 'A 50 g ball of modeling clay sinks straight to the bottom of a water tank. When Arya flattens the EXACT same 50 g clay into a wide hollow bowl shape, it floats!',
-      id: 'Bola plastisin 50 gram tenggelam langsung ke dasar bak air. Saat Arya membentuk plastisin 50 gram yang SAMA menjadi mangkuk cekung lebar, plastisin itu mengapung!',
+      en: 'Students from Jakarta (WIB), Bali (WITA), Manila (UTC+8), and Jayapura (WIT) plan a live online ASEAN tree-planting ceremony at 10:00 AM WIB.',
+      id: 'Siswa dari Jakarta (WIB), Bali (WITA), Manila (UTC+8), dan Jayapura (WIT) merencanakan penanaman pohon daring ASEAN bersama pukul 10.00 WIB.',
     },
     question: {
-      en: 'Which scientific explanation best explains Arya’s observation?',
-      id: 'Penjelasan ilmiah manakah yang paling tepat menjelaskan pengamatan Arya?',
+      en: 'At what local clock times do Bali/Manila AND Jayapura join so everyone plants trees at the exact same moment?',
+      id: 'Pada pukul berapa waktu lokal Bali/Manila DAN Jayapura harus bergabung agar menanam bersamaan?',
     },
     options: [
-      { en: 'The wide bowl pushes away (displaces) more water, creating stronger upward upthrust to balance its weight!', id: 'Bentuk mangkuk lebar mendorong lebih banyak air sehingga gaya apung ke atas lebih besar dan menyeimbangkan beratnya!' },
-      { en: 'Flattening clay magically reduces its mass to 5 g.', id: 'Memipihkan plastisin secara ajaib mengurangi massanya jadi 5 gram.' },
-      { en: 'Water loses gravity under bowl shapes.', id: 'Air kehilangan gravitasi di bawah bentuk mangkuk.' },
-      { en: 'Air resistance lifts the clay from underneath.', id: 'Hambatan udara mengangkat plastisin dari bawah.' },
+      { en: '11:00 AM in Bali & Manila (UTC+8), and 12:00 Noon in Jayapura (WIT / UTC+9)!', id: 'Pukul 11.00 di Bali & Manila (WITA/UTC+8), dan pukul 12.00 di Jayapura (WIT/UTC+9)!' },
+      { en: '09:00 AM in Bali and 08:00 AM in Jayapura.', id: '09.00 di Bali dan 08.00 di Jayapura.' },
+      { en: 'Everyone joins at 10:00 AM local clock time.', id: 'Semua bergabung pukul 10.00 jam dinding masing-masing.' },
+      { en: 'Midnight in Jayapura.', id: 'Tengah malam di Jayapura.' },
     ],
     correctIndex: 0,
     explanation: {
-      en: 'That is why giant heavy steel ships float — their hollow hull shape generates huge upward upthrust!',
-      id: 'Itulah mengapa kapal baja raksasa bisa mengapung — lambung berongga lebarnya menghasilkan gaya apung ke atas yang sangat besar!',
-    },
-  },
-  {
-    id: 'ft-8',
-    chapterId: 'light-shadows',
-    title: { en: 'Sundial Shadow Tracker', id: 'Pelacak Bayangan Jam Matahari' },
-    enquirySkill: { en: 'Interpret Pattern Over Time', id: 'Membaca Pola Data Waktu' },
-    scenario: {
-      en: 'Class 5 measures a stick’s shadow outdoors: 8:00 AM = 140 cm (West); 10:00 AM = 65 cm (West); 12:00 Noon = 12 cm; 2:00 PM = 68 cm (East); 4:00 PM = 145 cm (East).',
-      id: 'Kelas 5 mengukur bayangan tongkat di halaman: 08.00 = 140 cm (Barat); 10.00 = 65 cm (Barat); 12.00 = 12 cm; 14.00 = 68 cm (Timur); 16.00 = 145 cm (Timur).',
-    },
-    question: {
-      en: 'What pattern and scientific reason explain these shadow changes?',
-      id: 'Pola dan alasan ilmiah apa yang menjelaskan perubahan bayangan tersebut?',
-    },
-    options: [
-      { en: 'Shadows shrink toward noon and switch from West to East because Earth rotates, changing the Sun’s apparent angle!', id: 'Bayangan memendek menuju siang lalu berpindah dari Barat ke Timur karena Bumi berotasi sehingga sudut tampak Matahari berubah!' },
-      { en: 'The stick physically grows taller in the morning and afternoon.', id: 'Tongkatnya memanjang sungguhan di pagi dan sore hari.' },
-      { en: 'Shadows always point straight toward the Sun.', id: 'Bayangan selalu mengarah lurus menuju Matahari.' },
-      { en: 'Clouds pull the shadow from West to East.', id: 'Awan menarik bayangan dari Barat ke Timur.' },
-    ],
-    correctIndex: 0,
-    explanation: {
-      en: 'Shadows ALWAYS point opposite the Sun! Low morning Sun (East) casts long West shadows; high noon Sun casts short shadows!',
-      id: 'Bayangan SELALU berlawanan arah dengan Matahari! Matahari pagi rendah di Timur membuat bayangan panjang ke Barat; tengah hari bayangan terpendek!',
+      en: 'Moving East adds 1 hour per time zone: 10:00 WIB (UTC+7) = 11:00 WITA (UTC+8) = 12:00 WIT (UTC+9)!',
+      id: 'Makin ke Timur waktu lebih cepat 1 jam per zona: 10.00 WIB = 11.00 WITA = 12.00 WIT!',
     },
   },
 ];
@@ -211,10 +310,34 @@ export const MYTH_BUSTERS: MythBusterItem[] = [
     reveal: { en: 'MYTH BUSTED! Only Iron, Steel, Nickel, and Cobalt are magnetic. Gold, copper, silver, and aluminum are NON-magnetic!', id: 'MITOS TERBONGKAR! Hanya Besi, Baja, Nikel, dan Kobalt yang magnetik. Emas, tembaga, perak, dan aluminium NON-magnetik!' },
   },
   {
+    id: 'mb-13', chapterId: 'plants-photosynthesis',
+    claim: { en: 'Green plants release Oxygen gas during daytime photosynthesis.', id: 'Tumbuhan hijau melepaskan gas Oksigen saat berfotosintesis di siang hari.' },
+    isFact: true,
+    reveal: { en: 'SCIENTIFIC FACT! Leaves absorb CO₂ + water + sunlight and release life-giving Oxygen (O₂)!', id: 'FAKTA SAINS! Daun menyerap CO₂ + air + cahaya matahari dan melepaskan Oksigen (O₂) untuk kehidupan!' },
+  },
+  {
+    id: 'mb-14', chapterId: 'states-of-matter',
+    claim: { en: 'Water droplets outside a cold iced-tea glass come from tea leaking through the glass.', id: 'Titik air di bagian luar gelas es teh berasal dari teh yang merembes menembus kaca.' },
+    isFact: false,
+    reveal: { en: 'MYTH BUSTED! Invisible water vapor in warm room air touches the cold glass and CONDENSES into liquid drops!', id: 'MITOS TERBONGKAR! Uap air di udara hangat menyentuh gelas dingin lalu MENGEMBUN menjadi titik air!' },
+  },
+  {
     id: 'mb-2', chapterId: 'forces-motion',
     claim: { en: 'Your mass stays the exact same on the Moon, even though you feel much lighter.', id: 'Massamu tetap persis sama di Bulan, meskipun tubuhmu terasa jauh lebih ringan.' },
     isFact: true,
     reveal: { en: 'SCIENTIFIC FACT! Mass (kg) never changes; your WEIGHT (N) drops to 1/6 because the Moon’s gravity is weaker!', id: 'FAKTA SAINS! Massa (kg) tak pernah berubah; BERAT (N) yang turun menjadi 1/6 karena gravitasi Bulan lebih lemah!' },
+  },
+  {
+    id: 'mb-15', chapterId: 'ecosystems-earth',
+    claim: { en: 'The water you drink today has been recycled on Earth for millions of years via the Water Cycle!', id: 'Air yang kamu minum hari ini adalah air daur ulang di Bumi sejak jutaan tahun lalu lewat Siklus Air!' },
+    isFact: true,
+    reveal: { en: 'SCIENTIFIC FACT! Evaporation, condensation, and precipitation constantly recycle Earth’s water!', id: 'FAKTA SAINS! Evaporasi, kondensasi, dan presipitasi terus mendaur ulang air Bumi tanpa henti!' },
+  },
+  {
+    id: 'mb-16', chapterId: 'human-body-systems',
+    claim: { en: 'Bones can bend your arm all by themselves without needing any muscles.', id: 'Tulang bisa menekuk lenganmu sendirian tanpa memerlukan bantuan otot.' },
+    isFact: false,
+    reveal: { en: 'MYTH BUSTED! Bones are passive — MUSCLES contract and pull on bones across joints to make you move!', id: 'MITOS TERBONGKAR! Tulang adalah alat gerak pasif — OTOT-lah yang berkontraksi menarik tulang pada sendi!' },
   },
   {
     id: 'mb-3', chapterId: 'light-shadows',
@@ -229,6 +352,18 @@ export const MYTH_BUSTERS: MythBusterItem[] = [
     reveal: { en: 'SCIENTIFIC FACT! Sound needs particles to vibrate. Outer space is a vacuum, so movie space booms are just sound effects!', id: 'FAKTA SAINS! Bunyi butuh partikel untuk bergetar. Luar angkasa hampa udara, jadi suara ledakan di film hanyalah efek suara!' },
   },
   {
+    id: 'mb-17', chapterId: 'culture-economy',
+    claim: { en: 'A teacher or doctor provides an economic SERVICE rather than manufacturing a physical good.', id: 'Seorang guru atau dokter menghasilkan JASA ekonomi, bukan membuat barang fisik.' },
+    isFact: true,
+    reveal: { en: 'SCIENTIFIC & ECONOMIC FACT! Services (Jasa) are helpful expert actions that support every community!', id: 'FAKTA EKONOMI! Jasa adalah layanan keahlian bermanfaat yang sangat dibutuhkan masyarakat!' },
+  },
+  {
+    id: 'mb-18', chapterId: 'indonesia-history-world',
+    claim: { en: 'Jakarta (WIB) sees the sunrise BEFORE Jayapura in Papua (WIT).', id: 'Jakarta (WIB) melihat Matahari terbit LEBIH DULU daripada Jayapura di Papua (WIT).' },
+    isFact: false,
+    reveal: { en: 'MYTH BUSTED! Because Earth spins West→East, Eastern Indonesia (WIT) greets sunrise 2 full hours BEFORE Jakarta (WIB)!', id: 'MITOS TERBONGKAR! Karena Bumi berotasi Barat→Timur, Papua (WIT) menyambut fajar 2 jam LEBIH AWAL dari Jakarta (WIB)!' },
+  },
+  {
     id: 'mb-5', chapterId: 'electricity-circuits',
     claim: { en: 'Graphite inside an ordinary wooden pencil can conduct electricity!', id: 'Grafit (isi hitam) di dalam pensil kayu biasa bisa menghantarkan listrik!' },
     isFact: true,
@@ -241,10 +376,16 @@ export const MYTH_BUSTERS: MythBusterItem[] = [
     reveal: { en: 'MYTH BUSTED! Seasons happen because Earth’s 23.5° TILT aims one hemisphere more directly at sunlight while the other tilts away!', id: 'MITOS TERBONGKAR! Musim terjadi karena KEMIRINGAN poros Bumi 23,5° yang membuat satu belahan menerima sinar lebih tegak!' },
   },
   {
-    id: 'mb-7', chapterId: 'forces-motion',
-    claim: { en: 'If a bowling ball and a marble drop in a total vacuum (no air), they hit the ground at the EXACT same time!', id: 'Jika bola bowling dan kelereng dijatuhkan di ruang hampa tanpa udara, keduanya menyentuh tanah BERSAMAAN!' },
+    id: 'mb-19', chapterId: 'human-body-systems',
+    claim: { en: 'Your Small Intestine is actually around 6 meters long when stretched out!', id: 'Usus Halus manusia jika dibentangkan sebenarnya memiliki panjang sekitar 6 meter!' },
     isFact: true,
-    reveal: { en: 'SCIENTIFIC FACT! Galileo & Apollo 15 astronauts on the Moon proved gravity accelerates all falling objects equally without air resistance!', id: 'FAKTA SAINS! Galileo dan astronot Apollo 15 di Bulan membuktikan tanpa hambatan udara, semua benda jatuh dengan percepatan sama!' },
+    reveal: { en: 'SCIENTIFIC FACT! Its long folded walls maximize surface area to absorb nutrients cleanly into your blood!', id: 'FAKTA SAINS! Dindingnya yang panjang berlipat memaksimalkan penyerapan sari makanan ke dalam darah!' },
+  },
+  {
+    id: 'mb-20', chapterId: 'ecosystems-earth',
+    claim: { en: 'An orchid resting on a tall mango branch steals food and kills the mango tree (Parasitism).', id: 'Anggrek yang menempel di dahan mangga mencuri makanan dan membunuh pohon mangga (Parasitisme).' },
+    isFact: false,
+    reveal: { en: 'MYTH BUSTED! Orchids make their OWN food by photosynthesis — they just borrow a sunny seat (Commensalism)!', id: 'MITOS TERBONGKAR! Anggrek memasak makanannya SENDIRI lewat fotosintesis — hanya menumpang tempat terang (Komensalisme)!' },
   },
   {
     id: 'mb-8', chapterId: 'sound-vibrations',
@@ -253,42 +394,28 @@ export const MYTH_BUSTERS: MythBusterItem[] = [
     reveal: { en: 'MYTH BUSTED! Sound zooms ~15× faster through solid steel because its particles are tightly packed together!', id: 'MITOS TERBONGKAR! Bunyi melesat ~15× lebih cepat di baja padat karena partikelnya tersusun sangat rapat!' },
   },
   {
-    id: 'mb-9', chapterId: 'light-shadows',
-    claim: { en: 'White sunlight actually contains all 7 colors of the rainbow mixed together.', id: 'Cahaya Matahari yang tampak putih sebenarnya mengandung gabungan 7 warna pelangi.' },
-    isFact: true,
-    reveal: { en: 'SCIENTIFIC FACT! Shine white light through a glass prism and dispersion separates it into ROYGBIV (MeJiKuHiBiNiU)!', id: 'FAKTA SAINS! Lewatkan cahaya putih melalui prisma kaca, maka dispersi akan menguraikannya menjadi MeJiKuHiBiNiU!' },
-  },
-  {
     id: 'mb-10', chapterId: 'electricity-circuits',
     claim: { en: 'In a parallel circuit, adding a second bulb on its own branch makes both bulbs dimmer.', id: 'Pada rangkaian paralel, menambah lampu kedua di cabang baru membuat kedua lampu jadi redup.' },
     isFact: false,
     reveal: { en: 'MYTH BUSTED! Each parallel branch receives the FULL battery voltage, so both bulbs shine brightly!', id: 'MITOS TERBONGKAR! Setiap cabang paralel mendapat tegangan PENUH dari baterai sehingga kedua lampu menyala terang!' },
   },
-  {
-    id: 'mb-11', chapterId: 'energy-heat-space',
-    claim: { en: 'Wearing a warm wool sweater creates brand-new heat inside the yarn.', id: 'Memakai jaket wol hangat menciptakan panas baru dari benang wolnya.' },
-    isFact: false,
-    reveal: { en: 'MYTH BUSTED! Wool is a thermal INSULATOR — it does not generate heat; it traps YOUR body’s own warmth from escaping!', id: 'MITOS TERBONGKAR! Wol adalah ISOLATOR panas — tidak membuat panas sendiri, melainkan menahan panas tubuhmu agar tidak keluar!' },
-  },
-  {
-    id: 'mb-12', chapterId: 'magnets-magnetism',
-    claim: { en: 'Some birds and sea turtles can sense Earth’s magnetic field to navigate long journeys!', id: 'Beberapa burung dan penyu laut dapat merasakan medan magnet Bumi untuk penunjuk arah migrasi!' },
-    isFact: true,
-    reveal: { en: 'SCIENTIFIC FACT! Scientists call this "magnetoreception" — nature’s built-in compass!', id: 'FAKTA SAINS! Ilmuwan menyebutnya "magnetoresepsi" — kompas alami di dalam tubuh hewan!' },
-  },
 ];
 
 export const ACHIEVEMENT_BADGES: BadgeDef[] = [
-  { id: 'first-spark', title: { en: 'Curious Spark', id: 'Percikan Ingin Tahu' }, desc: { en: 'Earn your first 50 XP exploring PhysiQuest!', id: 'Kumpulkan 50 XP pertamamu di PhysiQuest!' }, emoji: '✨', color: '#F7CB3D' },
-  { id: 'cinema-buff', title: { en: 'Science Cinephile', id: 'Penonton Sains Cilik' }, desc: { en: 'Watch at least 3 YouTube physics lessons!', id: 'Tonton minimal 3 video YouTube pembahasan fisika!' }, emoji: '🎬', color: '#EE7B24' },
-  { id: 'lab-explorer', title: { en: 'Hands-On Scientist', id: 'Ilmuwan Lab Virtual' }, desc: { en: 'Experiment in 3 different Interactive Physics Labs!', id: 'Bereksperimen di 3 Lab Fisika Interaktif berbeda!' }, emoji: '🧪', color: '#3A7D34' },
-  { id: 'lab-master', title: { en: 'Master Inventor', id: 'Penemu Hebat' }, desc: { en: 'Try ALL 6 Interactive Physics Labs!', id: 'Coba SEMUA 6 Lab Fisika Interaktif!' }, emoji: '🔬', color: '#224E7A' },
-  { id: 'forces-ace', title: { en: 'Newton’s Apprentice', id: 'Murid Newton' }, desc: { en: 'Score ≥ 75% on Chapter 1 Forces Quiz!', id: 'Raih nilai ≥ 75% pada Kuis Bab 1 Gaya!' }, emoji: '🚀', color: '#E05A1E' },
-  { id: 'light-ace', title: { en: 'Rainbow Catcher', id: 'Penangkap Pelangi' }, desc: { en: 'Score ≥ 75% on Chapter 2 Light Quiz!', id: 'Raih nilai ≥ 75% pada Kuis Bab 2 Cahaya!' }, emoji: '🌈', color: '#E5A910' },
-  { id: 'sound-ace', title: { en: 'Wave Maestro', id: 'Maestro Gelombang' }, desc: { en: 'Score ≥ 75% on Chapter 3 Sound Quiz!', id: 'Raih nilai ≥ 75% pada Kuis Bab 3 Bunyi!' }, emoji: '🎸', color: '#224E7A' },
-  { id: 'elec-ace', title: { en: 'Circuit Wizard', id: 'Penyihir Rangkaian' }, desc: { en: 'Score ≥ 75% on Chapter 4 Electricity Quiz!', id: 'Raih nilai ≥ 75% pada Kuis Bab 4 Listrik!' }, emoji: '⚡', color: '#D95B24' },
-  { id: 'magnet-ace', title: { en: 'Magnet Detective', id: 'Detektif Magnet' }, desc: { en: 'Score ≥ 75% on Chapter 5 Magnets Quiz!', id: 'Raih nilai ≥ 75% pada Kuis Bab 5 Magnet!' }, emoji: '🧲', color: '#3A7D34' },
-  { id: 'space-ace', title: { en: 'Cosmic Explorer', id: 'Penjelajah Kosmos' }, desc: { en: 'Score ≥ 75% on Chapter 6 Energy & Space Quiz!', id: 'Raih nilai ≥ 75% pada Kuis Bab 6 Energi & Tata Surya!' }, emoji: '🪐', color: '#1D3E63' },
-  { id: 'fair-test-pro', title: { en: 'Cambridge Fair Tester', id: 'Ahli Fair Test Cambridge' }, desc: { en: 'Score ≥ 6/8 on Fair Test Detective!', id: 'Raih skor ≥ 6/8 di Detektif Fair Test!' }, emoji: '📋', color: '#559B38' },
-  { id: 'grand-physicist', title: { en: 'Upper Primary Physicist', id: 'Fisikawan Cilik Juara' }, desc: { en: 'Score ≥ 80% on the 20-Question Mega Exam!', id: 'Raih nilai ≥ 80% pada Ujian Akhir 20 Soal!' }, emoji: '🏆', color: '#F5B82E' },
+  { id: 'first-spark', title: { en: 'Curious Spark', id: 'Percikan Ingin Tahu' }, desc: { en: 'Earn your first 50 XP exploring IPASQuest!', id: 'Kumpulkan 50 XP pertamamu di IPASQuest!' }, emoji: '✨', color: '#F7CB3D' },
+  { id: 'cinema-buff', title: { en: 'IPAS Cinephile', id: 'Penonton IPAS Cilik' }, desc: { en: 'Watch at least 4 YouTube IPAS lessons!', id: 'Tonton minimal 4 video YouTube materi IPAS!' }, emoji: '🎬', color: '#EE7B24' },
+  { id: 'lab-explorer', title: { en: 'Lab Adventurer', id: 'Penjelajah Lab Virtual' }, desc: { en: 'Try 4 different Interactive IPAS Labs!', id: 'Coba 4 Lab IPAS Interaktif berbeda!' }, emoji: '🧪', color: '#3A7D34' },
+  { id: 'lab-master', title: { en: 'Master Experimenter', id: 'Master Eksperimen' }, desc: { en: 'Explore at least 9 of 12 Interactive Labs!', id: 'Jelajahi minimal 9 dari 12 Lab Virtual!' }, emoji: '🔬', color: '#224E7A' },
+  { id: 'bio-hero', title: { en: 'Nature & Life Biologist', id: 'Ahli Biologi Cilik' }, desc: { en: 'Score ≥ 75% on any Biology chapter (Plants, Ecosystems, or Body)!', id: 'Raih ≥ 75% pada bab Biologi (Tumbuhan, Ekosistem, atau Tubuh)!' }, emoji: '🌻', color: '#3A7D34' },
+  { id: 'matter-wizard', title: { en: 'Matter & Space Scientist', id: 'Ilmuwan Zat & Antariksa' }, desc: { en: 'Score ≥ 75% on Matter or Energy & Space!', id: 'Raih ≥ 75% pada bab Wujud Zat atau Energi & Tata Surya!' }, emoji: '🧊', color: '#2B6CB0' },
+  { id: 'physics-pro', title: { en: 'Physics Dynamo', id: 'Jagoan Fisika SD' }, desc: { en: 'Score ≥ 75% on 3+ Physics chapters!', id: 'Raih ≥ 75% pada 3+ bab Fisika!' }, emoji: '⚡', color: '#EE7B24' },
+  { id: 'nusantara-hero', title: { en: 'Nusantara Explorer', id: 'Duta Nusantara & Global' }, desc: { en: 'Score ≥ 75% on Culture/Economy or Indonesia & World!', id: 'Raih ≥ 75% pada bab Budaya/Ekonomi atau Geografi & Sejarah!' }, emoji: '🌏', color: '#D95B24' },
+  { id: 'grade4-champ', title: { en: 'Grade 4 IPAS Champion', id: 'Juara IPAS Kelas 4' }, desc: { en: 'Pass ALL 4 Grade 4 chapters (≥ 75% each)!', id: 'Lulus SEMUA 4 bab Kelas 4 (≥ 75%)!' }, emoji: '🌱', color: '#559B38' },
+  { id: 'grade5-champ', title: { en: 'Grade 5 IPAS Champion', id: 'Juara IPAS Kelas 5' }, desc: { en: 'Pass ALL 4 Grade 5 chapters (≥ 75% each)!', id: 'Lulus SEMUA 4 bab Kelas 5 (≥ 75%)!' }, emoji: '🧭', color: '#EE7B24' },
+  { id: 'grade6-champ', title: { en: 'Grade 6 IPAS Champion', id: 'Juara IPAS Kelas 6' }, desc: { en: 'Pass ALL 4 Grade 6 chapters (≥ 75% each)!', id: 'Lulus SEMUA 4 bab Kelas 6 (≥ 75%)!' }, emoji: '🚀', color: '#224E7A' },
+  { id: 'fair-test-pro', title: { en: 'Cambridge Enquiry Ace', id: 'Ahli Fair Test Cambridge' }, desc: { en: 'Score ≥ 8/12 on Enquiry Detective!', id: 'Raih skor ≥ 8/12 di Detektif Ilmiah!' }, emoji: '📋', color: '#3A7D34' },
+  { id: 'myth-crusher', title: { en: 'IPAS Myth Buster', id: 'Pembasmi Mitos IPAS' }, desc: { en: 'Solve at least 8 Myth Buster cards!', id: 'Pecahkan minimal 8 kartu Mitos IPAS!' }, emoji: '💥', color: '#C53030' },
+  { id: 'lightning-star', title: { en: 'Lightning Genius', id: 'Bintang Kuis Kilat' }, desc: { en: 'Score 8+ in the 60s Lightning Arcade!', id: 'Raih skor 8+ di Kuis Kilat 60 Detik!' }, emoji: '🌟', color: '#E5A910' },
+  { id: 'vocab-master', title: { en: 'Bilingual Scholar', id: 'Cendekia Bilingual' }, desc: { en: 'Master 12+ EN–ID glossary flashcards!', id: 'Kuasai 12+ kartu kosakata EN–ID!' }, emoji: '📖', color: '#224E7A' },
+  { id: 'grand-ipas', title: { en: 'Grand IPAS Explorer', id: 'Fisikawan & Penjelajah IPAS Juara' }, desc: { en: 'Score ≥ 80% on the 20-Question Mega IPAS Exam!', id: 'Raih ≥ 80% pada Ujian Akhir IPAS 20 Soal!' }, emoji: '🏆', color: '#F5B82E' },
 ];

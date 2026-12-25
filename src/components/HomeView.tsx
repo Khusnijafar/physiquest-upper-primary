@@ -1,6 +1,6 @@
-import React from 'react';
-import { CHAPTERS } from '../data/chapters';
-import { LangMode, UserProgress } from '../types/curriculum';
+import React, { useState } from 'react';
+import { CHAPTERS, GRADE_META, STRAND_META } from '../data/chapters';
+import { GradeLevel, IpasStrand, LangMode, UserProgress } from '../types/curriculum';
 import {
   Bi,
   HandDrawnSun,
@@ -20,11 +20,11 @@ interface HomeViewProps {
 }
 
 const ENQUIRY_STEPS = [
-  { num: '1', emoji: '👀', color: '#EE7B24', title: { en: 'Observe & Ask', id: 'Amati & Bertanya' }, desc: { en: 'Notice patterns and ask scientific questions.', id: 'Amati gejala alam & ajukan pertanyaan ilmiah.' } },
-  { num: '2', emoji: '💭', color: '#E5A910', title: { en: 'Predict', id: 'Prediksi' }, desc: { en: 'Use science ideas to guess what happens next.', id: 'Gunakan konsep sains untuk menebak hasilnya.' } },
+  { num: '1', emoji: '👀', color: '#EE7B24', title: { en: 'Observe & Ask', id: 'Amati & Bertanya' }, desc: { en: 'Notice nature, science & society around you.', id: 'Amati alam, sains & masyarakat sekitarmu.' } },
+  { num: '2', emoji: '💭', color: '#E5A910', title: { en: 'Predict', id: 'Prediksi' }, desc: { en: 'Use IPAS clues to forecast what happens next.', id: 'Gunakan konsep IPAS untuk memprediksi hasil.' } },
   { num: '3', emoji: '⚖️', color: '#3A7D34', title: { en: 'Fair Test', id: 'Uji Adil' }, desc: { en: 'Change ONLY ONE variable; keep all else equal!', id: 'Ubah SATU variabel saja; jaga lainnya sama!' } },
-  { num: '4', emoji: '📏', color: '#224E7A', title: { en: 'Measure', id: 'Ukur & Catat' }, desc: { en: 'Collect careful data in N, cm, °C, or dB.', id: 'Catat data teliti dalam N, cm, °C, atau dB.' } },
-  { num: '5', emoji: '💡', color: '#9333EA', title: { en: 'Conclude', id: 'Simpulkan' }, desc: { en: 'Explain WHY using real scientific evidence!', id: 'Jelaskan MENGAPA berdasarkan bukti percobaan!' } },
+  { num: '4', emoji: '📏', color: '#224E7A', title: { en: 'Measure & Map', id: 'Ukur & Petakan' }, desc: { en: 'Collect careful data, tables & global maps.', id: 'Catat data teliti, tabel & peta wilayah.' } },
+  { num: '5', emoji: '💡', color: '#9333EA', title: { en: 'Conclude & Act', id: 'Simpulkan & Aksi' }, desc: { en: 'Explain WHY and care for Earth & community!', id: 'Jelaskan MENGAPA & jaga Bumi serta sesama!' } },
 ];
 
 export const HomeView: React.FC<HomeViewProps> = ({
@@ -33,33 +33,40 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onSelectChapter,
   onNavigate,
 }) => {
+  const [gradeFilter, setGradeFilter] = useState<'all' | GradeLevel>('all');
+  const [strandFilter, setStrandFilter] = useState<'all' | IpasStrand>('all');
+
   const totalQuizzesPassed = Object.values(progress.chapterQuizBest).filter(
     (r) => r.total > 0 && r.score / r.total >= 0.75
   ).length;
 
+  const filteredChapters = CHAPTERS.filter((ch) => {
+    const matchGrade = gradeFilter === 'all' || ch.grade === gradeFilter;
+    const matchStrand = strandFilter === 'all' || ch.strand === strandFilter;
+    return matchGrade && matchStrand;
+  });
+
   return (
     <div className="space-y-0">
       {/* ================================================================ */}
-      {/* PANEL 1: SUN, MOUNTAINS & GREEN HILLS COLLAGE HERO (Reference!)  */}
+      {/* PANEL 1: SUN, MOUNTAINS & GREEN HILLS COLLAGE HERO               */}
       {/* ================================================================ */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#EDE6D3] via-[#F7EFE0] to-[#F3E4C6] pt-6 pb-20 sm:pt-10 sm:pb-28">
-        {/* Painterly Cloud Accents Top */}
         <div className="pointer-events-none absolute top-0 inset-x-0 h-28 bg-[radial-gradient(ellipse_at_top,_rgba(158,200,219,0.45),_transparent_70%)]" />
         <MountainHorizonBackdrop />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-          {/* Top Floating Sun Centerpiece */}
           <div className="flex justify-center mb-3 sm:mb-4">
             <div className="relative flex items-center gap-3">
               <HandDrawnSun className="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-md" />
               <div className="hidden sm:block px-4 py-1.5 rounded-full bg-[#FFFDF7] border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] font-fun font-bold text-xs text-[#1F2933]">
-                🇮🇩 Kurikulum Merdeka IPAS (Fase B & C) × 🇬🇧 Cambridge Primary Science (Stage 4–6)
+                🇮🇩 Kurikulum Merdeka IPAS (Kelas 4, 5 & 6) × 🇬🇧 Cambridge Primary Science & Global Perspectives
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-            {/* Left Torn-Paper Collage Note (Echoes central torn parchment in reference!) */}
+            {/* Left Torn-Paper Collage Note */}
             <div className="lg:col-span-6 relative">
               <WashiTape color="orange" className="absolute -top-3 left-10 -rotate-4 z-20" />
               <WashiTape color="blue" className="absolute -top-2 right-12 rotate-6 z-20" />
@@ -67,15 +74,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <div className="torn-note paper-grain px-6 py-8 sm:px-9 sm:py-10 border border-[#D8CBB0]">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9EC8DB]/45 border border-[#224E7A]/40 font-fun font-bold text-xs text-[#1D3E63] mb-3">
                   <Sparkles className="w-3.5 h-3.5 text-[#EE7B24]" />
-                  <Bi inline lang={lang} text={{ en: 'Bilingual Upper Primary Physics (Grades 4–6)', id: 'Fisika SD Kelas Atas Bilingual (Kelas 4–6)' }} />
+                  <Bi inline lang={lang} text={{ en: 'Complete Upper Primary IPAS • Grades 4, 5 & 6', id: 'IPAS SD Lengkap • Kelas 4, 5 & 6 Bilingual' }} />
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-extrabold leading-tight text-[#1F2933]">
                   <Bi
                     lang={lang}
                     text={{
-                      en: 'Explore Physics the Fun, Hands-On Way!',
-                      id: 'Jelajahi Fisika dengan Cara Seru & Penuh Eksperimen!',
+                      en: 'Explore Science, Nature & Indonesia the Fun Way!',
+                      id: 'Jelajahi IPA, Alam & Budaya Indonesia dengan Seru!',
                     }}
                     idClassName="text-xl sm:text-2xl font-bold text-[#D95B24] italic mt-2 leading-snug"
                   />
@@ -85,65 +92,81 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <Bi
                     lang={lang}
                     text={{
-                      en: 'Watch kid-friendly YouTube lessons, run virtual Cambridge Fair Test labs, flip bilingual EN–ID flashcards, and conquer 140+ interactive science quizzes!',
-                      id: 'Tonton video YouTube ramah anak SD, coba lab virtual Fair Test Cambridge, balik kartu kosakata EN–ID, dan taklukkan 140+ soal uji pemahaman!',
+                      en: 'Master Biology, Matter, Physics, Space, Indonesian Culture, Geography & History across Grades 4, 5 & 6 — packed with 24 YouTube lessons, 12 Virtual Labs, and 265+ interactive tests!',
+                      id: 'Kuasai Biologi, Wujud Zat, Fisika, Tata Surya, Budaya, Ekonomi, Geografi & Sejarah untuk Kelas 4, 5 & 6 — lengkap dengan 24 Video YouTube, 12 Lab Virtual, dan 265+ soal uji pemahaman!',
                     }}
                     idClassName="text-sm text-[#475569] italic mt-1.5"
                   />
                 </p>
 
-                {/* Action Buttons */}
-                <div className="mt-6 flex flex-wrap gap-3">
+                {/* Quick Grade Jump Buttons */}
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {([4, 5, 6] as GradeLevel[]).map((g) => (
+                    <button
+                      key={g}
+                      onClick={() => {
+                        setGradeFilter(g);
+                        setStrandFilter('all');
+                        document.getElementById('chapter-explorer')?.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className={`px-3.5 py-2 rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] shadow-[2px_3px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer ${GRADE_META[g].bg}`}
+                    >
+                      {GRADE_META[g].emoji} {lang === 'id' ? GRADE_META[g].label.id : GRADE_META[g].label.en}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Primary CTA Buttons */}
+                <div className="mt-4 flex flex-wrap gap-3">
                   <button
                     onClick={() => onSelectChapter(CHAPTERS[0].id)}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#EE7B24] hover:bg-[#D95B24] text-white font-fun font-bold text-sm sm:text-base border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer"
                   >
                     <Play className="w-4 h-4 fill-current" />
-                    <Bi inline lang={lang} text={{ en: 'Start Chapter 1', id: 'Mulai Bab 1' }} />
+                    <Bi inline lang={lang} text={{ en: 'Start Learning', id: 'Mulai Belajar' }} />
                   </button>
                   <button
                     onClick={() => onNavigate('tests')}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#F7CB3D] hover:bg-[#F5B82E] text-[#1F2933] font-fun font-bold text-sm sm:text-base border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer"
                   >
                     <Trophy className="w-4 h-4" />
-                    <Bi inline lang={lang} text={{ en: 'Test Arena (140+ Qs)', id: 'Arena Uji Pemahaman' }} />
+                    <Bi inline lang={lang} text={{ en: 'Test Arena (265+ Qs)', id: 'Arena Uji Pemahaman' }} />
                   </button>
                   <button
                     onClick={() => onNavigate('labs')}
                     className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#3A7D34] hover:bg-[#2B6229] text-white font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer"
                   >
                     <FlaskConical className="w-4 h-4" />
-                    <Bi inline lang={lang} text={{ en: '6 Virtual Labs', id: '6 Lab Virtual' }} />
+                    <Bi inline lang={lang} text={{ en: '12 Virtual Labs', id: '12 Lab Virtual' }} />
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Right Framed Hero Mixed-Media Collage Illustration */}
+            {/* Right Framed IPAS Hero Collage Illustration */}
             <div className="lg:col-span-6 relative">
               <WashiTape color="yellow" className="absolute -top-3 left-1/2 -translate-x-1/2 rotate-2 z-20 w-32" />
               <div className="relative rounded-3xl overflow-hidden sticker-frame rotate-1 hover:rotate-0 transition duration-300 bg-[#FFFDF7]">
                 <img
-                  src="/images/hero-collage.jpg"
-                  alt="Upper Primary kids exploring rainbows, magnets, circuits and paper airplanes in a colorful paper-cut collage"
+                  src="/images/hero-ipas.jpg"
+                  alt="Upper Primary kids exploring leaves, Indonesian archipelago globe, circuits, magnets and rainbows in a colorful paper-cut collage"
                   className="w-full h-auto object-cover block"
                 />
-                {/* Bottom Floating Stats Strip */}
                 <div className="bg-[#FFFDF7] border-t-2 border-[#1F2933] px-4 py-3 grid grid-cols-4 gap-2 text-center">
                   <div>
-                    <div className="font-fun font-bold text-base sm:text-lg text-[#D95B24]">6</div>
-                    <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Bab Fisika' : 'Chapters'}</div>
+                    <div className="font-fun font-bold text-base sm:text-lg text-[#D95B24]">12</div>
+                    <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Bab IPAS' : 'Chapters'}</div>
                   </div>
                   <div>
-                    <div className="font-fun font-bold text-base sm:text-lg text-[#224E7A]">12</div>
+                    <div className="font-fun font-bold text-base sm:text-lg text-[#224E7A]">24</div>
                     <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Video YT' : 'YT Videos'}</div>
                   </div>
                   <div>
-                    <div className="font-fun font-bold text-base sm:text-lg text-[#3A7D34]">6</div>
+                    <div className="font-fun font-bold text-base sm:text-lg text-[#3A7D34]">12</div>
                     <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Lab Seru' : 'Live Labs'}</div>
                   </div>
                   <div>
-                    <div className="font-fun font-bold text-base sm:text-lg text-[#B87D00]">140+</div>
+                    <div className="font-fun font-bold text-base sm:text-lg text-[#B87D00]">265+</div>
                     <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Soal Uji' : 'Test Qs'}</div>
                   </div>
                 </div>
@@ -156,7 +179,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <TornDivider topColor="#347032" bottomColor="#3B7C36" />
 
       {/* ================================================================ */}
-      {/* PANEL 2: LUSH GREEN SCRAPBOOK — CAMBRIDGE SCIENTIFIC ENQUIRY     */}
+      {/* PANEL 2: LUSH GREEN SCRAPBOOK — CAMBRIDGE ENQUIRY CYCLE          */}
       {/* ================================================================ */}
       <section className="relative crumpled-green paper-grain py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
@@ -167,17 +190,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
               <div>
                 <span className="inline-block px-3 py-1 rounded-full bg-[#E5F6DF] text-[#225824] border border-[#3A7D34] font-fun font-bold text-xs">
-                  🔬 Cambridge Thinking & Working Scientifically × Profil Pelajar Pancasila
+                  🔬 Cambridge Scientific & Social Enquiry × Profil Pelajar Pancasila
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-editorial font-extrabold mt-2 text-[#1F2933]">
-                  <Bi lang={lang} text={{ en: 'Think Like an Upper Primary Scientist!', id: 'Berpikir Seperti Ilmuwan Cilik!' }} idClassName="text-base sm:text-lg text-[#3A7D34] italic font-bold mt-0.5" />
+                  <Bi lang={lang} text={{ en: 'Think Like an Upper Primary IPAS Explorer!', id: 'Berpikir Seperti Penjelajah IPAS Cilik!' }} idClassName="text-base sm:text-lg text-[#3A7D34] italic font-bold mt-0.5" />
                 </h2>
               </div>
               <button
                 onClick={() => onNavigate('tests')}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#E5F6DF] hover:bg-[#D2F0C9] text-[#1D5A20] font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
               >
-                📋 <Bi inline lang={lang} text={{ en: 'Try Fair Test Detective', id: 'Coba Detektif Fair Test' }} />
+                📋 <Bi inline lang={lang} text={{ en: 'Try 12 Enquiry Detective Cases', id: 'Coba 12 Kasus Detektif Ilmiah' }} />
               </button>
             </div>
 
@@ -212,123 +235,193 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <TornDivider topColor="#3B7C36" bottomColor="#FAF5E8" />
 
       {/* ================================================================ */}
-      {/* CHAPTER MAP: 6 ILLUSTRATED SCRAPBOOK PHYSICS CHAPTERS            */}
+      {/* CHAPTER EXPLORER: FILTER BY GRADE (4, 5, 6) & IPAS STRAND        */}
       {/* ================================================================ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <section id="chapter-explorer" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF0DB] text-[#B84710] border-2 border-[#EE7B24] font-fun font-bold text-xs">
-              📚 <Bi inline lang={lang} text={{ en: '6 Complete Bilingual Physics Chapters', id: '6 Bab Lengkap Fisika SD Bilingual' }} />
+              📚 <Bi inline lang={lang} text={{ en: '12 Complete Bilingual IPAS Chapters • Grades 4, 5 & 6', id: '12 Bab Lengkap IPAS Bilingual • Kelas 4, 5 & 6 SD' }} />
             </span>
             <h2 className="text-3xl sm:text-4xl font-editorial font-extrabold mt-2 text-[#1F2933]">
-              <Bi lang={lang} text={{ en: 'Choose Your Physics Adventure!', id: 'Pilih Petualangan Fisikamu!' }} idClassName="text-lg sm:text-xl text-[#224E7A] italic mt-1" />
+              <Bi lang={lang} text={{ en: 'Pick Your Grade & Start Exploring!', id: 'Pilih Kelasmu & Mulai Menjelajah!' }} idClassName="text-lg sm:text-xl text-[#224E7A] italic mt-1" />
             </h2>
           </div>
 
-          {/* Mini Progress Summary */}
+          {/* Progress Summary */}
           <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FFFDF7] border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933]">
             <div className="text-2xl">🌟</div>
             <div className="text-xs sm:text-sm font-fun font-bold">
-              <div>{progress.xp} XP • {totalQuizzesPassed}/6 {lang === 'id' ? 'Bab Dikuasai' : 'Chapters Mastered'}</div>
+              <div>{progress.xp} XP • {totalQuizzesPassed}/12 {lang === 'id' ? 'Bab Dikuasai' : 'Chapters Mastered'}</div>
               <div className="w-40 h-2 rounded-full bg-[#EAE2CE] mt-1 overflow-hidden border border-[#1F2933]/30">
                 <div
                   className="h-full bg-[#3A7D34] transition-all"
-                  style={{ width: `${Math.max(6, (totalQuizzesPassed / 6) * 100)}%` }}
+                  style={{ width: `${Math.max(6, (totalQuizzesPassed / 12) * 100)}%` }}
                 />
               </div>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {CHAPTERS.map((ch, idx) => {
-            const best = progress.chapterQuizBest[ch.id];
-            const pct = best ? Math.round((best.score / best.total) * 100) : 0;
-            const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
-            const tapeColors = ['orange', 'yellow', 'blue', 'green', 'cream', 'orange'] as const;
-
-            return (
-              <article
-                key={ch.id}
-                onClick={() => onSelectChapter(ch.id)}
-                className="relative scrapbook-card scrapbook-card-hover rounded-3xl overflow-hidden cursor-pointer flex flex-col group"
+        {/* GRADE TABS (Kelas 4, 5, 6) */}
+        <div className="scrapbook-card rounded-3xl p-4 sm:p-5 bg-[#FFFDF7] mb-8 space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-fun font-bold uppercase text-[#475569] mr-1">
+              🎒 {lang === 'id' ? 'Pilih Kelas:' : 'Grade Level:'}
+            </span>
+            {(['all', 4, 5, 6] as const).map((g) => (
+              <button
+                key={String(g)}
+                onClick={() => setGradeFilter(g)}
+                className={`px-4 py-2 rounded-2xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer transition ${
+                  gradeFilter === g
+                    ? 'bg-[#EE7B24] text-white shadow-[3px_3px_0px_#1F2933]'
+                    : 'bg-[#FAF5E8] hover:bg-[#FFF5D6]'
+                }`}
               >
-                <WashiTape
-                  color={tapeColors[idx % tapeColors.length]}
-                  className={`absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 ${idx % 2 === 0 ? '-rotate-2' : 'rotate-2'}`}
-                />
+                {g === 'all'
+                  ? lang === 'id' ? '🌟 Semua Kelas (12 Bab)' : '🌟 All Grades (12 Chapters)'
+                  : `${GRADE_META[g].emoji} ${lang === 'id' ? GRADE_META[g].label.id : GRADE_META[g].label.en} (4 Bab)`}
+              </button>
+            ))}
+          </div>
 
-                {/* Custom Mixed-Media Collage Illustration */}
-                <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-[#1F2933] bg-[#F3EAD6]">
-                  <img
-                    src={ch.image}
-                    alt={ch.title.en}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                  />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#FFFDF7]/95 border-2 border-[#1F2933] font-fun font-bold text-xs shadow-sm">
-                    {ch.emoji} {lang === 'id' ? `Bab ${ch.number}` : `Ch. ${ch.number}`}
-                  </div>
-                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#1F2933]/85 text-[#F7CB3D] font-fun font-bold text-xs flex items-center gap-1">
-                    {[1, 2, 3].map((s) => (
-                      <Star
-                        key={s}
-                        className={`w-3.5 h-3.5 ${s <= stars ? 'fill-[#F7CB3D] text-[#F7CB3D]' : 'text-white/30'}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* Card Content */}
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                  <div>
-                    <div className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-fun font-bold border ${ch.badgeBg} mb-2`}>
-                      {lang === 'id' ? ch.gradeTag.id : ch.gradeTag.en}
-                    </div>
-                    <h3 className="text-xl font-editorial font-extrabold text-[#1F2933] group-hover:text-[#D95B24] transition">
-                      <Bi lang={lang} text={ch.title} idClassName="text-sm font-bold text-[#224E7A] italic mt-0.5" />
-                    </h3>
-                    <p className="text-xs sm:text-sm font-semibold text-[#475569] mt-2 leading-relaxed">
-                      <Bi lang={lang} text={ch.subtitle} idClassName="text-xs opacity-80 italic mt-1" />
-                    </p>
-                  </div>
-
-                  {/* Feature Pills & CTA */}
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap gap-1.5 text-[11px] font-fun font-bold">
-                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#FEE2E2] text-[#991B1B]">
-                        <Video className="w-3 h-3" /> 2 YT Videos
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#E5F6DF] text-[#1D5A20]">
-                        <FlaskConical className="w-3 h-3" /> 1 Live Lab
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#FFF3CC] text-[#8E5300]">
-                        <CheckCircle2 className="w-3 h-3" /> 20 Tests
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between pt-2 border-t border-[#1F2933]/15">
-                      <span className="text-xs font-fun font-bold text-[#475569]">
-                        {best
-                          ? `${lang === 'id' ? 'Nilai Terbaik' : 'Best Quiz'}: ${best.score}/${best.total} (${pct}%)`
-                          : lang === 'id' ? 'Belum dikerjakan' : 'Ready to explore!'}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-fun font-bold text-sm text-[#D95B24] group-hover:translate-x-1 transition">
-                        {lang === 'id' ? 'Buka Bab' : 'Open'} <ArrowRight className="w-4 h-4" />
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-dashed border-[#1F2933]/20">
+            <span className="text-xs font-fun font-bold uppercase text-[#475569] mr-1">
+              🧭 {lang === 'id' ? 'Bidang IPAS:' : 'IPAS Domain:'}
+            </span>
+            <button
+              onClick={() => setStrandFilter('all')}
+              className={`px-3 py-1.5 rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer ${
+                strandFilter === 'all' ? 'bg-[#224E7A] text-white' : 'bg-white hover:bg-[#E3F1FA]'
+              }`}
+            >
+              {lang === 'id' ? 'Semua Bidang' : 'All Domains'}
+            </button>
+            {(['biology', 'matter-earth', 'physics', 'social'] as IpasStrand[]).map((st) => (
+              <button
+                key={st}
+                onClick={() => setStrandFilter(st)}
+                className={`px-3 py-1.5 rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+                  strandFilter === st ? 'bg-[#224E7A] text-white' : 'bg-white hover:bg-[#FFF8D6]'
+                }`}
+              >
+                {STRAND_META[st].emoji} {lang === 'id' ? STRAND_META[st].label.id : STRAND_META[st].label.en}
+              </button>
+            ))}
+          </div>
         </div>
+
+        {/* Chapters Grid */}
+        {filteredChapters.length === 0 ? (
+          <div className="scrapbook-card rounded-3xl p-10 text-center bg-[#FFFDF7]">
+            <div className="text-4xl mb-2">🔍</div>
+            <p className="font-fun font-bold text-base">
+              <Bi inline lang={lang} text={{ en: 'No chapters match both filters — try selecting "All Domains"!', id: 'Belum ada bab pada kombinasi filter ini — coba pilih "Semua Bidang"!' }} />
+            </p>
+            <button
+              onClick={() => { setGradeFilter('all'); setStrandFilter('all'); }}
+              className="mt-3 px-4 py-2 rounded-xl bg-[#EE7B24] text-white font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
+            >
+              Reset Filter
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {filteredChapters.map((ch, idx) => {
+              const best = progress.chapterQuizBest[ch.id];
+              const pct = best ? Math.round((best.score / best.total) * 100) : 0;
+              const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
+              const tapeColors = ['orange', 'yellow', 'blue', 'green', 'cream', 'orange'] as const;
+              const strand = STRAND_META[ch.strand];
+              const grade = GRADE_META[ch.grade];
+
+              return (
+                <article
+                  key={ch.id}
+                  onClick={() => onSelectChapter(ch.id)}
+                  className="relative scrapbook-card scrapbook-card-hover rounded-3xl overflow-hidden cursor-pointer flex flex-col group"
+                >
+                  <WashiTape
+                    color={tapeColors[idx % tapeColors.length]}
+                    className={`absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 ${idx % 2 === 0 ? '-rotate-2' : 'rotate-2'}`}
+                  />
+
+                  <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-[#1F2933] bg-[#F3EAD6]">
+                    <img
+                      src={ch.image}
+                      alt={ch.title.en}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    />
+                    <div className="absolute top-3 left-3 flex items-center gap-1.5">
+                      <span className="px-2.5 py-1 rounded-full bg-[#FFFDF7]/95 border-2 border-[#1F2933] font-fun font-bold text-xs shadow-sm">
+                        {ch.emoji} {lang === 'id' ? `Bab ${ch.number}` : `Ch. ${ch.number}`}
+                      </span>
+                      <span className={`px-2.5 py-1 rounded-full border-2 border-[#1F2933] font-fun font-bold text-[11px] shadow-sm ${grade.bg}`}>
+                        {lang === 'id' ? `Kelas ${ch.grade}` : `Grade ${ch.grade}`}
+                      </span>
+                    </div>
+                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#1F2933]/85 text-[#F7CB3D] font-fun font-bold text-xs flex items-center gap-1">
+                      {[1, 2, 3].map((s) => (
+                        <Star
+                          key={s}
+                          className={`w-3.5 h-3.5 ${s <= stars ? 'fill-[#F7CB3D] text-[#F7CB3D]' : 'text-white/30'}`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                    <div>
+                      <div className="flex flex-wrap gap-1.5 mb-2">
+                        <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-fun font-bold border ${strand.pillClass}`}>
+                          {strand.emoji} {lang === 'id' ? strand.label.id : strand.label.en}
+                        </span>
+                      </div>
+                      <h3 className="text-xl font-editorial font-extrabold text-[#1F2933] group-hover:text-[#D95B24] transition">
+                        <Bi lang={lang} text={ch.title} idClassName="text-sm font-bold text-[#224E7A] italic mt-0.5" />
+                      </h3>
+                      <p className="text-xs sm:text-sm font-semibold text-[#475569] mt-2 leading-relaxed">
+                        <Bi lang={lang} text={ch.subtitle} idClassName="text-xs opacity-80 italic mt-1" />
+                      </p>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap gap-1.5 text-[11px] font-fun font-bold">
+                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#FEE2E2] text-[#991B1B]">
+                          <Video className="w-3 h-3" /> 2 YT Videos
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#E5F6DF] text-[#1D5A20]">
+                          <FlaskConical className="w-3 h-3" /> 1 Live Lab
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#FFF3CC] text-[#8E5300]">
+                          <CheckCircle2 className="w-3 h-3" /> 20 Tests
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-2 border-t border-[#1F2933]/15">
+                        <span className="text-xs font-fun font-bold text-[#475569]">
+                          {best
+                            ? `${lang === 'id' ? 'Nilai Terbaik' : 'Best Quiz'}: ${best.score}/${best.total} (${pct}%)`
+                            : lang === 'id' ? 'Siap dipelajari!' : 'Ready to explore!'}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-fun font-bold text-sm text-[#D95B24] group-hover:translate-x-1 transition">
+                          {lang === 'id' ? 'Buka Bab' : 'Open'} <ArrowRight className="w-4 h-4" />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       <TornDivider topColor="#FAF5E8" bottomColor="#F8CE46" />
 
       {/* ================================================================ */}
       {/* PANEL 3: CRUMPLED SUNNY YELLOW + SWIRLING BLUE WAVE TEST ARENA!  */}
-      {/* (Directly echoes the gorgeous 3rd panel in user's reference!)    */}
       {/* ================================================================ */}
       <section className="relative crumpled-yellow paper-grain py-14 sm:py-20 overflow-hidden">
         <SwirlingWaveCorner className="pointer-events-none absolute left-0 bottom-0 h-full w-32 sm:w-52 opacity-90" />
@@ -340,15 +433,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7">
                 <span className="inline-block px-3.5 py-1 rounded-full bg-[#224E7A] text-white font-fun font-bold text-xs">
-                  🏆 <Bi inline lang={lang} text={{ en: 'Packed With Understanding Tests!', id: 'Penuh Test Uji Pemahaman Seru!' }} />
+                  🏆 <Bi inline lang={lang} text={{ en: '265+ Interactive IPAS Understanding Tests!', id: '265+ Soal Uji Pemahaman IPAS Kelas 4, 5 & 6!' }} />
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-editorial font-extrabold mt-3 text-[#1F2933]">
-                  <Bi lang={lang} text={{ en: 'Ready to Prove Your Physics Superpowers?', id: 'Siap Buktikan Kekuatan Fisikamu?' }} idClassName="text-lg sm:text-xl text-[#224E7A] italic mt-1" />
+                  <Bi lang={lang} text={{ en: 'Ready to Prove Your IPAS Superpowers?', id: 'Siap Buktikan Penguasaan IPAS-mu?' }} idClassName="text-lg sm:text-xl text-[#224E7A] italic mt-1" />
                 </h2>
                 <p className="mt-3 text-sm sm:text-base font-semibold text-[#334155]">
                   <Bi lang={lang} text={{
-                    en: 'Practice makes brilliant scientists! Challenge yourself across 5 fun bilingual test modes — with instant explanations, stars, XP, and a printable Physics Explorer Certificate!',
-                    id: 'Berlatih membuatmu jadi ilmuwan hebat! Tantang dirimu di 5 mode tes seru — lengkap dengan pembahasan langsung, bintang, XP, dan Sertifikat Penjelajah Fisika!',
+                    en: 'Take Grade 4, Grade 5, or Grade 6 IPAS exams, solve 12 Cambridge Enquiry Detective cases, smash 16 science & geography myths, and print your Official IPAS Mastery Certificate!',
+                    id: 'Ikuti Ujian IPAS khusus Kelas 4, Kelas 5, Kelas 6, atau gabungan! Pecahkan 12 kasus Detektif Ilmiah, bongkar 16 Mitos IPAS, dan cetak Sertifikat Penguasaan IPAS resmimu!',
                   }} idClassName="text-sm text-[#475569] italic mt-1" />
                 </p>
 
@@ -357,16 +450,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   className="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#224E7A] hover:bg-[#193B5E] text-white font-fun font-bold text-base border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] cursor-pointer"
                 >
                   <Trophy className="w-5 h-5 text-[#F7CB3D]" />
-                  <Bi inline lang={lang} text={{ en: 'Enter the Test Arena Now!', id: 'Masuk ke Arena Uji Pemahaman!' }} />
+                  <Bi inline lang={lang} text={{ en: 'Enter the IPAS Test Arena!', id: 'Masuk ke Arena Uji IPAS!' }} />
                 </button>
               </div>
 
               <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
-                  { emoji: '📝', title: { en: '6 Chapter Quizzes', id: '6 Kuis Per Bab' }, sub: '48 MCQs + 36 T/F + 36 Match' },
-                  { emoji: '🏅', title: { en: '20-Q Mega Exam', id: 'Ujian Akhir 20 Soal' }, sub: 'With Mastery Certificate!' },
-                  { emoji: '🕵️', title: { en: 'Fair Test Detective', id: 'Detektif Fair Test' }, sub: '8 Cambridge Enquiry Cases' },
-                  { emoji: '⚡', title: { en: '60s Lightning & Myths', id: 'Kuis Kilat & Mitos' }, sub: 'Fast Arcade + 12 Myths!' },
+                  { emoji: '📝', title: { en: '12 Chapter Quizzes', id: '12 Kuis Per Bab' }, sub: '96 MCQs + 72 T/F + 72 Match' },
+                  { emoji: '🏅', title: { en: 'Grade 4/5/6 Exams', id: 'Ujian Kelas 4, 5, 6' }, sub: 'With Printable Certificate!' },
+                  { emoji: '🕵️', title: { en: 'Enquiry Detective', id: 'Detektif Ilmiah' }, sub: '12 Biology/Physics/IPS Cases' },
+                  { emoji: '⚡', title: { en: '60s Arcade & Myths', id: 'Kuis Kilat & Mitos' }, sub: 'Speed Run + 16 IPAS Myths!' },
                 ].map((box, i) => (
                   <div
                     key={i}

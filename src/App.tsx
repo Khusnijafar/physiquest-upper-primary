@@ -23,7 +23,7 @@ const DEFAULT_PROGRESS: UserProgress = {
   masteredVocab: [],
 };
 
-const STORAGE_KEY = 'physiquest_upper_primary_v1';
+const STORAGE_KEY = 'ipasquest_upper_primary_v2';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
@@ -31,7 +31,7 @@ export default function App() {
   const [lang, setLang] = useState<LangMode>('bilingual');
   const [progress, setProgress] = useState<UserProgress>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('physiquest_upper_primary_v1');
       if (saved) return { ...DEFAULT_PROGRESS, ...JSON.parse(saved) };
     } catch {
       // ignore storage errors
@@ -158,6 +158,7 @@ export default function App() {
   const handleResetProgress = () => {
     setProgress(DEFAULT_PROGRESS);
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('physiquest_upper_primary_v1');
   };
 
   return (
@@ -230,17 +231,17 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div>
             <div className="font-editorial font-extrabold text-xl">
-              ☀️ Physi<span className="text-[#F7CB3D]">Quest</span>! — Upper Primary Physics
+              🌏 IPAS<span className="text-[#F7CB3D]">Quest</span>! — IPAS SD Kelas 4, 5 & 6
             </div>
             <p className="text-xs text-[#CBE2EE] mt-1 font-semibold">
-              Bilingual English–Indonesia • Kurikulum Merdeka IPAS (Fase B & C) × Cambridge Primary Science (Stages 4–6)
+              Bilingual English–Indonesia • Kurikulum Merdeka IPAS (Fase B & C) × Cambridge Primary Science & Global Perspectives
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2 text-xs font-fun font-bold">
-            <span className="px-3 py-1 rounded-full bg-white/10">6 Physics Chapters</span>
-            <span className="px-3 py-1 rounded-full bg-white/10">12 Kid YouTube Lessons</span>
-            <span className="px-3 py-1 rounded-full bg-white/10">6 Interactive Labs</span>
-            <span className="px-3 py-1 rounded-full bg-white/10">140+ Understanding Tests</span>
+            <span className="px-3 py-1 rounded-full bg-white/10">12 IPAS Chapters</span>
+            <span className="px-3 py-1 rounded-full bg-white/10">24 Kid YouTube Lessons</span>
+            <span className="px-3 py-1 rounded-full bg-white/10">12 Interactive Labs</span>
+            <span className="px-3 py-1 rounded-full bg-white/10">265+ Tests</span>
           </div>
         </div>
       </footer>

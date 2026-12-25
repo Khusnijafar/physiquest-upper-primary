@@ -1,4 +1,6 @@
 export type LangMode = 'bilingual' | 'id' | 'en';
+export type GradeLevel = 4 | 5 | 6;
+export type IpasStrand = 'physics' | 'biology' | 'matter-earth' | 'social';
 
 export interface BiText {
   en: string;
@@ -78,6 +80,8 @@ export interface MatchPair {
 export interface Chapter {
   id: string;
   number: number;
+  grade: GradeLevel;
+  strand: IpasStrand;
   slug: string;
   title: BiText;
   subtitle: BiText;

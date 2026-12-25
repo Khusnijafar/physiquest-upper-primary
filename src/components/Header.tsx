@@ -20,19 +20,19 @@ export const Header: React.FC<HeaderProps> = ({
   progress,
 }) => {
   const rank =
-    progress.xp >= 600
-      ? { en: 'Grand Physicist', id: 'Fisikawan Juara', icon: '🏆' }
-      : progress.xp >= 300
-        ? { en: 'Lab Scientist', id: 'Ilmuwan Lab', icon: '🔬' }
-        : progress.xp >= 100
-          ? { en: 'Science Scout', id: 'Penjelajah Sains', icon: '🧭' }
+    progress.xp >= 900
+      ? { en: 'Grand IPAS Scholar', id: 'Cendekia IPAS Juara', icon: '🏆' }
+      : progress.xp >= 450
+        ? { en: 'Science & World Pro', id: 'Penjelajah Nusantara', icon: '🔬' }
+        : progress.xp >= 150
+          ? { en: 'IPAS Scout', id: 'Pengamat IPAS', icon: '🧭' }
           : { en: 'Junior Explorer', id: 'Penjelajah Cilik', icon: '🌟' };
 
   const navItems: Array<{ id: NavTab; icon: React.ReactNode; en: string; idLabel: string }> = [
     { id: 'home', icon: <Compass className="w-4 h-4" />, en: 'Explore', idLabel: 'Beranda' },
-    { id: 'chapter', icon: <BookOpen className="w-4 h-4" />, en: 'Chapters', idLabel: 'Bab Materi' },
-    { id: 'labs', icon: <FlaskConical className="w-4 h-4" />, en: 'Virtual Labs', idLabel: 'Lab Virtual' },
-    { id: 'tests', icon: <Trophy className="w-4 h-4" />, en: 'Test Arena', idLabel: 'Uji Pemahaman' },
+    { id: 'chapter', icon: <BookOpen className="w-4 h-4" />, en: 'Chapters', idLabel: 'Bab IPAS' },
+    { id: 'labs', icon: <FlaskConical className="w-4 h-4" />, en: '12 Labs', idLabel: '12 Lab' },
+    { id: 'tests', icon: <Trophy className="w-4 h-4" />, en: 'Test Arena', idLabel: 'Uji Paham' },
     { id: 'glossary', icon: <Award className="w-4 h-4" />, en: 'Dictionary', idLabel: 'Kamus & Piala' },
   ];
 
@@ -45,14 +45,14 @@ export const Header: React.FC<HeaderProps> = ({
           className="flex items-center gap-2.5 group cursor-pointer text-left"
         >
           <div className="w-10 h-10 rounded-xl bg-[#F7CB3D] border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] flex items-center justify-center text-xl group-hover:rotate-6 transition">
-            ☀️
+            🌏
           </div>
           <div>
             <div className="font-editorial font-extrabold text-lg sm:text-xl leading-none tracking-tight text-[#1F2933]">
-              Physi<span className="text-[#D95B24]">Quest</span>!
+              IPAS<span className="text-[#D95B24]">Quest</span>!
             </div>
             <div className="text-[10px] sm:text-[11px] font-fun font-bold text-[#224E7A] leading-tight">
-              Merdeka × Cambridge • Upper Primary
+              Kelas 4, 5 & 6 • Merdeka × Cambridge
             </div>
           </div>
         </button>
@@ -72,9 +72,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 {item.icon}
-                <span>
-                  {lang === 'id' ? item.idLabel : lang === 'en' ? item.en : `${item.en}`}
-                </span>
+                <span>{lang === 'id' ? item.idLabel : item.en}</span>
               </button>
             );
           })}
@@ -82,7 +80,6 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Right Controls: Language Switcher & XP */}
         <div className="flex items-center gap-2">
-          {/* Bilingual Switcher */}
           <div
             className="inline-flex items-center rounded-xl border-2 border-[#1F2933] bg-[#FFFDF7] p-0.5 shadow-[2px_2px_0px_#1F2933]"
             title="Switch Language Mode / Ganti Bahasa"
@@ -103,11 +100,10 @@ export const Header: React.FC<HeaderProps> = ({
             ))}
           </div>
 
-          {/* XP Badge */}
           <button
             onClick={() => onNavigate('glossary')}
             className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F7CB3D] border-2 border-[#1F2933] shadow-[2px_2px_0px_#1F2933] font-fun font-bold text-xs cursor-pointer hover:bg-[#F5B82E]"
-            title="View Trophy Room"
+            title={lang === 'id' ? rank.id : rank.en}
           >
             <span>{rank.icon}</span>
             <span>{progress.xp} XP</span>

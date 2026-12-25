@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { CHAPTERS } from '../data/chapters';
-import { Chapter, LangMode, UserProgress } from '../types/curriculum';
+import { CHAPTERS, GRADE_META, STRAND_META } from '../data/chapters';
+import { Chapter, GradeLevel, LangMode, UserProgress } from '../types/curriculum';
 import { Bi, WashiTape } from './CollageDecor';
 import { ChapterLabRenderer } from './labs/PhysicsLabHub';
 import { MatchGame, MultipleChoiceQuiz, TrueFalseQuiz } from './QuizEngine';
@@ -54,13 +54,18 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
   const [testMode, setTestMode] = useState<TestSubMode>('mcq');
   const [quickChecks, setQuickChecks] = useState<Record<string, number>>({});
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
+  const [navGrade, setNavGrade] = useState<GradeLevel>(chapter.grade);
 
   const activeVideo = chapter.videos[videoIdx] || chapter.videos[0];
   const chIndex = CHAPTERS.findIndex((c) => c.id === chapter.id);
   const prevChapter = chIndex > 0 ? CHAPTERS[chIndex - 1] : null;
   const nextChapter = chIndex < CHAPTERS.length - 1 ? CHAPTERS[chIndex + 1] : null;
+  const strand = STRAND_META[chapter.strand];
+  const grade = GRADE_META[chapter.grade];
 
   const switchChapter = (id: string) => {
+    const target = CHAPTERS.find((c) => c.id === id);
+    if (target) setNavGrade(target.grade);
     onSelectChapter(id);
     setVideoIdx(0);
     setTab('concepts');
@@ -69,24 +74,39 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-      {/* Chapter Quick Pill Strip */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
-        {CHAPTERS.map((c) => {
-          const active = c.id === chapter.id;
-          return (
+      {/* Grade-Grouped Chapter Quick Navigator */}
+      <div className="scrapbook-card rounded-2xl p-3.5 bg-[#FFFDF7] space-y-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          {([4, 5, 6] as GradeLevel[]).map((g) => (
             <button
-              key={c.id}
-              onClick={() => switchChapter(c.id)}
-              className={`shrink-0 px-3.5 py-1.5 rounded-full font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer transition ${
-                active
-                  ? 'bg-[#EE7B24] text-white shadow-[2px_3px_0px_#1F2933]'
-                  : 'bg-[#FFFDF7] hover:bg-[#FFF5D6]'
+              key={g}
+              onClick={() => setNavGrade(g)}
+              className={`px-3 py-1 rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+                navGrade === g ? 'bg-[#224E7A] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-[#FAF5E8] hover:bg-[#FFF5D6]'
               }`}
             >
-              {c.emoji} {lang === 'id' ? `Bab ${c.number}` : `Ch ${c.number}`}: {lang === 'id' ? c.title.id.split('&')[0] : c.title.en.split('&')[0]}
+              {GRADE_META[g].emoji} {lang === 'id' ? GRADE_META[g].label.id : GRADE_META[g].label.en}
             </button>
-          );
-        })}
+          ))}
+        </div>
+        <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+          {CHAPTERS.filter((c) => c.grade === navGrade).map((c) => {
+            const active = c.id === chapter.id;
+            return (
+              <button
+                key={c.id}
+                onClick={() => switchChapter(c.id)}
+                className={`shrink-0 px-3.5 py-1.5 rounded-full font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer transition ${
+                  active
+                    ? 'bg-[#EE7B24] text-white shadow-[2px_3px_0px_#1F2933]'
+                    : 'bg-white hover:bg-[#FFF5D6]'
+                }`}
+              >
+                {c.emoji} {lang === 'id' ? `Bab ${c.number}` : `Ch ${c.number}`}: {lang === 'id' ? c.title.id.split('&')[0] : c.title.en.split('&')[0]}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Scrapbook Chapter Header */}
@@ -100,21 +120,21 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
               className="w-full h-full object-cover min-h-[220px]"
             />
             <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#FFFDF7]/95 border-2 border-[#1F2933] font-fun font-bold text-xs">
-              {chapter.emoji} {lang === 'id' ? `Bab ${chapter.number} dari 6` : `Chapter ${chapter.number} of 6`}
+              {chapter.emoji} {lang === 'id' ? `Bab ${chapter.number} dari ${CHAPTERS.length}` : `Chapter ${chapter.number} of ${CHAPTERS.length}`}
             </span>
           </div>
 
           <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4">
             <div>
               <div className="flex flex-wrap gap-2 mb-2.5">
-                <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-fun font-bold border ${chapter.badgeBg}`}>
-                  {lang === 'id' ? chapter.gradeTag.id : chapter.gradeTag.en}
+                <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-fun font-bold border ${grade.bg}`}>
+                  {grade.emoji} {lang === 'id' ? grade.label.id : grade.label.en}
+                </span>
+                <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-fun font-bold border ${strand.pillClass}`}>
+                  {strand.emoji} {lang === 'id' ? strand.label.id : strand.label.en}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-fun font-bold bg-[#E3F1FA] text-[#1D476E] border border-[#3B74A8]">
                   🇬🇧 Cambridge Inquiry
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-fun font-bold bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34]">
-                  🇮🇩 Kurikulum Merdeka
                 </span>
               </div>
 
@@ -125,14 +145,12 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 <Bi lang={lang} text={chapter.subtitle} idClassName="text-xs sm:text-sm italic opacity-85 mt-1" />
               </p>
 
-              {/* Curriculum Reference Box */}
               <div className="mt-3 rounded-xl bg-[#FAF5E8] border border-[#1F2933]/25 p-3 text-xs space-y-1">
                 <div><strong>🇮🇩 Merdeka:</strong> {lang === 'id' ? chapter.merdekaRef.id : chapter.merdekaRef.en}</div>
                 <div><strong>🇬🇧 Cambridge:</strong> {lang === 'id' ? chapter.cambridgeRef.id : chapter.cambridgeRef.en}</div>
               </div>
             </div>
 
-            {/* Learning Goals */}
             <div>
               <div className="font-fun font-bold text-xs uppercase text-[#224E7A] mb-1.5">
                 🎯 <Bi inline lang={lang} text={{ en: 'What You Will Master:', id: 'Tujuan Belajar Bab Ini:' }} />
@@ -177,9 +195,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         })}
       </div>
 
-      {/* ================================================================ */}
-      {/* TAB 1: CONCEPTS & CAMBRIDGE FAIR TEST                            */}
-      {/* ================================================================ */}
+      {/* TAB 1: CONCEPTS & FAIR TEST */}
       {tab === 'concepts' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-6">
@@ -205,7 +221,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                     <Bi lang={lang} text={concept.body} idClassName="text-sm text-[#475569] italic mt-2 pt-2 border-t border-dashed border-[#1F2933]/15" />
                   </p>
 
-                  {/* Real World + Fun Fact */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-5">
                     <div className="rounded-2xl bg-[#E5F6DF]/80 border-2 border-[#3A7D34] p-4">
                       <div className="font-fun font-bold text-xs uppercase text-[#1D5A20] flex items-center gap-1.5 mb-1">
@@ -228,7 +243,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                     </div>
                   </div>
 
-                  {/* Embedded Mini Quick Check! */}
                   {concept.quickCheck && (
                     <div className="mt-5 rounded-2xl bg-[#EEF6FA] border-2 border-[#224E7A] p-4 space-y-3">
                       <div className="font-fun font-bold text-xs uppercase text-[#1D476E]">
@@ -278,13 +292,13 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
             })}
           </div>
 
-          {/* Cambridge Fair Test Investigation Card */}
+          {/* Cambridge Fair Test / Enquiry Investigation Card */}
           <div className="relative rounded-3xl border-[3px] border-[#1F2933] crumpled-green paper-grain p-6 sm:p-8 shadow-[6px_7px_0px_#1F2933]">
             <WashiTape color="cream" className="absolute -top-3 left-10 -rotate-3" />
             <div className="bg-[#FFFDF7] rounded-2xl border-2 border-[#1F2933] p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34] font-fun font-bold text-xs">
-                  <Scale className="w-3.5 h-3.5" /> Cambridge Fair Test Investigation Guide
+                  <Scale className="w-3.5 h-3.5" /> Cambridge Enquiry & Fair Test Guide
                 </span>
                 <button
                   onClick={() => setTab('lab')}
@@ -303,13 +317,13 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                 <div className="rounded-xl bg-[#FFF0DB] border-2 border-[#EE7B24] p-4">
-                  <div className="font-fun font-bold text-xs uppercase text-[#B84710]">1. Change (Independent)</div>
+                  <div className="font-fun font-bold text-xs uppercase text-[#B84710]">1. Change / Compare</div>
                   <p className="text-xs sm:text-sm font-semibold mt-1">
                     <Bi lang={lang} text={chapter.fairTest.changeVar} idClassName="text-xs italic opacity-85 mt-1" />
                   </p>
                 </div>
                 <div className="rounded-xl bg-[#E3F1FA] border-2 border-[#224E7A] p-4">
-                  <div className="font-fun font-bold text-xs uppercase text-[#1D476E]">2. Measure (Dependent)</div>
+                  <div className="font-fun font-bold text-xs uppercase text-[#1D476E]">2. Measure / Observe</div>
                   <p className="text-xs sm:text-sm font-semibold mt-1">
                     <Bi lang={lang} text={chapter.fairTest.measureVar} idClassName="text-xs italic opacity-85 mt-1" />
                   </p>
@@ -339,12 +353,9 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         </div>
       )}
 
-      {/* ================================================================ */}
-      {/* TAB 2: YOUTUBE VIDEO THEATER (2 Verified Kid Videos per Chapter) */}
-      {/* ================================================================ */}
+      {/* TAB 2: YOUTUBE VIDEO THEATER */}
       {tab === 'videos' && (
         <div className="space-y-5">
-          {/* Video Picker */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {chapter.videos.map((v, idx) => {
               const watched = progress.watchedVideos.includes(v.id);
@@ -376,7 +387,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
             })}
           </div>
 
-          {/* Scrapbook Cinema Frame */}
           <div className="relative scrapbook-card rounded-3xl p-4 sm:p-6 bg-[#FFFDF7]">
             <WashiTape color="orange" className="absolute -top-3 left-1/2 -translate-x-1/2 -rotate-1" />
 
@@ -420,7 +430,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 </div>
               </div>
 
-              {/* Bilingual Video Watching Guide */}
               <div className="lg:col-span-4 rounded-2xl bg-[#FAF5E8] border-2 border-[#1F2933] p-4 space-y-3">
                 <div className="font-fun font-bold text-xs uppercase text-[#D95B24]">
                   📝 <Bi inline lang={lang} text={{ en: 'Bilingual Video Study Guide', id: 'Panduan Belajar Video' }} />
@@ -445,9 +454,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         </div>
       )}
 
-      {/* ================================================================ */}
-      {/* TAB 3: INTERACTIVE CHAPTER PHYSICS LAB                           */}
-      {/* ================================================================ */}
+      {/* TAB 3: INTERACTIVE LAB */}
       {tab === 'lab' && (
         <ChapterLabRenderer
           chapterId={chapter.id}
@@ -456,17 +463,13 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         />
       )}
 
-      {/* ================================================================ */}
-      {/* TAB 4: BILINGUAL FLIP FLASHCARDS                                 */}
-      {/* ================================================================ */}
+      {/* TAB 4: FLASHCARDS */}
       {tab === 'vocab' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-2xl font-editorial font-extrabold">
-                🃏 <Bi inline lang={lang} text={{ en: 'Bilingual Science Flashcards (Tap to Flip!)', id: 'Kartu Kosakata Sains EN–ID (Ketuk untuk Balik!)' }} />
-              </h2>
-            </div>
+            <h2 className="text-2xl font-editorial font-extrabold">
+              🃏 <Bi inline lang={lang} text={{ en: 'Bilingual IPAS Flashcards (Tap to Flip!)', id: 'Kartu Kosakata IPAS EN–ID (Ketuk untuk Balik!)' }} />
+            </h2>
             <span className="px-3 py-1 rounded-full bg-[#FFF8D6] border-2 border-[#1F2933] font-fun font-bold text-xs">
               {chapter.vocab.filter((v) => progress.masteredVocab.includes(v.termEn)).length} / {chapter.vocab.length} Mastered
             </span>
@@ -531,9 +534,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         </div>
       )}
 
-      {/* ================================================================ */}
-      {/* TAB 5: 3-IN-1 CHAPTER UNDERSTANDING TESTS!                       */}
-      {/* ================================================================ */}
+      {/* TAB 5: CHAPTER TESTS */}
       {tab === 'tests' && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -599,7 +600,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         </div>
       )}
 
-      {/* Bottom Prev/Next Chapter Navigator */}
+      {/* Prev / Next Chapter Navigator */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-dashed border-[#1F2933]/20">
         {prevChapter ? (
           <button

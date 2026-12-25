@@ -3,7 +3,9 @@ import { Chapter } from '../types/curriculum';
 export const CHAPTERS_PART_2: Chapter[] = [
   {
     id: 'electricity-circuits',
-    number: 4,
+    number: 10,
+    grade: 6,
+    strand: 'physics',
     slug: 'electricity-circuits',
     title: {
       en: 'Electricity & Circuits',
@@ -14,8 +16,8 @@ export const CHAPTERS_PART_2: Chapter[] = [
       id: 'Rakit rangkaian seri & paralel menyala, uji konduktor vs. isolator, dan baca simbol rangkaian listrik!',
     },
     gradeTag: {
-      en: 'Grade 5–6 • Cambridge Stage 4 & 6',
-      id: 'Kelas 5–6 SD • Cambridge Stage 4 & 6',
+      en: 'Grade 6 • Cambridge Stage 6 Physics',
+      id: 'Kelas 6 SD • IPAS Fisika (Fase C)',
     },
     merdekaRef: {
       en: 'Kurikulum Merdeka IPAS Kelas 5 & 6: Electrical Energy, Series & Parallel Circuits',
@@ -336,7 +338,9 @@ export const CHAPTERS_PART_2: Chapter[] = [
   },
   {
     id: 'magnets-magnetism',
-    number: 5,
+    number: 8,
+    grade: 5,
+    strand: 'physics',
     slug: 'magnets-magnetism',
     title: {
       en: 'Magnets & Magnetism',
@@ -347,8 +351,8 @@ export const CHAPTERS_PART_2: Chapter[] = [
       id: 'Jelajahi medan magnet tak terlihat, kutub Utara & Selatan, logam magnetik, kompas, dan elektromagnet!',
     },
     gradeTag: {
-      en: 'Grade 4–5 • Cambridge Stage 4–5',
-      id: 'Kelas 4–5 SD • Cambridge Stage 4–5',
+      en: 'Grade 5 • Cambridge Stage 5 Physics',
+      id: 'Kelas 5 SD • IPAS Fisika (Fase C)',
     },
     merdekaRef: {
       en: 'Kurikulum Merdeka IPAS Kelas 4 & 5: Magnetic Forces, Properties & Making Magnets',
@@ -653,7 +657,9 @@ export const CHAPTERS_PART_2: Chapter[] = [
   },
   {
     id: 'energy-heat-space',
-    number: 6,
+    number: 11,
+    grade: 6,
+    strand: 'matter-earth',
     slug: 'energy-heat-space',
     title: {
       en: 'Energy, Heat & Space Physics',
@@ -664,8 +670,8 @@ export const CHAPTERS_PART_2: Chapter[] = [
       id: 'Ubah bentuk energi, lacak perpindahan panas konduksi/konveksi/radiasi, dan jelajahi rotasi Bumi, musim & Tata Surya!',
     },
     gradeTag: {
-      en: 'Grade 4–6 • Cambridge Stage 4–6',
-      id: 'Kelas 4–6 SD • Cambridge Stage 4–6',
+      en: 'Grade 6 • Cambridge Stage 6 Earth & Space',
+      id: 'Kelas 6 SD • IPAS Energi & Antariksa (Fase C)',
     },
     merdekaRef: {
       en: 'Kurikulum Merdeka IPAS Kelas 4–6: Energy Transformation, Heat Transfer & Exploring Earth and Space',

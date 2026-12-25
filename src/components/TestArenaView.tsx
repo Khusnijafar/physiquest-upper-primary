@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import confetti from 'canvas-confetti';
-import { ALL_QUIZ_QUESTIONS, CHAPTERS } from '../data/chapters';
+import { ALL_QUIZ_QUESTIONS, CHAPTERS, GRADE_META } from '../data/chapters';
 import { FAIR_TEST_CHALLENGES, MYTH_BUSTERS } from '../data/assessments';
-import { LangMode, QuizQuestion, UserProgress } from '../types/curriculum';
+import { GradeLevel, LangMode, QuizQuestion, UserProgress } from '../types/curriculum';
 import { Bi, WashiTape } from './CollageDecor';
 import { MultipleChoiceQuiz } from './QuizEngine';
 import { Trophy, Zap, SearchCheck, ShieldAlert, BookCheck, Timer, RotateCcw, Award } from 'lucide-react';
@@ -30,17 +30,22 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
 }) => {
   const [mode, setMode] = useState<ArenaMode>('menu');
   const [quickChapterId, setQuickChapterId] = useState(CHAPTERS[0].id);
+  const [chapterListGrade, setChapterListGrade] = useState<'all' | GradeLevel>('all');
+  const [examGrade, setExamGrade] = useState<'all' | GradeLevel>('all');
 
-  // Mega Exam state (20 shuffled questions across all 6 chapters!)
   const [examSeed, setExamSeed] = useState(1);
   const megaQuestions = useMemo(() => {
-    const shuffled = [...ALL_QUIZ_QUESTIONS].sort((a, b) => {
+    const pool =
+      examGrade === 'all'
+        ? ALL_QUIZ_QUESTIONS
+        : CHAPTERS.filter((c) => c.grade === examGrade).flatMap((c) => c.quiz);
+    const shuffled = [...pool].sort((a, b) => {
       const ha = (a.id.charCodeAt(2) * 31 + a.id.charCodeAt(a.id.length - 1) * examSeed) % 97;
       const hb = (b.id.charCodeAt(2) * 31 + b.id.charCodeAt(b.id.length - 1) * examSeed) % 97;
       return ha - hb;
     });
     return shuffled.slice(0, 20);
-  }, [examSeed]);
+  }, [examSeed, examGrade]);
 
   const [studentName, setStudentName] = useState('');
   const [lastMegaResult, setLastMegaResult] = useState<{ score: number; total: number } | null>(null);
@@ -89,6 +94,14 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
   };
 
   const quickChapter = CHAPTERS.find((c) => c.id === quickChapterId) || CHAPTERS[0];
+  const visibleScoreChapters = chapterListGrade === 'all' ? CHAPTERS : CHAPTERS.filter((c) => c.grade === chapterListGrade);
+
+  const launchExam = (gradeChoice: 'all' | GradeLevel) => {
+    setExamGrade(gradeChoice);
+    setExamSeed((s) => s + 1);
+    setLastMegaResult(null);
+    setMode('mega-exam');
+  };
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-10 space-y-6">
@@ -98,10 +111,10 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="inline-block px-3 py-1 rounded-full bg-[#224E7A] text-white font-fun font-bold text-xs">
-              🏆 <Bi inline lang={lang} text={{ en: '140+ Questions • 5 Assessment Modes', id: '140+ Soal • 5 Mode Uji Pemahaman' }} />
+              🏆 <Bi inline lang={lang} text={{ en: '265+ Questions • Grades 4, 5 & 6 • 5 Test Modes', id: '265+ Soal • Kelas 4, 5 & 6 • 5 Mode Uji Pemahaman' }} />
             </span>
             <h1 className="text-3xl sm:text-4xl font-editorial font-extrabold mt-2 text-[#1F2933]">
-              <Bi lang={lang} text={{ en: 'Physics Understanding Test Arena', id: 'Arena Test Uji Pemahaman Fisika SD' }} idClassName="text-lg sm:text-xl text-[#224E7A] italic mt-1" />
+              <Bi lang={lang} text={{ en: 'IPAS Understanding Test Arena', id: 'Arena Test Uji Pemahaman IPAS SD' }} idClassName="text-lg sm:text-xl text-[#224E7A] italic mt-1" />
             </h1>
           </div>
 
@@ -116,18 +129,16 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
         </div>
       </div>
 
-      {/* ================================================================ */}
-      {/* ARENA MENU (5 TEST MODES)                                        */}
-      {/* ================================================================ */}
+      {/* ARENA MENU */}
       {mode === 'menu' && (
         <div className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {/* Mode 1: Mega Mixed Exam */}
+            {/* Mode 1: Grade-Targeted or Combined Mega IPAS Exam */}
             <div className="scrapbook-card scrapbook-card-hover rounded-3xl p-6 bg-[#FFFDF7] flex flex-col justify-between gap-4">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="px-3 py-1 rounded-full bg-[#FFF0DB] text-[#B84710] border border-[#EE7B24] font-fun font-bold text-xs">
-                    🏅 Ujian Akhir / Full Exam
+                    🏅 Ujian Akhir IPAS / Full Exam
                   </span>
                   {progress.megaExamBest && (
                     <span className="font-fun font-bold text-xs text-[#2B6E2A]">
@@ -136,30 +147,43 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                   )}
                 </div>
                 <h2 className="text-2xl font-editorial font-extrabold mt-3">
-                  <Bi lang={lang} text={{ en: '20-Question Mega Physics Exam', id: 'Ujian Akhir Fisika 20 Soal' }} idClassName="text-sm text-[#D95B24] italic mt-0.5" />
+                  <Bi lang={lang} text={{ en: '20-Question IPAS Mastery Exam', id: 'Ujian Akhir IPAS 20 Soal (Pilih Kelas!)' }} idClassName="text-sm text-[#D95B24] italic mt-0.5" />
                 </h2>
                 <p className="text-sm font-semibold text-[#475569] mt-2">
                   <Bi lang={lang} text={{
-                    en: 'Randomized questions from ALL 6 chapters! Earn an Official Upper Primary Physics Explorer Certificate when you finish!',
-                    id: '20 soal acak dari SEMUA 6 bab! Dapatkan Sertifikat Penjelajah Fisika SD resmi saat kamu menyelesaikannya!',
+                    en: 'Take a Grade 4, Grade 5, Grade 6, or Combined Upper Primary IPAS exam and unlock your printable Certificate!',
+                    id: 'Pilih ujian khusus Kelas 4, Kelas 5, Kelas 6, atau Gabungan seluruh IPAS SD dan raih Sertifikat Penguasaan IPAS!',
                   }} idClassName="text-xs italic opacity-85 mt-1" />
                 </p>
               </div>
-              <button
-                onClick={() => { setExamSeed((s) => s + 1); setLastMegaResult(null); setMode('mega-exam'); }}
-                className="w-full py-3 rounded-2xl bg-[#EE7B24] hover:bg-[#D95B24] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
-              >
-                <Trophy className="w-4 h-4" />
-                <Bi inline lang={lang} text={{ en: 'Start 20-Question Exam', id: 'Mulai Ujian 20 Soal' }} />
-              </button>
+              <div className="space-y-2">
+                <div className="grid grid-cols-3 gap-2">
+                  {([4, 5, 6] as GradeLevel[]).map((g) => (
+                    <button
+                      key={g}
+                      onClick={() => launchExam(g)}
+                      className="py-2 rounded-xl bg-[#FAF5E8] hover:bg-[#FFF0DB] font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer"
+                    >
+                      {GRADE_META[g].emoji} {lang === 'id' ? `Ujian Kls ${g}` : `Grade ${g}`}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  onClick={() => launchExam('all')}
+                  className="w-full py-3 rounded-2xl bg-[#EE7B24] hover:bg-[#D95B24] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <Trophy className="w-4 h-4" />
+                  <Bi inline lang={lang} text={{ en: 'Start Combined 20-Q IPAS Exam', id: 'Mulai Ujian Gabungan 20 Soal' }} />
+                </button>
+              </div>
             </div>
 
-            {/* Mode 2: Cambridge Fair Test Detective */}
+            {/* Mode 2: Cambridge Scientific & Social Enquiry Detective */}
             <div className="scrapbook-card scrapbook-card-hover rounded-3xl p-6 bg-[#FFFDF7] flex flex-col justify-between gap-4">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="px-3 py-1 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34] font-fun font-bold text-xs">
-                    🔬 Cambridge Scientific Enquiry
+                    🔬 Cambridge Enquiry & Fair Test
                   </span>
                   {progress.fairTestBest && (
                     <span className="font-fun font-bold text-xs text-[#2B6E2A]">
@@ -168,12 +192,12 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                   )}
                 </div>
                 <h2 className="text-2xl font-editorial font-extrabold mt-3">
-                  <Bi lang={lang} text={{ en: 'Fair Test Detective (8 Cases)', id: 'Detektif Uji Adil (8 Kasus Ilmiah)' }} idClassName="text-sm text-[#3A7D34] italic mt-0.5" />
+                  <Bi lang={lang} text={{ en: `Enquiry Detective (${FAIR_TEST_CHALLENGES.length} Cases)`, id: `Detektif Ilmiah IPAS (${FAIR_TEST_CHALLENGES.length} Kasus)` }} idClassName="text-sm text-[#3A7D34] italic mt-0.5" />
                 </h2>
                 <p className="text-sm font-semibold text-[#475569] mt-2">
                   <Bi lang={lang} text={{
-                    en: 'Spot unfair experiments, identify independent/dependent/controlled variables, catch data anomalies, and draw real conclusions!',
-                    id: 'Temukan kesalahan eksperimen, kenali variabel bebas/terikat/kontrol, deteksi data anomali, dan tarik kesimpulan ilmiah!',
+                    en: 'Solve real-world Biology, Matter, Physics, Ecology & Social-Economic investigation mysteries like a Cambridge scientist!',
+                    id: 'Pecahkan kasus investigasi Biologi, Zat, Fisika, Ekosistem, hingga Ekonomi & ASEAN seperti ilmuwan Cambridge!',
                   }} idClassName="text-xs italic opacity-85 mt-1" />
                 </p>
               </div>
@@ -182,7 +206,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                 className="w-full py-3 rounded-2xl bg-[#3A7D34] hover:bg-[#2B6229] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
               >
                 <SearchCheck className="w-4 h-4" />
-                <Bi inline lang={lang} text={{ en: 'Solve 8 Lab Mysteries', id: 'Pecahkan 8 Kasus Lab' }} />
+                <Bi inline lang={lang} text={{ en: `Solve ${FAIR_TEST_CHALLENGES.length} IPAS Mysteries`, id: `Pecahkan ${FAIR_TEST_CHALLENGES.length} Kasus IPAS` }} />
               </button>
             </div>
 
@@ -198,12 +222,12 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                   </span>
                 </div>
                 <h2 className="text-2xl font-editorial font-extrabold mt-3">
-                  <Bi lang={lang} text={{ en: '60-Second Lightning Round!', id: 'Kuis Kilat 60 Detik!' }} idClassName="text-sm text-[#224E7A] italic mt-0.5" />
+                  <Bi lang={lang} text={{ en: '60-Second IPAS Lightning Round!', id: 'Kuis Kilat IPAS 60 Detik!' }} idClassName="text-sm text-[#224E7A] italic mt-0.5" />
                 </h2>
                 <p className="text-sm font-semibold text-[#475569] mt-2">
                   <Bi lang={lang} text={{
-                    en: 'Race the clock! Answer as many Upper Primary Physics questions as you can in 60 seconds and build your streak combo!',
-                    id: 'Berpacu dengan waktu! Jawab soal fisika SD sebanyak mungkin dalam 60 detik dan raih kombo beruntun!',
+                    en: 'Race the clock across all 96 Grade 4–6 IPAS questions and rack up unstoppable streak combos!',
+                    id: 'Berpacu dengan waktu menjawab 96 bank soal IPAS Kelas 4–6 dan kumpulkan skor kombo beruntun!',
                   }} idClassName="text-xs italic opacity-85 mt-1" />
                 </p>
               </div>
@@ -216,7 +240,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
               </button>
             </div>
 
-            {/* Mode 4: Physics Myth Buster */}
+            {/* Mode 4: IPAS Myth Buster */}
             <div className="scrapbook-card scrapbook-card-hover rounded-3xl p-6 bg-[#FFFDF7] flex flex-col justify-between gap-4">
               <div>
                 <div className="flex items-center justify-between">
@@ -228,12 +252,12 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                   </span>
                 </div>
                 <h2 className="text-2xl font-editorial font-extrabold mt-3">
-                  <Bi lang={lang} text={{ en: 'Physics Myth Buster (12 Cards)', id: 'Pembasmi Mitos Fisika (12 Kartu)' }} idClassName="text-sm text-[#DC2626] italic mt-0.5" />
+                  <Bi lang={lang} text={{ en: `IPAS Myth Buster (${MYTH_BUSTERS.length} Cards)`, id: `Pembasmi Mitos IPAS (${MYTH_BUSTERS.length} Kartu)` }} idClassName="text-sm text-[#DC2626] italic mt-0.5" />
                 </h2>
                 <p className="text-sm font-semibold text-[#475569] mt-2">
                   <Bi lang={lang} text={{
-                    en: 'Are all metals magnetic? Do heavy objects fall faster in space? Decide FACT or MYTH on 12 tricky science statements!',
-                    id: 'Apakah semua logam magnetik? Apakah benda berat jatuh lebih cepat di ruang hampa? Tentukan FAKTA atau MITOS!',
+                    en: 'Do orchids kill mango trees? Does Jakarta see sunrise before Papua? Sort FACT vs. MYTH across Biology, Physics, Matter & IPS!',
+                    id: 'Apakah anggrek membunuh mangga? Apakah Jakarta terbit matahari sebelum Papua? Tentukan FAKTA atau MITOS!',
                   }} idClassName="text-xs italic opacity-85 mt-1" />
                 </p>
               </div>
@@ -242,29 +266,51 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                 className="w-full py-3 rounded-2xl bg-[#F7CB3D] hover:bg-[#F5B82E] text-[#1F2933] font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
               >
                 <ShieldAlert className="w-4 h-4" />
-                <Bi inline lang={lang} text={{ en: 'Bust Science Myths!', id: 'Bongkar Mitos Sains!' }} />
+                <Bi inline lang={lang} text={{ en: 'Bust IPAS Myths!', id: 'Bongkar Mitos IPAS!' }} />
               </button>
             </div>
           </div>
 
-          {/* Mode 5: Chapter-by-Chapter Scoreboard & Direct Practice */}
-          <div className="scrapbook-card rounded-3xl p-6 bg-[#FFFDF7]">
-            <div className="flex items-center gap-2 mb-4">
-              <BookCheck className="w-6 h-6 text-[#D95B24]" />
-              <h3 className="text-xl sm:text-2xl font-editorial font-extrabold">
-                <Bi inline lang={lang} text={{ en: 'Chapter-by-Chapter Practice Quizzes', id: 'Kuis Latihan Per Bab (Pilih Bab)' }} />
-              </h3>
+          {/* Mode 5: Chapter-by-Chapter Practice Quizzes (Filterable by Grade 4/5/6) */}
+          <div className="scrapbook-card rounded-3xl p-6 bg-[#FFFDF7] space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <BookCheck className="w-6 h-6 text-[#D95B24]" />
+                <h3 className="text-xl sm:text-2xl font-editorial font-extrabold">
+                  <Bi inline lang={lang} text={{ en: 'Chapter-by-Chapter IPAS Practice (12 Chapters)', id: 'Kuis Latihan Per Bab IPAS (12 Bab)' }} />
+                </h3>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {(['all', 4, 5, 6] as const).map((g) => (
+                  <button
+                    key={String(g)}
+                    onClick={() => setChapterListGrade(g)}
+                    className={`px-3 py-1 rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer ${
+                      chapterListGrade === g ? 'bg-[#224E7A] text-white' : 'bg-[#FAF5E8]'
+                    }`}
+                  >
+                    {g === 'all' ? (lang === 'id' ? 'Semua' : 'All') : `${GRADE_META[g].emoji} Kls ${g}`}
+                  </button>
+                ))}
+              </div>
             </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              {CHAPTERS.map((ch) => {
+              {visibleScoreChapters.map((ch) => {
                 const mcq = progress.chapterQuizBest[ch.id];
                 const tf = progress.chapterTFBest[ch.id];
                 const matchDone = progress.chapterMatchDone.includes(ch.id);
                 return (
                   <div key={ch.id} className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 flex flex-col justify-between gap-3">
                     <div>
-                      <div className="font-fun font-bold text-sm">
-                        {ch.emoji} {lang === 'id' ? `Bab ${ch.number}: ${ch.title.id}` : `Ch ${ch.number}: ${ch.title.en}`}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`text-[10px] font-fun font-bold px-2 py-0.5 rounded-full border ${GRADE_META[ch.grade].bg}`}>
+                          {lang === 'id' ? `Kelas ${ch.grade}` : `Grade ${ch.grade}`}
+                        </span>
+                        <span className="text-lg">{ch.emoji}</span>
+                      </div>
+                      <div className="font-fun font-bold text-sm mt-1.5">
+                        {lang === 'id' ? `Bab ${ch.number}: ${ch.title.id}` : `Ch ${ch.number}: ${ch.title.en}`}
                       </div>
                       <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-fun font-bold">
                         <span className="px-2 py-0.5 rounded-full bg-white border border-[#1F2933]/30">
@@ -292,15 +338,13 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
         </div>
       )}
 
-      {/* ================================================================ */}
-      {/* ACTIVE MODE: 20-QUESTION MEGA EXAM + CERTIFICATE                 */}
-      {/* ================================================================ */}
+      {/* ACTIVE MODE: MEGA IPAS EXAM + CERTIFICATE */}
       {mode === 'mega-exam' && (
         <div className="space-y-5">
           {!lastMegaResult && (
             <div className="scrapbook-card rounded-2xl p-4 bg-[#FFF8D6] flex flex-wrap items-center gap-3">
               <label className="font-fun font-bold text-sm">
-                🪪 <Bi inline lang={lang} text={{ en: 'Explorer Name (for your Certificate):', id: 'Nama Siswa (untuk Sertifikat):' }} />
+                🪪 <Bi inline lang={lang} text={{ en: 'Student Name (for Certificate):', id: 'Nama Siswa (untuk Sertifikat):' }} />
               </label>
               <input
                 type="text"
@@ -313,32 +357,36 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
           )}
 
           <MultipleChoiceQuiz
-            key={`mega-${examSeed}`}
+            key={`mega-${examGrade}-${examSeed}`}
             questions={megaQuestions}
             lang={lang}
-            title={{ en: 'Mega Upper Primary Physics Exam (20 Questions)', id: 'Ujian Akhir Fisika SD (20 Soal)' }}
+            title={{
+              en: examGrade === 'all' ? 'Mega Upper Primary IPAS Exam (Grades 4–6)' : `Grade ${examGrade} IPAS Mastery Exam`,
+              id: examGrade === 'all' ? 'Ujian Akhir IPAS SD Gabungan (Kelas 4–6)' : `Ujian Penguasaan IPAS Kelas ${examGrade} SD`,
+            }}
             onComplete={(score, total) => {
               setLastMegaResult({ score, total });
               onMegaExamDone(score, total);
             }}
           />
 
-          {/* Official Certificate when completed! */}
           {lastMegaResult && (
             <div className="relative rounded-3xl border-[4px] border-[#1F2933] bg-[#FFFDF7] p-6 sm:p-10 text-center shadow-[8px_8px_0px_#EE7B24]">
               <WashiTape color="yellow" className="absolute -top-3 left-1/2 -translate-x-1/2" />
               <Award className="w-14 h-14 text-[#E5A910] mx-auto" />
               <div className="font-fun font-bold text-xs uppercase tracking-widest text-[#224E7A] mt-2">
-                PhysiQuest! • Kurikulum Merdeka × Cambridge Primary
+                IPASQuest! • Kurikulum Merdeka × Cambridge Primary ({examGrade === 'all' ? 'Grades 4–6' : `Grade ${examGrade}`})
               </div>
               <h3 className="text-3xl sm:text-4xl font-editorial font-extrabold mt-2 text-[#1F2933]">
-                Certificate of Physics Mastery
+                Certificate of IPAS Mastery
               </h3>
-              <p className="font-fun font-bold text-sm text-[#D95B24] italic">Sertifikat Penguasaan Fisika SD Kelas Atas</p>
+              <p className="font-fun font-bold text-sm text-[#D95B24] italic">
+                Sertifikat Penguasaan IPAS SD ({examGrade === 'all' ? 'Kelas 4, 5 & 6' : `Kelas ${examGrade}`})
+              </p>
               <div className="my-5 py-3 border-y-2 border-dashed border-[#1F2933]/30">
                 <div className="text-xs uppercase font-bold opacity-70">Awarded to / Diberikan kepada</div>
                 <div className="text-2xl sm:text-3xl font-editorial font-extrabold text-[#224E7A] mt-1">
-                  {studentName.trim() || 'Super Science Explorer'}
+                  {studentName.trim() || 'Super IPAS Explorer'}
                 </div>
               </div>
               <p className="text-sm sm:text-base font-bold">
@@ -356,16 +404,14 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
         </div>
       )}
 
-      {/* ================================================================ */}
-      {/* ACTIVE MODE: CAMBRIDGE FAIR TEST DETECTIVE                       */}
-      {/* ================================================================ */}
+      {/* ACTIVE MODE: FAIR TEST / ENQUIRY DETECTIVE */}
       {mode === 'fair-test' && (
         <div className="scrapbook-card rounded-3xl p-6 sm:p-8 bg-[#FFFDF7] space-y-5">
           {ftDone ? (
             <div className="text-center space-y-4 py-4">
               <div className="text-5xl">🕵️‍♂️</div>
               <h3 className="text-3xl font-editorial font-extrabold">
-                Fair Test Score: {ftScore} / {FAIR_TEST_CHALLENGES.length}
+                Enquiry Score: {ftScore} / {FAIR_TEST_CHALLENGES.length}
               </h3>
               <button
                 onClick={() => { setFtIndex(0); setFtChoice(null); setFtScore(0); setFtDone(false); }}
@@ -438,7 +484,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                         } else {
                           setFtDone(true);
                           onFairTestDone(ftScore, FAIR_TEST_CHALLENGES.length);
-                          if (ftScore >= 6) confetti({ particleCount: 70, spread: 70 });
+                          if (ftScore >= 8) confetti({ particleCount: 70, spread: 70 });
                         }
                       }}
                       className="shrink-0 px-5 py-2.5 rounded-xl bg-[#224E7A] text-white font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
@@ -453,9 +499,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
         </div>
       )}
 
-      {/* ================================================================ */}
-      {/* ACTIVE MODE: 60-SECOND LIGHTNING ARCADE                          */}
-      {/* ================================================================ */}
+      {/* ACTIVE MODE: 60-SECOND LIGHTNING */}
       {mode === 'lightning' && (
         <div className="scrapbook-card rounded-3xl p-6 sm:p-8 bg-[#FFFDF7] space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -473,9 +517,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
           {!lightningActive ? (
             <div className="text-center py-6 space-y-4">
               <div className="text-5xl">⚡</div>
-              <h3 className="text-3xl font-editorial font-extrabold">
-                Time’s Up! Final Score: {lightningScore}
-              </h3>
+              <h3 className="text-3xl font-editorial font-extrabold">Time’s Up! Final Score: {lightningScore}</h3>
               <button
                 onClick={startLightning}
                 className="px-6 py-3 rounded-2xl bg-[#EE7B24] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] cursor-pointer"
@@ -520,9 +562,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
         </div>
       )}
 
-      {/* ================================================================ */}
-      {/* ACTIVE MODE: PHYSICS MYTH BUSTER                                 */}
-      {/* ================================================================ */}
+      {/* ACTIVE MODE: MYTH BUSTER */}
       {mode === 'myth-buster' && (() => {
         const m = MYTH_BUSTERS[mythIdx];
         return (
@@ -595,17 +635,15 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
         );
       })()}
 
-      {/* ================================================================ */}
-      {/* ACTIVE MODE: DIRECT CHAPTER QUIZ                                 */}
-      {/* ================================================================ */}
+      {/* ACTIVE MODE: DIRECT CHAPTER QUIZ */}
       {mode === 'chapter-quick' && (
         <MultipleChoiceQuiz
           key={`arena-ch-${quickChapter.id}`}
           questions={quickChapter.quiz}
           lang={lang}
           title={{
-            en: `Chapter ${quickChapter.number}: ${quickChapter.title.en}`,
-            id: `Bab ${quickChapter.number}: ${quickChapter.title.id}`,
+            en: `Grade ${quickChapter.grade} • Chapter ${quickChapter.number}: ${quickChapter.title.en}`,
+            id: `Kelas ${quickChapter.grade} • Bab ${quickChapter.number}: ${quickChapter.title.id}`,
           }}
           onComplete={(score, total) => onChapterQuizDone(quickChapter.id, score, total)}
         />

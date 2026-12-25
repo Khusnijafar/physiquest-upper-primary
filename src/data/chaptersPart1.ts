@@ -3,7 +3,9 @@ import { Chapter } from '../types/curriculum';
 export const CHAPTERS_PART_1: Chapter[] = [
   {
     id: 'forces-motion',
-    number: 1,
+    number: 3,
+    grade: 4,
+    strand: 'physics',
     slug: 'forces-motion-gravity',
     title: {
       en: 'Forces, Motion & Gravity',
@@ -14,8 +16,8 @@ export const CHAPTERS_PART_1: Chapter[] = [
       id: 'Temukan mengapa benda bergerak, melambat, mengapung, atau jatuh lewat dorongan, tarikan, gesekan, dan gravitasi!',
     },
     gradeTag: {
-      en: 'Grade 4–6 • Cambridge Stage 4–6',
-      id: 'Kelas 4–6 SD • Cambridge Stage 4–6',
+      en: 'Grade 4 • Cambridge Stage 4–5 Physics',
+      id: 'Kelas 4 SD • IPAS Fisika (Fase B)',
     },
     merdekaRef: {
       en: 'Kurikulum Merdeka IPAS Fase B & C: Forces Around Us & Motion',
@@ -536,7 +538,9 @@ export const CHAPTERS_PART_1: Chapter[] = [
   },
   {
     id: 'light-shadows',
-    number: 2,
+    number: 5,
+    grade: 5,
+    strand: 'physics',
     slug: 'light-shadows-sight',
     title: {
       en: 'Light, Shadows & Sight',
@@ -547,8 +551,8 @@ export const CHAPTERS_PART_1: Chapter[] = [
       id: 'Lacak sinar cahaya lurus, bermain bayangan, pantulkan cermin, bengkokkan pensil di air, dan uraikan pelangi!',
     },
     gradeTag: {
-      en: 'Grade 5–6 • Cambridge Stage 4–6',
-      id: 'Kelas 5–6 SD • Cambridge Stage 4–6',
+      en: 'Grade 5 • Cambridge Stage 5 Physics',
+      id: 'Kelas 5 SD • IPAS Fisika (Fase C)',
     },
     merdekaRef: {
       en: 'Kurikulum Merdeka IPAS Kelas 5 Bab 1: Seeing Because of Light',
@@ -893,7 +897,9 @@ export const CHAPTERS_PART_1: Chapter[] = [
   },
   {
     id: 'sound-vibrations',
-    number: 3,
+    number: 6,
+    grade: 5,
+    strand: 'physics',
     slug: 'sound-vibrations',
     title: {
       en: 'Sound & Vibrations',
@@ -904,8 +910,8 @@ export const CHAPTERS_PART_1: Chapter[] = [
       id: 'Rasakan getaran, atur tinggi nada & volume, adu cepat bunyi di padat/cair/gas, dan kuasai gema!',
     },
     gradeTag: {
-      en: 'Grade 4–5 • Cambridge Stage 4–5',
-      id: 'Kelas 4–5 SD • Cambridge Stage 4–5',
+      en: 'Grade 5 • Cambridge Stage 5 Physics',
+      id: 'Kelas 5 SD • IPAS Fisika (Fase C)',
     },
     merdekaRef: {
       en: 'Kurikulum Merdeka IPAS Kelas 5 Bab 1: Hearing Because of Sound',
