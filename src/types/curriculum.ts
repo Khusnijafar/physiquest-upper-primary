@@ -26,11 +26,40 @@ export interface QuickCheck {
   explanation: BiText;
 }
 
+export interface ConceptKeyPoint {
+  emoji: string;
+  label: BiText;
+  detail: BiText;
+}
+
+export interface ConceptComparisonTable {
+  title?: BiText;
+  headers: BiText[];
+  rows: BiText[][];
+}
+
+export interface ConceptMisconception {
+  myth: BiText;
+  truth: BiText;
+}
+
+export interface ConceptMiniActivity {
+  title: BiText;
+  materials?: BiText;
+  steps: BiText[];
+}
+
 export interface ConceptCard {
   id: string;
   title: BiText;
   badge: BiText;
+  standardTag?: BiText;
+  diagramId?: string;
   body: BiText;
+  keyPoints?: ConceptKeyPoint[];
+  comparisonTable?: ConceptComparisonTable;
+  misconceptionAlert?: ConceptMisconception;
+  miniActivity?: ConceptMiniActivity;
   realWorldExample: BiText;
   funFact: BiText;
   quickCheck?: QuickCheck;

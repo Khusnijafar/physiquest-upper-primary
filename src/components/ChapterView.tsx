@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CHAPTERS, GRADE_META, STRAND_META } from '../data/chapters';
 import { Chapter, GradeLevel, LangMode, UserProgress } from '../types/curriculum';
 import { Bi, WashiTape } from './CollageDecor';
+import { ChapterDiagram } from './ChapterDiagrams';
 import { ChapterLabRenderer } from './labs/PhysicsLabHub';
 import { MatchGame, MultipleChoiceQuiz, TrueFalseQuiz } from './QuizEngine';
 import { speakText } from '../utils/speech';
@@ -22,6 +23,9 @@ import {
   Volume2,
   Eye,
   EyeOff,
+  AlertTriangle,
+  Beaker,
+  GraduationCap,
 } from 'lucide-react';
 
 type ChapterTab = 'concepts' | 'videos' | 'lab' | 'vocab' | 'tests';
@@ -209,19 +213,57 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       {/* TAB 1: CONCEPTS & FAIR TEST */}
       {tab === 'concepts' && (
         <div className="space-y-6">
+          {/* Chapter Sub-Topic Quick-Jump Roadmap */}
+          <div className="scrapbook-card rounded-2xl p-4 bg-[#FFFDF7] space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-fun font-bold text-xs uppercase text-[#224E7A]">
+                🗺️ <Bi inline lang={lang} text={{ en: `Chapter Roadmap (${chapter.concepts.length} Guided Lessons + Fair Test)`, id: `Peta Materi Bab (${chapter.concepts.length} Topik Lengkap + Uji Adil)` }} />
+              </span>
+              <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34]/40">
+                🇮🇩 Merdeka × 🇬🇧 Cambridge Standardized
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {chapter.concepts.map((c, idx) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => document.getElementById(`concept-${c.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                  className="px-3 py-1.5 min-h-[36px] rounded-xl bg-[#FAF5E8] hover:bg-[#F7CB3D] border-2 border-[#1F2933] font-fun font-bold text-xs cursor-pointer transition text-left"
+                >
+                  <span className="text-[#D95B24] mr-1">{idx + 1}.</span>
+                  {lang === 'id' ? c.title.id.split(':')[0] : c.title.en.split(':')[0]}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 gap-6">
             {chapter.concepts.map((concept, idx) => {
               const qcChoice = quickChecks[concept.id];
               const tapeColors = ['orange', 'yellow', 'blue', 'green'] as const;
 
               return (
-                <div key={concept.id} className="relative scrapbook-card rounded-3xl p-5 sm:p-7 bg-[#FFFDF7]">
+                <div
+                  key={concept.id}
+                  id={`concept-${concept.id}`}
+                  className="relative scrapbook-card rounded-3xl p-5 sm:p-7 bg-[#FFFDF7] scroll-mt-24"
+                >
                   <WashiTape color={tapeColors[idx % 4]} className="absolute -top-2.5 right-8 rotate-2" />
 
                   <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-fun font-bold bg-[#1F2933] text-[#F7CB3D]">
+                      {lang === 'id' ? `Topik ${idx + 1}` : `Lesson ${idx + 1}`}
+                    </span>
                     <span className="px-3 py-0.5 rounded-full text-xs font-fun font-bold bg-[#FFF0DB] text-[#B84710] border border-[#EE7B24]">
                       {lang === 'id' ? concept.badge.id : concept.badge.en}
                     </span>
+                    {concept.standardTag && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-fun font-bold bg-[#E3F1FA] text-[#1D476E] border border-[#224E7A]/40">
+                        <GraduationCap className="w-3 h-3" />
+                        {lang === 'id' ? concept.standardTag.id : concept.standardTag.en}
+                      </span>
+                    )}
                   </div>
 
                   <h2 className="text-xl sm:text-2xl font-editorial font-extrabold text-[#1F2933]">
@@ -231,6 +273,117 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   <p className="mt-3 text-sm sm:text-base font-semibold text-[#334155] leading-relaxed">
                     <Bi lang={lang} text={concept.body} idClassName="text-sm text-[#475569] italic mt-2 pt-2 border-t border-dashed border-[#1F2933]/15" />
                   </p>
+
+                  {/* Optional Interactive / Labeled SVG Diagram */}
+                  {concept.diagramId && (
+                    <div className="mt-5">
+                      <ChapterDiagram diagramId={concept.diagramId} lang={lang} />
+                    </div>
+                  )}
+
+                  {/* Optional Visual Key Points Breakdown Cards */}
+                  {concept.keyPoints && concept.keyPoints.length > 0 && (
+                    <div
+                      className={`mt-5 grid grid-cols-1 gap-3 ${
+                        concept.keyPoints.length === 3
+                          ? 'sm:grid-cols-3'
+                          : concept.keyPoints.length >= 4
+                            ? 'sm:grid-cols-2'
+                            : 'sm:grid-cols-2'
+                      }`}
+                    >
+                      {concept.keyPoints.map((kp, kIdx) => (
+                        <div
+                          key={kIdx}
+                          className="rounded-2xl border-2 border-[#1F2933]/80 bg-[#FAF5E8] p-3.5 space-y-1 shadow-[2px_3px_0px_rgba(31,41,51,0.12)]"
+                        >
+                          <div className="font-fun font-bold text-sm text-[#1F2933] flex items-center gap-1.5">
+                            <span className="text-lg">{kp.emoji}</span>
+                            <Bi inline lang={lang} text={kp.label} />
+                          </div>
+                          <p className="text-xs sm:text-sm font-semibold text-[#334155] leading-relaxed">
+                            <Bi lang={lang} text={kp.detail} idClassName="text-xs italic text-[#475569] mt-0.5" />
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Optional Comparison Table */}
+                  {concept.comparisonTable && (
+                    <div className="mt-5 rounded-2xl border-2 border-[#1F2933] bg-white overflow-hidden">
+                      {concept.comparisonTable.title && (
+                        <div className="px-4 py-2.5 bg-[#224E7A] text-white font-fun font-bold text-xs sm:text-sm">
+                          📊 <Bi inline lang={lang} text={concept.comparisonTable.title} />
+                        </div>
+                      )}
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                          <thead>
+                            <tr className="bg-[#FAF5E8] border-b-2 border-[#1F2933]">
+                              {concept.comparisonTable.headers.map((h, hIdx) => (
+                                <th key={hIdx} className="p-3 font-fun font-bold text-[#1F2933]">
+                                  <Bi inline lang={lang} text={h} />
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {concept.comparisonTable.rows.map((row, rIdx) => (
+                              <tr key={rIdx} className="border-b border-[#1F2933]/15 last:border-b-0 odd:bg-white even:bg-[#FFFDF7]">
+                                {row.map((cell, cIdx) => (
+                                  <td key={cIdx} className={`p-3 align-top ${cIdx === 0 ? 'font-bold text-[#1F2933]' : 'font-semibold text-[#334155]'}`}>
+                                    <Bi lang={lang} text={cell} idClassName="text-[11px] sm:text-xs italic text-[#475569] mt-0.5" />
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Optional Cambridge Misconception Alert */}
+                  {concept.misconceptionAlert && (
+                    <div className="mt-5 rounded-2xl border-2 border-[#DC2626] bg-[#FEF2F2] p-4 space-y-1.5">
+                      <div className="font-fun font-bold text-xs uppercase text-[#991B1B] flex items-center gap-1.5">
+                        <AlertTriangle className="w-4 h-4" />
+                        <Bi inline lang={lang} text={{ en: 'Watch Out! Common Science Misconception', id: 'Hati-Hati Salah Paham! (Cambridge Misconception Check)' }} />
+                      </div>
+                      <div className="text-xs sm:text-sm font-bold text-[#991B1B]">
+                        ❌ <Bi inline lang={lang} text={concept.misconceptionAlert.myth} />
+                      </div>
+                      <div className="text-xs sm:text-sm font-bold text-[#1D5A20] bg-white/85 rounded-xl p-2.5 border border-[#3A7D34]/40">
+                        ✅ <Bi inline lang={lang} text={concept.misconceptionAlert.truth} />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Optional Hands-On Mini Experiment / LKPD */}
+                  {concept.miniActivity && (
+                    <div className="mt-5 rounded-2xl border-2 border-[#7C3AED] bg-[#F5F3FF] p-4 space-y-2">
+                      <div className="font-fun font-bold text-xs uppercase text-[#5B21B6] flex items-center gap-1.5">
+                        <Beaker className="w-4 h-4" />
+                        <Bi inline lang={lang} text={concept.miniActivity.title} />
+                      </div>
+                      {concept.miniActivity.materials && (
+                        <div className="text-xs font-bold text-[#4C1D95] bg-white/80 rounded-lg px-3 py-1.5 border border-[#7C3AED]/25">
+                          🧰 <Bi inline lang={lang} text={concept.miniActivity.materials} />
+                        </div>
+                      )}
+                      <ol className="space-y-1.5 text-xs sm:text-sm font-semibold text-[#334155]">
+                        {concept.miniActivity.steps.map((st, sIdx) => (
+                          <li key={sIdx} className="flex items-start gap-2">
+                            <span className="w-5 h-5 shrink-0 rounded-full bg-[#7C3AED] text-white font-fun font-bold text-[11px] flex items-center justify-center mt-0.5">
+                              {sIdx + 1}
+                            </span>
+                            <span><Bi inline lang={lang} text={st} /></span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-5">
                     <div className="rounded-2xl bg-[#E5F6DF]/80 border-2 border-[#3A7D34] p-4">

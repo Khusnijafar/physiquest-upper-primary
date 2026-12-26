@@ -411,7 +411,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                           <FlaskConical className="w-3 h-3" /> 1 Live Lab
                         </span>
                         <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#FFF3CC] text-[#8E5300]">
-                          <CheckCircle2 className="w-3 h-3" /> 20 Tests
+                          <CheckCircle2 className="w-3 h-3" /> {ch.quiz.length + ch.trueFalse.length + ch.matchPairs.length} Tests
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#EDE9FE] text-[#5B21B6]">
+                          📘 {ch.concepts.length} {lang === 'id' ? 'Topik' : 'Lessons'}
                         </span>
                       </div>
 

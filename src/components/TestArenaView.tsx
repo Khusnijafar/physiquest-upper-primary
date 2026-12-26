@@ -250,8 +250,8 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                 </h2>
                 <p className="text-sm font-semibold text-[#475569] mt-2">
                   <Bi lang={lang} text={{
-                    en: 'Race the clock across all 96 Grade 4–6 IPAS questions and rack up unstoppable streak combos!',
-                    id: 'Berpacu dengan waktu menjawab 96 bank soal IPAS Kelas 4–6 dan kumpulkan skor kombo beruntun!',
+                    en: `Race the clock across all ${ALL_QUIZ_QUESTIONS.length} Grade 4–6 IPAS questions and rack up unstoppable streak combos!`,
+                    id: `Berpacu dengan waktu menjawab ${ALL_QUIZ_QUESTIONS.length} bank soal IPAS Kelas 4–6 dan kumpulkan skor kombo beruntun!`,
                   }} idClassName="text-xs italic opacity-85 mt-1" />
                 </p>
               </div>
