@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { LangMode } from '../../types/curriculum';
 import { Bi } from '../CollageDecor';
+import { LabQuestBanner } from './LabQuestBanner';
 import { RotateCcw, Play } from 'lucide-react';
 
 interface ForcesLabProps {
   lang: LangMode;
   onInteract?: () => void;
+  completedQuests?: string[];
+  onQuestComplete?: (questId: string) => void;
 }
 
 const SURFACES = [
@@ -15,7 +18,7 @@ const SURFACES = [
   { id: 'sandpaper', label: { en: 'Rough Sandpaper', id: 'Amplas Kasar' }, frictionCoeff: 38, color: '#C66C3A', pattern: '🪨', desc: { en: 'Very high friction!', id: 'Gesekan sangat besar!' } },
 ];
 
-export const ForcesLab: React.FC<ForcesLabProps> = ({ lang, onInteract }) => {
+export const ForcesLab: React.FC<ForcesLabProps> = ({ lang, onInteract, completedQuests, onQuestComplete }) => {
   const [pushForce, setPushForce] = useState(35);
   const [surfaceId, setSurfaceId] = useState('wood');
   const [massKg, setMassKg] = useState(2);
@@ -27,6 +30,27 @@ export const ForcesLab: React.FC<ForcesLabProps> = ({ lang, onInteract }) => {
   const activeFriction = pushForce === 0 ? 0 : Math.min(pushForce, maxFriction);
   const netForce = Math.max(0, pushForce - maxFriction);
   const weightN = massKg * 10; // ~10 N per kg on Earth
+
+  const quests = [
+    {
+      id: 'forces-q1',
+      title: { en: 'Create BALANCED Forces on Sandpaper', id: 'Buat Gaya SEIMBANG di Amplas Kasar' },
+      hint: { en: 'Pick Rough Sandpaper with a Push > 0 N that stays ≤ Friction (Net = 0 N).', id: 'Pilih Amplas Kasar dan atur Dorongan > 0 N hingga Resultan = 0 N.' },
+      achieved: surfaceId === 'sandpaper' && pushForce > 0 && netForce === 0,
+    },
+    {
+      id: 'forces-q2',
+      title: { en: 'Zoom Past 200 cm on Smooth Ice!', id: 'Luncurkan Kereta > 200 cm di Es Licin!' },
+      hint: { en: 'Pick Smooth Ice, raise Push Force high, and click Launch & Record!', id: 'Pilih Es Licin, besarkan Gaya Dorong, lalu klik Luncurkan & Catat!' },
+      achieved: trials.some((t) => t.dist >= 200),
+    },
+    {
+      id: 'forces-q3',
+      title: { en: 'Log 3 Fair-Test Trials', id: 'Catat 3 Kali Percobaan Uji Adil' },
+      hint: { en: `Click Launch & Record across 3 settings (${trials.length}/3 logged).`, id: `Klik Luncurkan & Catat pada 3 percobaan (${trials.length}/3 tercatat).` },
+      achieved: trials.length >= 3,
+    },
+  ];
 
   const runTrial = () => {
     onInteract?.();
@@ -58,6 +82,16 @@ export const ForcesLab: React.FC<ForcesLabProps> = ({ lang, onInteract }) => {
           >
             <RotateCcw className="w-4 h-4" /> Reset
           </button>
+        </div>
+
+        {/* Guided Lab Quests */}
+        <div className="mb-4">
+          <LabQuestBanner
+            lang={lang}
+            quests={quests}
+            completedQuests={completedQuests}
+            onQuestComplete={onQuestComplete}
+          />
         </div>
 
         {/* Interactive Stage SVG */}

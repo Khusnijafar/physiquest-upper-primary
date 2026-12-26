@@ -1,8 +1,10 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { CHAPTERS } from './data/chapters';
+import { getLocalDateKey, getYesterdayDateKey } from './data/gamification';
 import { LangMode, UserProgress } from './types/curriculum';
 import { Header, NavTab } from './components/Header';
 import { HomeView } from './components/HomeView';
+import { isSoundMuted, playClickSound, setSoundMuted } from './utils/soundFx';
 
 const ChapterView = lazy(() =>
   import('./components/ChapterView').then((m) => ({ default: m.ChapterView }))
@@ -30,6 +32,13 @@ const DEFAULT_PROGRESS: UserProgress = {
   lightningHighScore: 0,
   mythsSolved: [],
   masteredVocab: [],
+  streakDays: 1,
+  lastActiveDate: null,
+  dailyQuestDoneDate: null,
+  selectedAvatarId: 'globe-kid',
+  completedLabQuests: [],
+  sequencingDone: [],
+  matchBlitzHighScore: 0,
 };
 
 const STORAGE_KEY = 'ipasquest_upper_primary_v2';
@@ -38,15 +47,34 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
   const [activeChapterId, setActiveChapterId] = useState<string>(CHAPTERS[0].id);
   const [lang, setLang] = useState<LangMode>('bilingual');
+  const [muted, setMuted] = useState<boolean>(() => isSoundMuted());
   const [progress, setProgress] = useState<UserProgress>(() => {
+    const today = getLocalDateKey();
+    const yesterday = getYesterdayDateKey();
     try {
       const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('physiquest_upper_primary_v1');
-      if (saved) return { ...DEFAULT_PROGRESS, ...JSON.parse(saved) };
+      if (saved) {
+        const parsed: UserProgress = { ...DEFAULT_PROGRESS, ...JSON.parse(saved) };
+        let nextStreak = parsed.streakDays || 1;
+        if (parsed.lastActiveDate === yesterday) {
+          nextStreak = (parsed.streakDays || 1) + 1;
+        } else if (parsed.lastActiveDate && parsed.lastActiveDate !== today) {
+          nextStreak = 1;
+        }
+        return { ...parsed, streakDays: nextStreak, lastActiveDate: today };
+      }
     } catch {
       // ignore storage errors
     }
-    return DEFAULT_PROGRESS;
+    return { ...DEFAULT_PROGRESS, lastActiveDate: today };
   });
+
+  const handleToggleMute = () => {
+    const next = !muted;
+    setMuted(next);
+    setSoundMuted(next);
+    if (!next) playClickSound();
+  };
 
   useEffect(() => {
     try {
@@ -162,8 +190,55 @@ export default function App() {
     });
   };
 
+  const handleLabQuestComplete = (questId: string) => {
+    setProgress((p) => {
+      if (p.completedLabQuests.includes(questId)) return p;
+      return {
+        ...p,
+        xp: p.xp + 25,
+        completedLabQuests: [...p.completedLabQuests, questId],
+      };
+    });
+  };
+
+  const handleSequencingSolved = (challengeId: string) => {
+    setProgress((p) => {
+      if (p.sequencingDone.includes(challengeId)) return p;
+      return {
+        ...p,
+        sequencingDone: [...p.sequencingDone, challengeId],
+      };
+    });
+  };
+
+  const handleMatchBlitzScore = (score: number) => {
+    setProgress((p) => ({
+      ...p,
+      matchBlitzHighScore: Math.max(p.matchBlitzHighScore, score),
+    }));
+  };
+
+  const handleCompleteDailyQuest = () => {
+    const today = getLocalDateKey();
+    setProgress((p) => {
+      if (p.dailyQuestDoneDate === today) return p;
+      return {
+        ...p,
+        xp: p.xp + 50,
+        dailyQuestDoneDate: today,
+        lastActiveDate: today,
+        streakDays: Math.max(1, p.streakDays),
+      };
+    });
+  };
+
+  const handleSelectAvatar = (avatarId: string) => {
+    playClickSound();
+    setProgress((p) => ({ ...p, selectedAvatarId: avatarId }));
+  };
+
   const handleResetProgress = () => {
-    setProgress(DEFAULT_PROGRESS);
+    setProgress({ ...DEFAULT_PROGRESS, lastActiveDate: getLocalDateKey() });
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem('physiquest_upper_primary_v1');
   };
@@ -176,6 +251,8 @@ export default function App() {
         lang={lang}
         onChangeLang={setLang}
         progress={progress}
+        soundMuted={muted}
+        onToggleMute={handleToggleMute}
       />
 
       <main className="flex-1">
@@ -185,6 +262,8 @@ export default function App() {
             progress={progress}
             onSelectChapter={handleSelectChapter}
             onNavigate={handleNavigate}
+            onCompleteDailyQuest={handleCompleteDailyQuest}
+            onInstantXp={addXp}
           />
         )}
 
@@ -203,6 +282,7 @@ export default function App() {
               onSelectChapter={handleSelectChapter}
               onVideoWatched={handleVideoWatched}
               onLabTried={handleLabTried}
+              onLabQuestComplete={handleLabQuestComplete}
               onQuizComplete={handleChapterQuizComplete}
               onTFComplete={handleChapterTFComplete}
               onMatchComplete={handleMatchComplete}
@@ -215,7 +295,9 @@ export default function App() {
             <PhysicsLabHub
               lang={lang}
               labsTried={progress.labsTried}
+              completedLabQuests={progress.completedLabQuests}
               onLabTried={handleLabTried}
+              onLabQuestComplete={handleLabQuestComplete}
             />
           )}
 
@@ -228,6 +310,9 @@ export default function App() {
               onFairTestDone={handleFairTestDone}
               onLightningDone={handleLightningDone}
               onMythSolved={handleMythSolved}
+              onSequencingSolved={handleSequencingSolved}
+              onMatchBlitzScore={handleMatchBlitzScore}
+              onCompleteDailyQuest={handleCompleteDailyQuest}
               onInstantXp={addXp}
             />
           )}
@@ -236,6 +321,7 @@ export default function App() {
             <GlossaryBadgesView
               lang={lang}
               progress={progress}
+              onSelectAvatar={handleSelectAvatar}
               onResetProgress={handleResetProgress}
             />
           )}
@@ -256,8 +342,8 @@ export default function App() {
           <div className="flex flex-wrap justify-center gap-2 text-xs font-fun font-bold">
             <span className="px-3 py-1 rounded-full bg-white/10">12 IPAS Chapters</span>
             <span className="px-3 py-1 rounded-full bg-white/10">36 YT Videos (ID + EN)</span>
-            <span className="px-3 py-1 rounded-full bg-white/10">12 Interactive Labs</span>
-            <span className="px-3 py-1 rounded-full bg-white/10">265+ Tests</span>
+            <span className="px-3 py-1 rounded-full bg-white/10">12 Labs + 30 Quests</span>
+            <span className="px-3 py-1 rounded-full bg-white/10">300+ Tests & Challenges</span>
           </div>
         </div>
       </footer>

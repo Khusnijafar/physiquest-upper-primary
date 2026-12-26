@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CHAPTERS, GRADE_META } from '../../data/chapters';
+import { IPA_LAB_QUEST_IDS, TOTAL_IPA_LAB_QUESTS } from '../../data/gamification';
 import { GradeLevel, LangMode } from '../../types/curriculum';
 import { Bi, WashiTape } from '../CollageDecor';
 import { ForcesLab } from './ForcesLab';
@@ -19,42 +20,46 @@ export const ChapterLabRenderer: React.FC<{
   chapterId: string;
   lang: LangMode;
   onInteract?: () => void;
-}> = ({ chapterId, lang, onInteract }) => {
+  completedQuests?: string[];
+  onQuestComplete?: (questId: string) => void;
+}> = ({ chapterId, lang, onInteract, completedQuests = [], onQuestComplete }) => {
   switch (chapterId) {
     case 'plants-photosynthesis':
-      return <PlantsLab lang={lang} onInteract={onInteract} />;
+      return <PlantsLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'states-of-matter':
-      return <MatterLab lang={lang} onInteract={onInteract} />;
+      return <MatterLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'forces-motion':
-      return <ForcesLab lang={lang} onInteract={onInteract} />;
+      return <ForcesLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'culture-economy':
       return <CultureEconomyLab lang={lang} onInteract={onInteract} />;
     case 'light-shadows':
-      return <LightLab lang={lang} onInteract={onInteract} />;
+      return <LightLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'sound-vibrations':
-      return <SoundLab lang={lang} onInteract={onInteract} />;
+      return <SoundLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'ecosystems-earth':
-      return <EcosystemLab lang={lang} onInteract={onInteract} />;
+      return <EcosystemLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'magnets-magnetism':
-      return <MagnetsLab lang={lang} onInteract={onInteract} />;
+      return <MagnetsLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'human-body-systems':
-      return <HumanBodyLab lang={lang} onInteract={onInteract} />;
+      return <HumanBodyLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'electricity-circuits':
-      return <ElectricityLab lang={lang} onInteract={onInteract} />;
+      return <ElectricityLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'energy-heat-space':
-      return <EnergySpaceLab lang={lang} onInteract={onInteract} />;
+      return <EnergySpaceLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'indonesia-history-world':
       return <IndonesiaWorldLab lang={lang} onInteract={onInteract} />;
     default:
-      return <PlantsLab lang={lang} onInteract={onInteract} />;
+      return <PlantsLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
   }
 };
 
 export const PhysicsLabHub: React.FC<{
   lang: LangMode;
   labsTried: string[];
+  completedLabQuests: string[];
   onLabTried: (chapterId: string) => void;
-}> = ({ lang, labsTried, onLabTried }) => {
+  onLabQuestComplete: (questId: string) => void;
+}> = ({ lang, labsTried, completedLabQuests, onLabTried, onLabQuestComplete }) => {
   const [gradeFilter, setGradeFilter] = useState<'all' | GradeLevel>('all');
   const [selectedId, setSelectedId] = useState(CHAPTERS[0].id);
 
@@ -80,10 +85,18 @@ export const PhysicsLabHub: React.FC<{
               }} idClassName="text-sm text-[#E5F6DF] italic mt-0.5" />
             </p>
           </div>
-          <div className="bg-[#FFFDF7] text-[#1F2933] rounded-2xl border-2 border-[#1F2933] px-5 py-3 text-center shadow-[4px_4px_0px_#1F2933]">
-            <div className="font-fun font-bold text-2xl text-[#2B6E2A]">{labsTried.length} / {CHAPTERS.length}</div>
-            <div className="text-xs font-fun font-bold">
-              <Bi inline lang={lang} text={{ en: 'Labs Explored', id: 'Lab Dicoba' }} />
+          <div className="flex flex-wrap gap-2.5">
+            <div className="bg-[#FFFDF7] text-[#1F2933] rounded-2xl border-2 border-[#1F2933] px-4 py-2.5 text-center shadow-[4px_4px_0px_#1F2933]">
+              <div className="font-fun font-bold text-2xl text-[#2B6E2A]">{labsTried.length} / {CHAPTERS.length}</div>
+              <div className="text-[11px] font-fun font-bold">
+                <Bi inline lang={lang} text={{ en: 'Labs Explored', id: 'Lab Dicoba' }} />
+              </div>
+            </div>
+            <div className="bg-[#F7CB3D] text-[#1F2933] rounded-2xl border-2 border-[#1F2933] px-4 py-2.5 text-center shadow-[4px_4px_0px_#1F2933]">
+              <div className="font-fun font-bold text-2xl text-[#9A3412]">🎯 {completedLabQuests.length} / {TOTAL_IPA_LAB_QUESTS}</div>
+              <div className="text-[11px] font-fun font-bold">
+                <Bi inline lang={lang} text={{ en: 'IPA Lab Quests', id: 'Misi Lab IPA' }} />
+              </div>
             </div>
           </div>
         </div>
@@ -119,6 +132,8 @@ export const PhysicsLabHub: React.FC<{
         {visibleChapters.map((ch) => {
           const active = selectedId === ch.id;
           const tried = labsTried.includes(ch.id);
+          const questIds = IPA_LAB_QUEST_IDS[ch.id] || [];
+          const qDone = questIds.filter((q) => completedLabQuests.includes(q)).length;
           return (
             <button
               key={ch.id}
@@ -131,10 +146,20 @@ export const PhysicsLabHub: React.FC<{
             >
               <div className="flex items-center justify-between gap-1">
                 <span className="text-xl">{ch.emoji}</span>
-                <span className="text-[10px] font-fun font-bold px-2 py-0.5 rounded-full bg-white/80 border border-[#1F2933]/30">
-                  {lang === 'id' ? `Kls ${ch.grade}` : `G${ch.grade}`}
-                </span>
-                {tried && <span className="text-xs bg-[#3A7D34] text-white px-1.5 py-0.5 rounded-full font-fun font-bold">✓</span>}
+                <div className="flex items-center gap-1">
+                  <span className="text-[10px] font-fun font-bold px-2 py-0.5 rounded-full bg-white/80 border border-[#1F2933]/30">
+                    {lang === 'id' ? `Kls ${ch.grade}` : `G${ch.grade}`}
+                  </span>
+                  {questIds.length > 0 ? (
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-fun font-bold ${
+                      qDone === questIds.length ? 'bg-[#3A7D34] text-white' : 'bg-[#FFF0DB] text-[#B84710]'
+                    }`}>
+                      🎯 {qDone}/{questIds.length}
+                    </span>
+                  ) : tried ? (
+                    <span className="text-xs bg-[#3A7D34] text-white px-1.5 py-0.5 rounded-full font-fun font-bold">✓</span>
+                  ) : null}
+                </div>
               </div>
               <div className="font-fun font-bold text-xs sm:text-sm mt-1.5 leading-snug">
                 {lang === 'id' ? ch.title.id : ch.title.en}
@@ -149,6 +174,8 @@ export const PhysicsLabHub: React.FC<{
         chapterId={selectedId}
         lang={lang}
         onInteract={() => onLabTried(selectedId)}
+        completedQuests={completedLabQuests}
+        onQuestComplete={onLabQuestComplete}
       />
     </div>
   );

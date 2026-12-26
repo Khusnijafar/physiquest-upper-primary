@@ -5,6 +5,7 @@ import { Bi, WashiTape } from './CollageDecor';
 import { ChapterLabRenderer } from './labs/PhysicsLabHub';
 import { MatchGame, MultipleChoiceQuiz, TrueFalseQuiz } from './QuizEngine';
 import { speakText } from '../utils/speech';
+import { playCorrectSound, playWrongSound } from '../utils/soundFx';
 import {
   BookOpen,
   Video,
@@ -33,6 +34,7 @@ interface ChapterViewProps {
   onSelectChapter: (chapterId: string) => void;
   onVideoWatched: (videoId: string) => void;
   onLabTried: (chapterId: string) => void;
+  onLabQuestComplete: (questId: string) => void;
   onQuizComplete: (chapterId: string, score: number, total: number) => void;
   onTFComplete: (chapterId: string, score: number, total: number) => void;
   onMatchComplete: (chapterId: string) => void;
@@ -47,6 +49,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
   onSelectChapter,
   onVideoWatched,
   onLabTried,
+  onLabQuestComplete,
   onQuizComplete,
   onTFComplete,
   onMatchComplete,
@@ -270,7 +273,12 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                               disabled={answered}
                               onClick={() => {
                                 setQuickChecks((prev) => ({ ...prev, [concept.id]: oIdx }));
-                                if (isCorrect) onBonusXp(10);
+                                if (isCorrect) {
+                                  playCorrectSound();
+                                  onBonusXp(10);
+                                } else {
+                                  playWrongSound();
+                                }
                               }}
                               className={`p-3 min-h-[48px] rounded-xl border-2 text-left text-xs sm:text-sm font-semibold cursor-pointer transition ${
                                 !answered
@@ -503,6 +511,8 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
           chapterId={chapter.id}
           lang={lang}
           onInteract={() => onLabTried(chapter.id)}
+          completedQuests={progress.completedLabQuests}
+          onQuestComplete={onLabQuestComplete}
         />
       )}
 

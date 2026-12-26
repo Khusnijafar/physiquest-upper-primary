@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { LangMode } from '../../types/curriculum';
 import { Bi } from '../CollageDecor';
+import { LabQuestBanner } from './LabQuestBanner';
 
 interface MagnetsLabProps {
   lang: LangMode;
   onInteract?: () => void;
+  completedQuests?: string[];
+  onQuestComplete?: (questId: string) => void;
 }
 
 const SORTER_OBJECTS = [
@@ -18,7 +21,7 @@ const SORTER_OBJECTS = [
   { id: 'wood', emoji: '🪵', name: { en: 'Wooden Ruler', id: 'Penggaris Kayu' }, magnetic: false, note: { en: 'Wood is completely non-magnetic.', id: 'Kayu sama sekali tidak ditarik magnet.' } },
 ];
 
-export const MagnetsLab: React.FC<MagnetsLabProps> = ({ lang, onInteract }) => {
+export const MagnetsLab: React.FC<MagnetsLabProps> = ({ lang, onInteract, completedQuests, onQuestComplete }) => {
   const [leftFlipped, setLeftFlipped] = useState(false);  // false = [N | S], true = [S | N]
   const [rightFlipped, setRightFlipped] = useState(false); // false = [N | S], true = [S | N]
   const [testedIds, setTestedIds] = useState<string[]>(['nail']);
@@ -30,8 +33,35 @@ export const MagnetsLab: React.FC<MagnetsLabProps> = ({ lang, onInteract }) => {
 
   const activeObj = SORTER_OBJECTS.find((o) => o.id === activeObjId) || SORTER_OBJECTS[0];
 
+  const quests = [
+    {
+      id: 'mag-q1',
+      title: { en: 'Make the Two Magnets REPEL!', id: 'Buat Kedua Magnet TOLAK-MENOLAK!' },
+      hint: { en: 'Flip one magnet so LIKE poles (N–N or S–S) face each other!', id: 'Balik satu magnet agar kutub SENAMA (U–U atau S–S) berhadapan!' },
+      achieved: !attracts,
+    },
+    {
+      id: 'mag-q2',
+      title: { en: 'Catch a Tricky Non-Magnetic Metal', id: 'Temukan Logam Pengecoh Non-Magnetik' },
+      hint: { en: 'Test Aluminum Can, Copper Wire, or Gold Ring in the sorter!', id: 'Uji Kaleng Aluminium, Kawat Tembaga, atau Cincin Emas!' },
+      achieved: testedIds.some((id) => ['can', 'copper', 'gold'].includes(id)),
+    },
+    {
+      id: 'mag-q3',
+      title: { en: 'Test All 8 Everyday Objects', id: 'Uji Semua 8 Benda Sehari-hari' },
+      hint: { en: `Tap every item in the Sorter Challenge (${testedIds.length}/8 tested).`, id: `Ketuk seluruh benda pada tantangan uji (${testedIds.length}/8 diuji).` },
+      achieved: testedIds.length >= SORTER_OBJECTS.length,
+    },
+  ];
+
   return (
     <div className="space-y-5">
+      <LabQuestBanner
+        lang={lang}
+        quests={quests}
+        completedQuests={completedQuests}
+        onQuestComplete={onQuestComplete}
+      />
       {/* PART 1: POLE INTERACTION */}
       <div className="scrapbook-card rounded-2xl p-5 bg-[#FFFDF7]">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">

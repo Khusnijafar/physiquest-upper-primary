@@ -1,11 +1,58 @@
 import React, { useState } from 'react';
 import { LangMode } from '../../types/curriculum';
 import { Bi } from '../CollageDecor';
+import { LabQuestBanner } from './LabQuestBanner';
 
-export const EcosystemLab: React.FC<{ lang: LangMode; onInteract?: () => void }> = ({ lang, onInteract }) => {
+export const EcosystemLab: React.FC<{
+  lang: LangMode;
+  onInteract?: () => void;
+  completedQuests?: string[];
+  onQuestComplete?: (questId: string) => void;
+}> = ({ lang, onInteract, completedQuests, onQuestComplete }) => {
   const [subTab, setSubTab] = useState<'foodweb' | 'water'>('foodweb');
   const [snakesLevel, setSnakesLevel] = useState<'balanced' | 'low' | 'high'>('balanced');
+  const [sawImbalance, setSawImbalance] = useState(false);
   const [waterStage, setWaterStage] = useState<'evap' | 'cond' | 'precip' | 'infil'>('evap');
+  const [visitedWater, setVisitedWater] = useState<string[]>([]);
+
+  const handleSetSnakes = (lvl: 'balanced' | 'low' | 'high') => {
+    setSnakesLevel(lvl);
+    if (lvl !== 'balanced') setSawImbalance(true);
+    onInteract?.();
+  };
+
+  const handleSetWaterTab = () => {
+    setSubTab('water');
+    setVisitedWater((prev) => (prev.includes(waterStage) ? prev : [...prev, waterStage]));
+    onInteract?.();
+  };
+
+  const handleSetWaterStage = (st: 'evap' | 'cond' | 'precip' | 'infil') => {
+    setWaterStage(st);
+    setVisitedWater((prev) => (prev.includes(st) ? prev : [...prev, st]));
+    onInteract?.();
+  };
+
+  const quests = [
+    {
+      id: 'eco-q1',
+      title: { en: 'Observe a Food Web Collapse', id: 'Amati Gangguan Jaring Makanan' },
+      hint: { en: 'Click "Remove Snakes!" to see what happens to field rats & rice.', id: 'Klik "Ular Sawah Habis Diburu!" lalu amati populasi tikus & padi.' },
+      achieved: subTab === 'foodweb' && snakesLevel === 'low',
+    },
+    {
+      id: 'eco-q2',
+      title: { en: 'Restore Rice-Field Harmony!', id: 'Pulihkan Keseimbangan Sawah!' },
+      hint: { en: 'After testing an imbalance, switch back to "Balanced Snakes"!', id: 'Setelah menguji ketidakseimbangan, kembalikan ke "Populasi Ular Seimbang"!' },
+      achieved: sawImbalance && snakesLevel === 'balanced',
+    },
+    {
+      id: 'eco-q3',
+      title: { en: 'Trace All 4 Water Cycle Stages', id: 'Lacak Semua 4 Tahap Siklus Air' },
+      hint: { en: `Open Water Cycle tab & tap all 4 stages (${visitedWater.length}/4).`, id: `Buka tab Siklus Air & ketuk ke-4 tahap (${visitedWater.length}/4).` },
+      achieved: visitedWater.length >= 4,
+    },
+  ];
 
   const foodState = {
     balanced: {
@@ -62,7 +109,7 @@ export const EcosystemLab: React.FC<{ lang: LangMode; onInteract?: () => void }>
             🌾 Food Web Balance
           </button>
           <button
-            onClick={() => { setSubTab('water'); onInteract?.(); }}
+            onClick={handleSetWaterTab}
             className={`px-3.5 py-2 rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer ${
               subTab === 'water' ? 'bg-[#224E7A] text-white shadow-[3px_3px_0px_#1F2933]' : 'bg-white'
             }`}
@@ -71,6 +118,14 @@ export const EcosystemLab: React.FC<{ lang: LangMode; onInteract?: () => void }>
           </button>
         </div>
       </div>
+
+      {/* Guided Lab Quests */}
+      <LabQuestBanner
+        lang={lang}
+        quests={quests}
+        completedQuests={completedQuests}
+        onQuestComplete={onQuestComplete}
+      />
 
       {subTab === 'foodweb' && (
         <div className="space-y-4">
@@ -82,7 +137,7 @@ export const EcosystemLab: React.FC<{ lang: LangMode; onInteract?: () => void }>
             ].map((b) => (
               <button
                 key={b.id}
-                onClick={() => { setSnakesLevel(b.id as 'balanced' | 'low' | 'high'); onInteract?.(); }}
+                onClick={() => handleSetSnakes(b.id as 'balanced' | 'low' | 'high')}
                 className={`py-2.5 px-3 rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer ${
                   snakesLevel === b.id ? 'bg-[#F7CB3D] shadow-[3px_3px_0px_#1F2933]' : 'bg-white hover:bg-[#FFF8D6]'
                 }`}
@@ -127,7 +182,7 @@ export const EcosystemLab: React.FC<{ lang: LangMode; onInteract?: () => void }>
             {(['evap', 'cond', 'precip', 'infil'] as const).map((st) => (
               <button
                 key={st}
-                onClick={() => { setWaterStage(st); onInteract?.(); }}
+                onClick={() => handleSetWaterStage(st)}
                 className={`p-3 rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer ${
                   waterStage === st ? 'bg-[#224E7A] text-white shadow-[3px_3px_0px_#1F2933]' : 'bg-white hover:bg-[#E3F1FA]'
                 }`}

@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { LangMode } from '../../types/curriculum';
 import { Bi } from '../CollageDecor';
+import { LabQuestBanner } from './LabQuestBanner';
 
 interface ElectricityLabProps {
   lang: LangMode;
   onInteract?: () => void;
+  completedQuests?: string[];
+  onQuestComplete?: (questId: string) => void;
 }
 
 const TEST_ITEMS = [
@@ -17,7 +20,7 @@ const TEST_ITEMS = [
   { id: 'wood', emoji: '🪵', label: { en: 'Dry Wood Stick', id: 'Stik Kayu Kering' }, conductor: false },
 ];
 
-export const ElectricityLab: React.FC<ElectricityLabProps> = ({ lang, onInteract }) => {
+export const ElectricityLab: React.FC<ElectricityLabProps> = ({ lang, onInteract, completedQuests, onQuestComplete }) => {
   const [circuitType, setCircuitType] = useState<'series' | 'parallel'>('series');
   const [switchClosed, setSwitchClosed] = useState(true);
   const [cells, setCells] = useState(2);
@@ -41,6 +44,27 @@ export const ElectricityLab: React.FC<ElectricityLabProps> = ({ lang, onInteract
       : brightness >= 0.5
         ? { en: 'BRIGHT 💡', id: 'TERANG 💡' }
         : { en: 'DIM (Energy shared!) 🕯️', id: 'REDUP (Energi terbagi!) 🕯️' };
+
+  const quests = [
+    {
+      id: 'elec-q1',
+      title: { en: 'Light 2 Bulbs SUPER BRIGHT in Parallel!', id: 'Nyalakan 2 Lampu SANGAT TERANG (Paralel)!' },
+      hint: { en: 'Switch to Parallel with 2 bulbs, 2–3 cells, and Closed switch!', id: 'Pilih Paralel dengan 2 lampu, 2–3 baterai, dan sakelar ON!' },
+      achieved: circuitType === 'parallel' && bulbs === 2 && isFlowing && brightness >= 0.8,
+    },
+    {
+      id: 'elec-q2',
+      title: { en: 'Test the Surprise Non-Metal Conductor!', id: 'Temukan Konduktor Non-Logam Unik!' },
+      hint: { en: 'Insert Pencil Graphite in the gap while the switch is ON!', id: 'Pasang Grafit Pensil di celah kabel saat sakelar menyala!' },
+      achieved: testItemId === 'graphite' && isFlowing,
+    },
+    {
+      id: 'elec-q3',
+      title: { en: 'Block Current Using an Insulator', id: 'Hentikan Arus dengan Isolator' },
+      hint: { en: 'Insert Rubber Eraser, Plastic Spoon, or Dry Wood Stick!', id: 'Pasang Penghapus Karet, Sendok Plastik, atau Kayu Kering!' },
+      achieved: !testItem.conductor,
+    },
+  ];
 
   return (
     <div className="scrapbook-card rounded-2xl p-5 bg-[#FFFDF7] space-y-5">
@@ -72,6 +96,14 @@ export const ElectricityLab: React.FC<ElectricityLabProps> = ({ lang, onInteract
           </button>
         </div>
       </div>
+
+      {/* Guided Lab Quests */}
+      <LabQuestBanner
+        lang={lang}
+        quests={quests}
+        completedQuests={completedQuests}
+        onQuestComplete={onQuestComplete}
+      />
 
       {/* Interactive Circuit SVG */}
       <div className="rounded-2xl border-2 border-[#2A343D] bg-[#162336] p-4">

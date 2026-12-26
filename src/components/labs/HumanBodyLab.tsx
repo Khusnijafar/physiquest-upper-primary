@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { LangMode } from '../../types/curriculum';
 import { Bi } from '../CollageDecor';
+import { LabQuestBanner } from './LabQuestBanner';
 
 const ACTIVITIES = [
   { id: 'sleep', emoji: '😴', label: { en: 'Sleeping', id: 'Tidur Pulas' }, bpm: 64, breaths: 13, desc: { en: 'Resting muscles need low oxygen → Calm, steady heart rate!', id: 'Otot beristirahat → Detak jantung tenang & napas perlahan!' } },
@@ -16,13 +17,46 @@ const BODY_SYSTEMS = [
   { id: 'circulatory', emoji: '❤️', title: { en: 'Circulatory System', id: 'Sistem Peredaran Darah' }, path: { en: 'Heart pumps O₂ blood via Arteries → Capillaries → returns via Veins!', id: 'Jantung memompa darah ber-O₂ lewat Arteri → Kapiler → kembali lewat Vena!' } },
 ];
 
-export const HumanBodyLab: React.FC<{ lang: LangMode; onInteract?: () => void }> = ({ lang, onInteract }) => {
+export const HumanBodyLab: React.FC<{
+  lang: LangMode;
+  onInteract?: () => void;
+  completedQuests?: string[];
+  onQuestComplete?: (questId: string) => void;
+}> = ({ lang, onInteract, completedQuests, onQuestComplete }) => {
   const [activityId, setActivityId] = useState('sit');
   const [sysId, setSysId] = useState('circulatory');
+  const [visitedSystems, setVisitedSystems] = useState<string[]>(['circulatory']);
+
+  const selectSystem = (id: string) => {
+    setSysId(id);
+    setVisitedSystems((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    onInteract?.();
+  };
 
   const act = ACTIVITIES.find((a) => a.id === activityId) || ACTIVITIES[1];
   const sys = BODY_SYSTEMS.find((s) => s.id === sysId) || BODY_SYSTEMS[3];
   const pulseDuration = (60 / act.bpm).toFixed(2);
+
+  const quests = [
+    {
+      id: 'body-q1',
+      title: { en: 'Race Heartbeat Above 140 BPM!', id: 'Pacu Detak Jantung > 140 BPM!' },
+      hint: { en: 'Switch activity to "Sprinting / Soccer!" and watch the pulse!', id: 'Pilih aktivitas "Lari Kencang / Bola!" dan amati detaknya!' },
+      achieved: activityId === 'sprint',
+    },
+    {
+      id: 'body-q2',
+      title: { en: 'Measure Deep Resting Pulse (< 70 BPM)', id: 'Ukur Denyut Istirahat (< 70 BPM)' },
+      hint: { en: 'Select "Sleeping / Tidur Pulas" to compare low oxygen demand!', id: 'Pilih "Tidur Pulas" untuk membandingkan kebutuhan oksigen rendah!' },
+      achieved: activityId === 'sleep',
+    },
+    {
+      id: 'body-q3',
+      title: { en: 'Inspect All 4 Human Body Systems', id: 'Periksa Semua 4 Sistem Tubuh Manusia' },
+      hint: { en: `Tap Skeletal, Respiratory, Digestive & Circulatory (${visitedSystems.length}/4).`, id: `Ketuk Sistem Gerak, Pernapasan, Pencernaan & Darah (${visitedSystems.length}/4).` },
+      achieved: visitedSystems.length >= 4,
+    },
+  ];
 
   return (
     <div className="scrapbook-card rounded-2xl p-5 bg-[#FFFDF7] space-y-5">
@@ -36,6 +70,14 @@ export const HumanBodyLab: React.FC<{ lang: LangMode; onInteract?: () => void }>
           </h3>
         </div>
       </div>
+
+      {/* Guided Lab Quests */}
+      <LabQuestBanner
+        lang={lang}
+        quests={quests}
+        completedQuests={completedQuests}
+        onQuestComplete={onQuestComplete}
+      />
 
       {/* Activity Simulator */}
       <div className="rounded-2xl border-2 border-[#1F2933] bg-[#1E293B] text-white p-5 space-y-4">
@@ -90,7 +132,7 @@ export const HumanBodyLab: React.FC<{ lang: LangMode; onInteract?: () => void }>
           {BODY_SYSTEMS.map((s) => (
             <button
               key={s.id}
-              onClick={() => { setSysId(s.id); onInteract?.(); }}
+              onClick={() => selectSystem(s.id)}
               className={`p-3 rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer ${
                 sysId === s.id ? 'bg-[#C53030] text-white shadow-[3px_3px_0px_#1F2933]' : 'bg-[#FAF5E8] hover:bg-[#FEE2E2]'
               }`}

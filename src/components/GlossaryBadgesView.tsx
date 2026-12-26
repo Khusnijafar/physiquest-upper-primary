@@ -1,25 +1,35 @@
 import React, { useState } from 'react';
 import { CHAPTERS, GRADE_META, STRAND_META } from '../data/chapters';
 import { ACHIEVEMENT_BADGES } from '../data/assessments';
+import {
+  EXPLORER_AVATARS,
+  getActiveAvatar,
+  getLocalDateKey,
+  SEQUENCING_CHALLENGES,
+  TOTAL_IPA_LAB_QUESTS,
+} from '../data/gamification';
 import { GradeLevel, IpasStrand, LangMode, UserProgress } from '../types/curriculum';
 import { Bi, WashiTape } from './CollageDecor';
 import { speakText } from '../utils/speech';
-import { Search, Trophy, RotateCcw, Volume2, Printer } from 'lucide-react';
+import { Search, Trophy, RotateCcw, Volume2, Printer, Sparkles, Lock, CheckCircle2 } from 'lucide-react';
 
 interface GlossaryBadgesViewProps {
   lang: LangMode;
   progress: UserProgress;
+  onSelectAvatar: (avatarId: string) => void;
   onResetProgress: () => void;
 }
 
 export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
   lang,
   progress,
+  onSelectAvatar,
   onResetProgress,
 }) => {
   const [query, setQuery] = useState('');
   const [filterGrade, setFilterGrade] = useState<'all' | GradeLevel>('all');
   const [filterChapter, setFilterChapter] = useState<string>('all');
+  const activeAvatar = getActiveAvatar(progress.xp, progress.selectedAvatarId);
 
   const isBadgeUnlocked = (id: string): boolean => {
     const passed = (chId: string) => {
@@ -47,6 +57,10 @@ export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
       case 'lightning-star': return progress.lightningHighScore >= 8;
       case 'vocab-master': return progress.masteredVocab.length >= 12;
       case 'grand-ipas': return !!progress.megaExamBest && progress.megaExamBest.score / progress.megaExamBest.total >= 0.8;
+      case 'lab-quest-star': return progress.completedLabQuests.length >= 6;
+      case 'sequence-pro': return progress.sequencingDone.length >= 4;
+      case 'match-blitz-ace': return progress.matchBlitzHighScore >= 12;
+      case 'daily-streak': return progress.dailyQuestDoneDate === getLocalDateKey() || progress.streakDays >= 2;
       default: return false;
     }
   };
@@ -153,6 +167,95 @@ export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
                   {d.attempted}/{d.total} {lang === 'id' ? 'bab diuji' : 'chapters tested'}
                 </div>
               </div>
+            );
+          })}
+        </div>
+
+        {/* Gamification & Lab Quest Summary Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-dashed border-[#1F2933]/20 text-center">
+          <div className="rounded-xl bg-[#FFF0DB] border border-[#EE7B24]/50 p-2.5">
+            <div className="font-fun font-bold text-lg text-[#B84710]">🔥 {progress.streakDays}</div>
+            <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Hari Streak' : 'Day Streak'}</div>
+          </div>
+          <div className="rounded-xl bg-[#E5F6DF] border border-[#3A7D34]/50 p-2.5">
+            <div className="font-fun font-bold text-lg text-[#1D5A20]">🎯 {progress.completedLabQuests.length}/{TOTAL_IPA_LAB_QUESTS}</div>
+            <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Misi Lab IPA' : 'IPA Lab Quests'}</div>
+          </div>
+          <div className="rounded-xl bg-[#EDE9FE] border border-[#7C3AED]/50 p-2.5">
+            <div className="font-fun font-bold text-lg text-[#5B21B6]">🔢 {progress.sequencingDone.length}/{SEQUENCING_CHALLENGES.length}</div>
+            <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Urutkan Proses' : 'Sequences'}</div>
+          </div>
+          <div className="rounded-xl bg-[#CCFBF1] border border-[#0D9488]/50 p-2.5">
+            <div className="font-fun font-bold text-lg text-[#0F766E]">🧩 {progress.matchBlitzHighScore}</div>
+            <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Rekor Match Blitz' : 'Match Blitz Best'}</div>
+          </div>
+        </div>
+      </section>
+
+      {/* EXPLORER AVATAR & TITLE WARDROBE (Unlock with XP!) */}
+      <section className="scrapbook-card rounded-3xl p-6 sm:p-8 bg-[#FFFDF7] space-y-4 print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FFF0DB] text-[#B84710] border border-[#EE7B24] font-fun font-bold text-xs">
+              <Sparkles className="w-3.5 h-3.5" />{' '}
+              <Bi inline lang={lang} text={{ en: 'Explorer Avatar & Title Studio', id: 'Kustomisasi Avatar & Gelar Penjelajah' }} />
+            </span>
+            <h2 className="text-2xl font-editorial font-extrabold mt-2">
+              {activeAvatar.emoji} {lang === 'id' ? activeAvatar.title.id : activeAvatar.title.en}
+            </h2>
+            <p className="text-xs sm:text-sm font-semibold text-[#475569]">
+              <Bi inline lang={lang} text={activeAvatar.tagline} />
+            </p>
+          </div>
+          <div className="px-4 py-2 rounded-2xl bg-[#F7CB3D] border-2 border-[#1F2933] font-fun font-bold text-sm shadow-[3px_3px_0px_#1F2933]">
+            ✨ {EXPLORER_AVATARS.filter((a) => progress.xp >= a.minXp).length} / {EXPLORER_AVATARS.length}{' '}
+            {lang === 'id' ? 'Terbuka' : 'Unlocked'}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {EXPLORER_AVATARS.map((av) => {
+            const unlocked = progress.xp >= av.minXp;
+            const equipped = activeAvatar.id === av.id;
+            return (
+              <button
+                key={av.id}
+                type="button"
+                disabled={!unlocked}
+                onClick={() => onSelectAvatar(av.id)}
+                className={`rounded-2xl border-2 p-3.5 text-left transition flex flex-col justify-between gap-2 ${
+                  equipped
+                    ? 'bg-[#FFF8D6] border-[#EE7B24] ring-2 ring-[#EE7B24] shadow-[3px_3px_0px_#1F2933] cursor-pointer'
+                    : unlocked
+                      ? `${av.bg} border-[#1F2933] hover:-translate-y-0.5 cursor-pointer`
+                      : 'bg-[#F1F5F9] border-dashed border-[#94A3B8] opacity-65 cursor-not-allowed'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className={`text-3xl ${unlocked ? '' : 'grayscale'}`}>{av.emoji}</span>
+                  {equipped ? (
+                    <span className="inline-flex items-center gap-0.5 text-[10px] font-fun font-bold px-2 py-0.5 rounded-full bg-[#3A7D34] text-white">
+                      <CheckCircle2 className="w-3 h-3" /> Active
+                    </span>
+                  ) : unlocked ? (
+                    <span className="text-[10px] font-fun font-bold px-2 py-0.5 rounded-full bg-white border border-[#1F2933]/30">
+                      {lang === 'id' ? 'Pakai' : 'Equip'}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-0.5 text-[10px] font-fun font-bold px-2 py-0.5 rounded-full bg-[#E2E8F0] text-[#475569]">
+                      <Lock className="w-2.5 h-2.5" /> {av.minXp} XP
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <div className="font-fun font-bold text-xs sm:text-sm text-[#1F2933]">
+                    {lang === 'id' ? av.title.id : av.title.en}
+                  </div>
+                  <div className="text-[10px] font-semibold text-[#475569] mt-0.5 leading-snug">
+                    {lang === 'id' ? av.tagline.id : av.tagline.en}
+                  </div>
+                </div>
+              </button>
             );
           })}
         </div>

@@ -1,16 +1,19 @@
 import React, { useState } from 'react';
 import { LangMode } from '../../types/curriculum';
 import { Bi } from '../CollageDecor';
+import { LabQuestBanner } from './LabQuestBanner';
 
 interface LightLabProps {
   lang: LangMode;
   onInteract?: () => void;
+  completedQuests?: string[];
+  onQuestComplete?: (questId: string) => void;
 }
 
 type OpticsMode = 'shadow' | 'mirror' | 'prism';
 type MatType = 'opaque' | 'translucent' | 'transparent';
 
-export const LightLab: React.FC<LightLabProps> = ({ lang, onInteract }) => {
+export const LightLab: React.FC<LightLabProps> = ({ lang, onInteract, completedQuests, onQuestComplete }) => {
   const [mode, setMode] = useState<OpticsMode>('shadow');
   const [distance, setDistance] = useState(25); // 10..48 cm from torch
   const [material, setMaterial] = useState<MatType>('opaque');
@@ -31,6 +34,27 @@ export const LightLab: React.FC<LightLabProps> = ({ lang, onInteract }) => {
   const inY = hitY - Math.cos(rad) * rayLen;
   const outX = hitX + Math.sin(rad) * rayLen;
   const outY = hitY - Math.cos(rad) * rayLen;
+
+  const quests = [
+    {
+      id: 'light-q1',
+      title: { en: 'Cast a GIANT Shadow (≤ 15 cm)', id: 'Buat Bayangan RAKSASA (≤ 15 cm)' },
+      hint: { en: 'In Shadows mode, pick Opaque and slide distance to 15 cm or closer!', id: 'Di mode Bayangan, pilih Opak lalu geser jarak ke 15 cm atau lebih dekat!' },
+      achieved: mode === 'shadow' && material === 'opaque' && distance <= 15,
+    },
+    {
+      id: 'light-q2',
+      title: { en: 'Make the Shadow Vanish Completely', id: 'Hilangkan Bayangan Sepenuhnya' },
+      hint: { en: 'Swap the object to a Transparent (Glass) material!', id: 'Ganti benda menjadi bahan Bening (Kaca Transparan)!' },
+      achieved: mode === 'shadow' && material === 'transparent',
+    },
+    {
+      id: 'light-q3',
+      title: { en: 'Split White Light into a Rainbow', id: 'Uraikan Cahaya Putih Jadi Pelangi' },
+      hint: { en: 'Switch to the 🌈 Prism tab with the Torch turned ON!', id: 'Pindah ke tab 🌈 Prisma dengan Senter menyala (ON)!' },
+      achieved: mode === 'prism' && prismOn,
+    },
+  ];
 
   return (
     <div className="scrapbook-card rounded-2xl p-5 bg-[#FFFDF7] space-y-4">
@@ -61,6 +85,14 @@ export const LightLab: React.FC<LightLabProps> = ({ lang, onInteract }) => {
           ))}
         </div>
       </div>
+
+      {/* Guided Lab Quests */}
+      <LabQuestBanner
+        lang={lang}
+        quests={quests}
+        completedQuests={completedQuests}
+        onQuestComplete={onQuestComplete}
+      />
 
       {/* MODE 1: SHADOWS & MATERIALS */}
       {mode === 'shadow' && (

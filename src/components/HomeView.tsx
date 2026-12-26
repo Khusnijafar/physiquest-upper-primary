@@ -11,12 +11,16 @@ import {
 } from './CollageDecor';
 import { Play, FlaskConical, Trophy, Sparkles, CheckCircle2, Star, ArrowRight, Video } from 'lucide-react';
 import { NavTab } from './Header';
+import { DailyQuestWidget } from './InteractiveChallengeModes';
+import { TOTAL_IPA_LAB_QUESTS } from '../data/gamification';
 
 interface HomeViewProps {
   lang: LangMode;
   progress: UserProgress;
   onSelectChapter: (chapterId: string) => void;
   onNavigate: (tab: NavTab) => void;
+  onCompleteDailyQuest: (score: number) => void;
+  onInstantXp: (amount: number) => void;
 }
 
 const ENQUIRY_STEPS = [
@@ -32,6 +36,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   progress,
   onSelectChapter,
   onNavigate,
+  onCompleteDailyQuest,
+  onInstantXp,
 }) => {
   const [gradeFilter, setGradeFilter] = useState<'all' | GradeLevel>('all');
   const [strandFilter, setStrandFilter] = useState<'all' | IpasStrand>('all');
@@ -166,8 +172,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Lab Seru' : 'Live Labs'}</div>
                   </div>
                   <div>
-                    <div className="font-fun font-bold text-base sm:text-lg text-[#B87D00]">265+</div>
-                    <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Soal Uji' : 'Test Qs'}</div>
+                    <div className="font-fun font-bold text-base sm:text-lg text-[#B87D00]">300+</div>
+                    <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Soal & Misi' : 'Tests & Quests'}</div>
                   </div>
                 </div>
               </div>
@@ -235,9 +241,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <TornDivider topColor="#3B7C36" bottomColor="#FAF5E8" />
 
       {/* ================================================================ */}
-      {/* CHAPTER EXPLORER: FILTER BY GRADE (4, 5, 6) & IPAS STRAND        */}
+      {/* DAILY IPAS QUEST + CHAPTER EXPLORER (GRADES 4, 5, 6 & STRAND)    */}
       {/* ================================================================ */}
-      <section id="chapter-explorer" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <section id="chapter-explorer" className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+        <DailyQuestWidget
+          lang={lang}
+          streakDays={progress.streakDays}
+          dailyQuestDoneDate={progress.dailyQuestDoneDate}
+          onCompleteDaily={onCompleteDailyQuest}
+          onInstantXp={onInstantXp}
+        />
+
+        <div>
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF0DB] text-[#B84710] border-2 border-[#EE7B24] font-fun font-bold text-xs">
@@ -249,10 +264,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FFFDF7] border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933]">
-            <div className="text-2xl">🌟</div>
+            <div className="text-2xl">🎯</div>
             <div className="text-xs sm:text-sm font-fun font-bold">
-              <div>{progress.xp} XP • {totalQuizzesPassed}/12 {lang === 'id' ? 'Bab Dikuasai' : 'Chapters Mastered'}</div>
-              <div className="w-40 h-2 rounded-full bg-[#EAE2CE] mt-1 overflow-hidden border border-[#1F2933]/30">
+              <div>{progress.xp} XP • {totalQuizzesPassed}/12 {lang === 'id' ? 'Bab' : 'Ch.'} • {progress.completedLabQuests.length}/{TOTAL_IPA_LAB_QUESTS} {lang === 'id' ? 'Misi Lab' : 'Lab Quests'}</div>
+              <div className="w-44 h-2 rounded-full bg-[#EAE2CE] mt-1 overflow-hidden border border-[#1F2933]/30">
                 <div
                   className="h-full bg-[#3A7D34] transition-all"
                   style={{ width: `${Math.max(6, (totalQuizzesPassed / 12) * 100)}%` }}
@@ -417,6 +432,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             })}
           </div>
         )}
+        </div>
       </section>
 
       <TornDivider topColor="#FAF5E8" bottomColor="#F8CE46" />
@@ -457,10 +473,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
               <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
-                  { emoji: '📝', title: { en: '12 Chapter Quizzes', id: '12 Kuis Per Bab' }, sub: '96 MCQs + 72 T/F + 72 Match' },
-                  { emoji: '🏅', title: { en: 'Grade 4/5/6 Exams', id: 'Ujian Kelas 4, 5, 6' }, sub: 'With Review & Certificate!' },
-                  { emoji: '🕵️', title: { en: 'Enquiry Detective', id: 'Detektif Ilmiah' }, sub: '12 Biology/Physics/IPS Cases' },
-                  { emoji: '⚡', title: { en: '60s Arcade & Myths', id: 'Kuis Kilat & Mitos' }, sub: 'Speed Run + 16 IPAS Myths!' },
+                  { emoji: '🏅', title: { en: 'Grade 4/5/6 Exams', id: 'Ujian Kelas 4, 5, 6' }, sub: 'Review, 50:50 Hint & Cert!' },
+                  { emoji: '🔢', title: { en: 'Process Sequencing', id: 'Urutkan Proses IPAS' }, sub: '10 Interactive Order Puzzles' },
+                  { emoji: '🧩', title: { en: 'Tap-to-Match Blitz', id: 'Cocokkan Kilat' }, sub: '30 Bilingual Pairs • Combos!' },
+                  { emoji: '🕵️', title: { en: 'Detective, 60s & Myths', id: 'Detektif, Kilat & Mitos' }, sub: '12 Cases + 16 IPAS Myths!' },
                 ].map((box, i) => (
                   <div
                     key={i}

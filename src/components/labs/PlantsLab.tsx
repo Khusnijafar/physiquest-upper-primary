@@ -1,18 +1,52 @@
 import React, { useState } from 'react';
 import { LangMode } from '../../types/curriculum';
 import { Bi } from '../CollageDecor';
+import { LabQuestBanner } from './LabQuestBanner';
 
-export const PlantsLab: React.FC<{ lang: LangMode; onInteract?: () => void }> = ({ lang, onInteract }) => {
+export const PlantsLab: React.FC<{
+  lang: LangMode;
+  onInteract?: () => void;
+  completedQuests?: string[];
+  onQuestComplete?: (questId: string) => void;
+}> = ({ lang, onInteract, completedQuests, onQuestComplete }) => {
   const [sunlight, setSunlight] = useState(80);
   const [water, setWater] = useState(75);
   const [co2, setCo2] = useState(70);
   const [selectedPart, setSelectedPart] = useState<'flower' | 'leaf' | 'stem' | 'root'>('leaf');
+  const [inspectedParts, setInspectedParts] = useState<string[]>(['leaf']);
+
+  const inspectOrgan = (part: 'flower' | 'leaf' | 'stem' | 'root') => {
+    setSelectedPart(part);
+    setInspectedParts((prev) => (prev.includes(part) ? prev : [...prev, part]));
+    onInteract?.();
+  };
 
   // Photosynthesis rate limited by lowest ingredient (Liebig's law — great Cambridge concept!)
   const photoRate = Math.round(Math.min(sunlight, water, co2) * 0.7 + ((sunlight + water + co2) / 3) * 0.3);
   const isHealthy = sunlight >= 30 && water >= 30 && co2 >= 25;
   const leafColor = !isHealthy ? '#D6B84C' : photoRate >= 70 ? '#2E8B3C' : '#6AA84F';
   const bubbleCount = Math.max(0, Math.round((photoRate / 100) * 10));
+
+  const quests = [
+    {
+      id: 'plants-q1',
+      title: { en: 'Super-Charge Photosynthesis (≥ 90%)', id: 'Maksimalkan Fotosintesis (≥ 90%)' },
+      hint: { en: 'Raise Sunlight, Water & CO₂ high together!', id: 'Naikkan Cahaya, Air & CO₂ bersamaan!' },
+      achieved: photoRate >= 90,
+    },
+    {
+      id: 'plants-q2',
+      title: { en: 'Test a Limiting Factor (Starve Plant)', id: 'Uji Faktor Pembatas (Kekurangan Bahan)' },
+      hint: { en: 'Drop Sunlight or Water below 20% & observe the leaves.', id: 'Turunkan Cahaya atau Air di bawah 20% lalu amati daun.' },
+      achieved: sunlight < 20 || water < 20,
+    },
+    {
+      id: 'plants-q3',
+      title: { en: 'Inspect All 4 Plant Organs', id: 'Periksa Semua 4 Organ Tumbuhan' },
+      hint: { en: `Tap Root, Stem, Leaf & Flower on the diagram (${inspectedParts.length}/4).`, id: `Ketuk Akar, Batang, Daun & Bunga di gambar (${inspectedParts.length}/4).` },
+      achieved: inspectedParts.length >= 4,
+    },
+  ];
 
   const ORGAN_INFO = {
     flower: { emoji: '🌻', en: 'Flower: Attracts bees with bright petals & nectar for pollination to produce seeds!', id: 'Bunga: Menarik lebah dengan mahkota cerah & nektar untuk penyerbukan menghasilkan biji!' },
@@ -37,6 +71,14 @@ export const PlantsLab: React.FC<{ lang: LangMode; onInteract?: () => void }> = 
         </div>
       </div>
 
+      {/* Guided Lab Quests */}
+      <LabQuestBanner
+        lang={lang}
+        quests={quests}
+        completedQuests={completedQuests}
+        onQuestComplete={onQuestComplete}
+      />
+
       {/* Animated Plant Stage */}
       <div className="rounded-2xl border-2 border-[#1F2933] bg-gradient-to-b from-[#D7EEF7] via-[#F2F8EC] to-[#8C5A34] p-4">
         <svg viewBox="0 0 700 250" className="w-full h-auto select-none">
@@ -57,26 +99,26 @@ export const PlantsLab: React.FC<{ lang: LangMode; onInteract?: () => void }> = 
           ))}
 
           {/* Roots (clickable) */}
-          <g onClick={() => { setSelectedPart('root'); onInteract?.(); }} className="cursor-pointer">
+          <g onClick={() => inspectOrgan('root')} className="cursor-pointer">
             <path d="M350,185 Q335,212 300,232 M350,185 Q346,216 335,240 M350,185 Q365,215 398,234 M350,185 Q358,218 368,242" fill="none" stroke="#E7C99B" strokeWidth="5" strokeLinecap="round" />
             <text x="195" y="236" fill="#FEF3C7" fontSize="12" fontWeight="800">🌱 Roots (Tap)</text>
           </g>
 
           {/* Stem (clickable) */}
-          <g onClick={() => { setSelectedPart('stem'); onInteract?.(); }} className="cursor-pointer">
+          <g onClick={() => inspectOrgan('stem')} className="cursor-pointer">
             <rect x="342" y={182 - (55 + photoRate * 0.55)} width="16" height={58 + photoRate * 0.55} rx="6" fill="#4B8F38" stroke="#1F2933" strokeWidth="2" />
             <text x="372" y="168" fill="#1F2933" fontSize="12" fontWeight="800">🎋 Stem</text>
           </g>
 
           {/* Leaves (clickable) */}
-          <g onClick={() => { setSelectedPart('leaf'); onInteract?.(); }} className="cursor-pointer">
+          <g onClick={() => inspectOrgan('leaf')} className="cursor-pointer">
             <ellipse cx="305" cy="132" rx="44" ry="18" fill={leafColor} stroke="#1F2933" strokeWidth="2.5" transform="rotate(-18 305 132)" />
             <ellipse cx="395" cy="128" rx="44" ry="18" fill={leafColor} stroke="#1F2933" strokeWidth="2.5" transform="rotate(18 395 128)" />
             <text x="180" y="138" fill="#1D5A20" fontSize="12" fontWeight="800">🍃 Leaf Kitchen</text>
           </g>
 
           {/* Flower (clickable) */}
-          <g transform={`translate(350, ${120 - photoRate * 0.5})`} onClick={() => { setSelectedPart('flower'); onInteract?.(); }} className="cursor-pointer">
+          <g transform={`translate(350, ${120 - photoRate * 0.5})`} onClick={() => inspectOrgan('flower')} className="cursor-pointer">
             {Array.from({ length: 10 }).map((_, i) => (
               <ellipse key={i} cx="0" cy="-24" rx="7" ry="15" fill={isHealthy ? '#F7CB3D' : '#CBD5E1'} stroke="#1F2933" strokeWidth="1.5" transform={`rotate(${i * 36})`} />
             ))}

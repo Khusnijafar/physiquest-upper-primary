@@ -4,6 +4,7 @@ import { CHAPTERS, STRAND_META } from '../data/chapters';
 import { IpasStrand, LangMode, MatchPair, QuizQuestion, TrueFalseItem } from '../types/curriculum';
 import { Bi } from './CollageDecor';
 import { speakText } from '../utils/speech';
+import { playClickSound, playCorrectSound, playQuestClearSound, playWrongSound } from '../utils/soundFx';
 import { CheckCircle2, XCircle, RotateCcw, ArrowRight, Sparkles, Trophy, Lightbulb, Volume2, ChevronDown, ChevronUp } from 'lucide-react';
 
 // =========================================================================
@@ -33,7 +34,10 @@ export const MultipleChoiceQuiz: React.FC<{
     const isCorrect = optIdx === q.correctIndex;
     setAnswersLog((prev) => [...prev, { q, chosen: optIdx, correct: isCorrect }]);
     if (isCorrect) {
+      playCorrectSound();
       onInstantXp?.(15);
+    } else {
+      playWrongSound();
     }
   };
 
@@ -57,6 +61,7 @@ export const MultipleChoiceQuiz: React.FC<{
       setFinished(true);
       onComplete(finalScore, questions.length);
       if (finalScore / questions.length >= 0.7) {
+        playQuestClearSound();
         confetti({ particleCount: 75, spread: 68, origin: { y: 0.65 } });
       }
     }
@@ -379,7 +384,10 @@ export const TrueFalseQuiz: React.FC<{
     setAnswer(val);
     if (val === item.isTrue) {
       setScore((s) => s + 1);
+      playCorrectSound();
       onInstantXp?.(10);
+    } else {
+      playWrongSound();
     }
   };
 
@@ -391,6 +399,7 @@ export const TrueFalseQuiz: React.FC<{
       setDone(true);
       onComplete(score, items.length);
       if (score / items.length >= 0.7) {
+        playQuestClearSound();
         confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
       }
     }
@@ -501,10 +510,14 @@ export const MatchGame: React.FC<{
       setMatchedIds(updated);
       setSelectedLeft(null);
       if (updated.length === pairs.length) {
+        playQuestClearSound();
         confetti({ particleCount: 65, spread: 70, origin: { y: 0.65 } });
         onComplete();
+      } else {
+        playCorrectSound();
       }
     } else {
+      playWrongSound();
       setWrongFlash(rightId);
       setTimeout(() => setWrongFlash(null), 500);
     }
@@ -549,7 +562,7 @@ export const MatchGame: React.FC<{
                 <button
                   key={p.id}
                   disabled={matched}
-                  onClick={() => setSelectedLeft(p.id)}
+                  onClick={() => { playClickSound(); setSelectedLeft(p.id); }}
                   className={`w-full min-h-[48px] text-left p-3.5 rounded-xl border-2 font-fun font-bold text-sm transition cursor-pointer ${
                     matched
                       ? 'bg-[#E5F6DF] border-[#3A7D34] opacity-55 line-through'

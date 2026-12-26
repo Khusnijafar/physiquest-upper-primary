@@ -5,9 +5,12 @@ import { FAIR_TEST_CHALLENGES, MYTH_BUSTERS } from '../data/assessments';
 import { GradeLevel, LangMode, QuizQuestion, UserProgress } from '../types/curriculum';
 import { Bi, WashiTape } from './CollageDecor';
 import { MultipleChoiceQuiz } from './QuizEngine';
-import { Trophy, Zap, SearchCheck, ShieldAlert, BookCheck, Timer, RotateCcw, Award, Lightbulb } from 'lucide-react';
+import { DailyQuestWidget, MatchBlitzGame, SequencingChallengeGame } from './InteractiveChallengeModes';
+import { SEQUENCING_CHALLENGES } from '../data/gamification';
+import { playCorrectSound, playQuestClearSound, playWrongSound } from '../utils/soundFx';
+import { Trophy, Zap, SearchCheck, ShieldAlert, BookCheck, Timer, RotateCcw, Award, Lightbulb, ListOrdered, Puzzle } from 'lucide-react';
 
-type ArenaMode = 'menu' | 'mega-exam' | 'fair-test' | 'lightning' | 'myth-buster' | 'chapter-quick';
+type ArenaMode = 'menu' | 'mega-exam' | 'fair-test' | 'lightning' | 'myth-buster' | 'chapter-quick' | 'sequencing' | 'match-blitz';
 
 interface TestArenaViewProps {
   lang: LangMode;
@@ -17,6 +20,9 @@ interface TestArenaViewProps {
   onFairTestDone: (score: number, total: number) => void;
   onLightningDone: (score: number) => void;
   onMythSolved: (mythId: string) => void;
+  onSequencingSolved: (challengeId: string) => void;
+  onMatchBlitzScore: (score: number) => void;
+  onCompleteDailyQuest: (score: number) => void;
   onInstantXp: (amount: number) => void;
 }
 
@@ -28,6 +34,9 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
   onFairTestDone,
   onLightningDone,
   onMythSolved,
+  onSequencingSolved,
+  onMatchBlitzScore,
+  onCompleteDailyQuest,
   onInstantXp,
 }) => {
   const [mode, setMode] = useState<ArenaMode>('menu');
@@ -76,7 +85,10 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
     if (timeLeft <= 0) {
       setLightningActive(false);
       onLightningDone(lightningScore);
-      if (lightningScore >= 5) confetti({ particleCount: 70, spread: 70 });
+      if (lightningScore >= 5) {
+        playQuestClearSound();
+        confetti({ particleCount: 70, spread: 70 });
+      }
       return;
     }
     const timer = setTimeout(() => setTimeLeft((t) => t - 1), 1000);
@@ -114,7 +126,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="inline-block px-3 py-1 rounded-full bg-[#224E7A] text-white font-fun font-bold text-xs">
-              🏆 <Bi inline lang={lang} text={{ en: '265+ Questions • Grades 4, 5 & 6 • 5 Test Modes', id: '265+ Soal • Kelas 4, 5 & 6 • 5 Mode Uji Pemahaman' }} />
+              🏆 <Bi inline lang={lang} text={{ en: '300+ Interactive Challenges • Grades 4, 5 & 6 • 7 Test Modes', id: '300+ Tantangan Interaktif • Kelas 4, 5 & 6 • 7 Mode Uji Pemahaman' }} />
             </span>
             <h1 className="text-3xl sm:text-4xl font-editorial font-extrabold mt-2 text-[#1F2933]">
               <Bi lang={lang} text={{ en: 'IPAS Understanding Test Arena', id: 'Arena Test Uji Pemahaman IPAS SD' }} idClassName="text-lg sm:text-xl text-[#224E7A] italic mt-1" />
@@ -135,6 +147,15 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
       {/* ARENA MENU */}
       {mode === 'menu' && (
         <div className="space-y-8">
+          {/* Daily IPAS Quest + Streak Banner */}
+          <DailyQuestWidget
+            lang={lang}
+            streakDays={progress.streakDays}
+            dailyQuestDoneDate={progress.dailyQuestDoneDate}
+            onCompleteDaily={onCompleteDailyQuest}
+            onInstantXp={onInstantXp}
+          />
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Mode 1: Grade-Targeted or Combined Mega IPAS Exam */}
             <div className="scrapbook-card scrapbook-card-hover rounded-3xl p-6 bg-[#FFFDF7] flex flex-col justify-between gap-4">
@@ -270,6 +291,66 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
               >
                 <ShieldAlert className="w-4 h-4" />
                 <Bi inline lang={lang} text={{ en: 'Bust IPAS Myths!', id: 'Bongkar Mitos IPAS!' }} />
+              </button>
+            </div>
+
+            {/* Mode 5 (NEW Paket B!): Process Sequencing Challenge */}
+            <div className="scrapbook-card scrapbook-card-hover rounded-3xl p-6 bg-[#FFFDF7] flex flex-col justify-between gap-4">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] border border-[#7C3AED] font-fun font-bold text-xs">
+                    🔢 NEW! Process Ordering
+                  </span>
+                  <span className="font-fun font-bold text-xs text-[#5B21B6]">
+                    {progress.sequencingDone.length}/{SEQUENCING_CHALLENGES.length} Cleared
+                  </span>
+                </div>
+                <h2 className="text-2xl font-editorial font-extrabold mt-3">
+                  <Bi lang={lang} text={{ en: 'Order the IPAS Process! (10 Challenges)', id: 'Urutkan Proses IPAS! (10 Tantangan)' }} idClassName="text-sm text-[#6D28D9] italic mt-0.5" />
+                </h2>
+                <p className="text-sm font-semibold text-[#475569] mt-2">
+                  <Bi lang={lang} text={{
+                    en: 'Swap & sort Photosynthesis, Water Cycle, Food Chains, Digestion, Sound Speed, Supply Chain & Sunrise WIB–WIT!',
+                    id: 'Susun urutan Fotosintesis, Siklus Air, Rantai Makanan, Pencernaan, Kecepatan Bunyi, Distribusi & Zona Waktu!',
+                  }} idClassName="text-xs italic opacity-85 mt-1" />
+                </p>
+              </div>
+              <button
+                onClick={() => setMode('sequencing')}
+                className="w-full py-3 min-h-[48px] rounded-2xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
+              >
+                <ListOrdered className="w-4 h-4" />
+                <Bi inline lang={lang} text={{ en: 'Play Sequencing Challenge!', id: 'Main Urutkan Proses!' }} />
+              </button>
+            </div>
+
+            {/* Mode 6 (NEW Paket B!): Tap-to-Match Arena Blitz */}
+            <div className="scrapbook-card scrapbook-card-hover rounded-3xl p-6 bg-[#FFFDF7] flex flex-col justify-between gap-4">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="px-3 py-1 rounded-full bg-[#CCFBF1] text-[#0F766E] border border-[#0D9488] font-fun font-bold text-xs">
+                    🧩 NEW! Bilingual Match Arcade
+                  </span>
+                  <span className="font-fun font-bold text-xs text-[#0F766E]">
+                    Best: {progress.matchBlitzHighScore} Pairs
+                  </span>
+                </div>
+                <h2 className="text-2xl font-editorial font-extrabold mt-3">
+                  <Bi lang={lang} text={{ en: 'Tap-to-Match Blitz (30 Pairs • 5 Rounds)', id: 'Cocokkan Kilat IPAS (30 Pasangan • 5 Ronde)' }} idClassName="text-sm text-[#0F766E] italic mt-0.5" />
+                </h2>
+                <p className="text-sm font-semibold text-[#475569] mt-2">
+                  <Bi lang={lang} text={{
+                    en: 'Match EN–ID terms, Nusantara heritage, body organs, circuits & Cambridge lab tools for nonstop combo streaks!',
+                    id: 'Cocokkan istilah EN–ID, budaya Nusantara, organ tubuh, listrik & alat lab Cambridge untuk kombo beruntun!',
+                  }} idClassName="text-xs italic opacity-85 mt-1" />
+                </p>
+              </div>
+              <button
+                onClick={() => setMode('match-blitz')}
+                className="w-full py-3 min-h-[48px] rounded-2xl bg-[#0D9488] hover:bg-[#0F766E] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
+              >
+                <Puzzle className="w-4 h-4" />
+                <Bi inline lang={lang} text={{ en: 'Launch Match Blitz!', id: 'Mulai Cocokkan Kilat!' }} />
               </button>
             </div>
           </div>
@@ -474,7 +555,10 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                           setFtChoice(idx);
                           if (right) {
                             setFtScore((s) => s + 1);
+                            playCorrectSound();
                             onInstantXp(15);
+                          } else {
+                            playWrongSound();
                           }
                         }}
                         className={`p-4 min-h-[52px] rounded-2xl border-2 text-left text-sm font-semibold cursor-pointer transition ${
@@ -568,10 +652,12 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                           setLightningScore((s) => s + 1);
                           setLightningStreak((st) => st + 1);
                           setLightningFlash('correct');
+                          playCorrectSound();
                           onInstantXp(10);
                         } else {
                           setLightningStreak(0);
                           setLightningFlash('wrong');
+                          playWrongSound();
                         }
                         setTimeout(() => setLightningFlash(null), 260);
                         setLightningIdx((i) => i + 1);
@@ -614,7 +700,12 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                 disabled={mythPick !== null}
                 onClick={() => {
                   setMythPick(true);
-                  if (m.isFact) onMythSolved(m.id);
+                  if (m.isFact) {
+                    playCorrectSound();
+                    onMythSolved(m.id);
+                  } else {
+                    playWrongSound();
+                  }
                 }}
                 className={`py-4 min-h-[54px] rounded-2xl font-fun font-bold text-base sm:text-lg border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] cursor-pointer ${
                   mythPick === null ? 'bg-[#E5F6DF] hover:bg-[#C6EBB9] text-[#1D5A20]' : m.isFact ? 'bg-[#3A7D34] text-white' : 'bg-gray-100 opacity-50'
@@ -626,7 +717,12 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                 disabled={mythPick !== null}
                 onClick={() => {
                   setMythPick(false);
-                  if (!m.isFact) onMythSolved(m.id);
+                  if (!m.isFact) {
+                    playCorrectSound();
+                    onMythSolved(m.id);
+                  } else {
+                    playWrongSound();
+                  }
                 }}
                 className={`py-4 min-h-[54px] rounded-2xl font-fun font-bold text-base sm:text-lg border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] cursor-pointer ${
                   mythPick === null ? 'bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B]' : !m.isFact ? 'bg-[#D95B24] text-white' : 'bg-gray-100 opacity-50'
@@ -660,6 +756,26 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
           </div>
         );
       })()}
+
+      {/* ACTIVE MODE: PROCESS SEQUENCING */}
+      {mode === 'sequencing' && (
+        <SequencingChallengeGame
+          lang={lang}
+          solvedIds={progress.sequencingDone}
+          onSolve={onSequencingSolved}
+          onInstantXp={onInstantXp}
+        />
+      )}
+
+      {/* ACTIVE MODE: TAP-TO-MATCH BLITZ */}
+      {mode === 'match-blitz' && (
+        <MatchBlitzGame
+          lang={lang}
+          highScore={progress.matchBlitzHighScore}
+          onScoreUpdate={onMatchBlitzScore}
+          onInstantXp={onInstantXp}
+        />
+      )}
 
       {/* ACTIVE MODE: DIRECT CHAPTER QUIZ */}
       {mode === 'chapter-quick' && (

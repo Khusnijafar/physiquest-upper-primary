@@ -1,11 +1,14 @@
 import React, { useState, useRef } from 'react';
 import { LangMode } from '../../types/curriculum';
 import { Bi } from '../CollageDecor';
+import { LabQuestBanner } from './LabQuestBanner';
 import { Volume2 } from 'lucide-react';
 
 interface SoundLabProps {
   lang: LangMode;
   onInteract?: () => void;
+  completedQuests?: string[];
+  onQuestComplete?: (questId: string) => void;
 }
 
 const MEDIUMS = [
@@ -15,12 +18,34 @@ const MEDIUMS = [
   { id: 'vacuum', name: { en: 'Space (Vacuum)', id: 'Ruang Hampa' }, speed: '0 m/s (Silent!)', rank: { en: 'NO SOUND!', id: 'TIDAK ADA BUNYI!' }, gap: 0, color: '#1F2933' },
 ];
 
-export const SoundLab: React.FC<SoundLabProps> = ({ lang, onInteract }) => {
+export const SoundLab: React.FC<SoundLabProps> = ({ lang, onInteract, completedQuests, onQuestComplete }) => {
   const [pitchHz, setPitchHz] = useState(440);
   const [volumePct, setVolumePct] = useState(65);
   const [mediumId, setMediumId] = useState('solid');
   const [playing, setPlaying] = useState(false);
+  const [hasPlayedTone, setHasPlayedTone] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
+
+  const quests = [
+    {
+      id: 'sound-q1',
+      title: { en: 'Create a HIGH & LOUD Wave', id: 'Buat Gelombang TINGGI & KERAS' },
+      hint: { en: 'Raise Pitch to ≥ 720 Hz AND Volume to ≥ 80%!', id: 'Naikkan Nada ≥ 720 Hz DAN Volume ≥ 80%!' },
+      achieved: pitchHz >= 720 && volumePct >= 80,
+    },
+    {
+      id: 'sound-q2',
+      title: { en: 'Prove Space Is Silent (Vacuum)', id: 'Buktikan Luar Angkasa Hening' },
+      hint: { en: 'Select "Space (Vacuum)" in the Medium tester below!', id: 'Pilih "Ruang Hampa" pada penguji medium di bawah!' },
+      achieved: mediumId === 'vacuum',
+    },
+    {
+      id: 'sound-q3',
+      title: { en: 'Hear Your Custom Sound Wave', id: 'Dengarkan Gelombang Bunyimu' },
+      hint: { en: 'Click the "Play Tone! / Bunyikan Nada!" button!', id: 'Klik tombol "Bunyikan Nada!" di pojok kanan atas!' },
+      achieved: hasPlayedTone,
+    },
+  ];
 
   const medium = MEDIUMS.find((m) => m.id === mediumId) || MEDIUMS[0];
 
@@ -35,6 +60,7 @@ export const SoundLab: React.FC<SoundLabProps> = ({ lang, onInteract }) => {
   const wavePath = points.join(' ');
 
   const playNote = () => {
+    setHasPlayedTone(true);
     onInteract?.();
     try {
       const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -83,6 +109,14 @@ export const SoundLab: React.FC<SoundLabProps> = ({ lang, onInteract }) => {
           <Bi inline lang={lang} text={{ en: 'Play Tone!', id: 'Bunyikan Nada!' }} />
         </button>
       </div>
+
+      {/* Guided Lab Quests */}
+      <LabQuestBanner
+        lang={lang}
+        quests={quests}
+        completedQuests={completedQuests}
+        onQuestComplete={onQuestComplete}
+      />
 
       {/* Wave Display */}
       <div className="rounded-2xl border-2 border-[#2A343D] bg-[#162C46] p-3">

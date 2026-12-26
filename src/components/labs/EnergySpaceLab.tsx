@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { LangMode } from '../../types/curriculum';
 import { Bi } from '../CollageDecor';
+import { LabQuestBanner } from './LabQuestBanner';
 
 interface EnergySpaceLabProps {
   lang: LangMode;
   onInteract?: () => void;
+  completedQuests?: string[];
+  onQuestComplete?: (questId: string) => void;
 }
 
 const ENERGY_CHAINS = [
@@ -23,14 +26,57 @@ const SEASONS = [
   { idx: 3, month: { en: 'March (Equinox)', id: 'Maret' }, x: 350, y: 192, north: { en: 'Spring 🌸', id: 'Musim Semi 🌸' }, south: { en: 'Autumn 🍂', id: 'Musim Gugur 🍂' }, indo: { en: 'Transition / Pancaroba 🌦️', id: 'Peralihan / Pancaroba 🌦️' } },
 ];
 
-export const EnergySpaceLab: React.FC<EnergySpaceLabProps> = ({ lang, onInteract }) => {
+export const EnergySpaceLab: React.FC<EnergySpaceLabProps> = ({ lang, onInteract, completedQuests, onQuestComplete }) => {
   const [subTab, setSubTab] = useState<'energy' | 'heat' | 'space'>('energy');
   const [selectedChain, setSelectedChain] = useState('solar');
+  const [visitedChains, setVisitedChains] = useState<string[]>(['solar']);
   const [heatMode, setHeatMode] = useState<'conduction' | 'convection' | 'radiation'>('conduction');
+  const [visitedHeatModes, setVisitedHeatModes] = useState<string[]>([]);
   const [seasonIdx, setSeasonIdx] = useState(0);
+
+  const handleSelectChain = (id: string) => {
+    setSelectedChain(id);
+    setVisitedChains((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    onInteract?.();
+  };
+
+  const handleSelectSubTab = (tab: 'energy' | 'heat' | 'space') => {
+    setSubTab(tab);
+    if (tab === 'heat') {
+      setVisitedHeatModes((prev) => (prev.includes(heatMode) ? prev : [...prev, heatMode]));
+    }
+    onInteract?.();
+  };
+
+  const handleSelectHeat = (mode: 'conduction' | 'convection' | 'radiation') => {
+    setHeatMode(mode);
+    setVisitedHeatModes((prev) => (prev.includes(mode) ? prev : [...prev, mode]));
+    onInteract?.();
+  };
 
   const chain = ENERGY_CHAINS.find((c) => c.id === selectedChain) || ENERGY_CHAINS[0];
   const season = SEASONS[seasonIdx];
+
+  const quests = [
+    {
+      id: 'energy-q1',
+      title: { en: 'Compare 3 Energy Transformations', id: 'Bandingkan 3 Perubahan Energi' },
+      hint: { en: `Tap at least 3 different devices in Energy Chain (${visitedChains.length}/3).`, id: `Ketuk minimal 3 alat berbeda di tab Energi (${visitedChains.length}/3).` },
+      achieved: visitedChains.length >= 3,
+    },
+    {
+      id: 'energy-q2',
+      title: { en: 'Inspect All 3 Heat Transfer Modes', id: 'Uji Semua 3 Cara Perpindahan Kalor' },
+      hint: { en: `Open Heat Transfer & test Conduction, Convection & Radiation (${visitedHeatModes.length}/3).`, id: `Buka tab Kalor & uji Konduksi, Konveksi & Radiasi (${visitedHeatModes.length}/3).` },
+      achieved: visitedHeatModes.length >= 3,
+    },
+    {
+      id: 'energy-q3',
+      title: { en: 'Locate Indonesia’s Rainy Season Orbit', id: 'Temukan Orbit Musim Hujan Indonesia' },
+      hint: { en: 'Open Earth Orbit tab & select December (Solstice)!', id: 'Buka tab Orbit Bumi & pilih posisi Desember!' },
+      achieved: subTab === 'space' && seasonIdx === 2,
+    },
+  ];
 
   return (
     <div className="scrapbook-card rounded-2xl p-5 bg-[#FFFDF7] space-y-4">
@@ -51,7 +97,7 @@ export const EnergySpaceLab: React.FC<EnergySpaceLabProps> = ({ lang, onInteract
           ].map((t) => (
             <button
               key={t.id}
-              onClick={() => { setSubTab(t.id as 'energy' | 'heat' | 'space'); onInteract?.(); }}
+              onClick={() => handleSelectSubTab(t.id as 'energy' | 'heat' | 'space')}
               className={`px-3.5 py-2 rounded-xl font-fun font-bold text-sm border-2 border-[#2A343D] cursor-pointer ${
                 subTab === t.id ? 'bg-[#224E7A] text-white shadow-[3px_3px_0px_#1F2933]' : 'bg-white hover:bg-[#E3ECFA]'
               }`}
@@ -62,6 +108,14 @@ export const EnergySpaceLab: React.FC<EnergySpaceLabProps> = ({ lang, onInteract
         </div>
       </div>
 
+      {/* Guided Lab Quests */}
+      <LabQuestBanner
+        lang={lang}
+        quests={quests}
+        completedQuests={completedQuests}
+        onQuestComplete={onQuestComplete}
+      />
+
       {/* SUBTAB 1: ENERGY TRANSFORMATION */}
       {subTab === 'energy' && (
         <div className="space-y-4">
@@ -69,7 +123,7 @@ export const EnergySpaceLab: React.FC<EnergySpaceLabProps> = ({ lang, onInteract
             {ENERGY_CHAINS.map((c) => (
               <button
                 key={c.id}
-                onClick={() => { setSelectedChain(c.id); onInteract?.(); }}
+                onClick={() => handleSelectChain(c.id)}
                 className={`p-3 rounded-xl border-2 border-[#2A343D] text-center cursor-pointer transition ${
                   selectedChain === c.id ? 'bg-[#F7CB3D] shadow-[3px_3px_0px_#1F2933] -translate-y-0.5' : 'bg-white hover:bg-[#FFF8D6]'
                 }`}
@@ -114,7 +168,7 @@ export const EnergySpaceLab: React.FC<EnergySpaceLabProps> = ({ lang, onInteract
             ] as const).map((h) => (
               <button
                 key={h.id}
-                onClick={() => { setHeatMode(h.id); onInteract?.(); }}
+                onClick={() => handleSelectHeat(h.id)}
                 className={`p-3 rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#2A343D] cursor-pointer ${
                   heatMode === h.id ? 'bg-[#EE7B24] text-white shadow-[3px_3px_0px_#1F2933]' : 'bg-white hover:bg-[#FFF0DB]'
                 }`}

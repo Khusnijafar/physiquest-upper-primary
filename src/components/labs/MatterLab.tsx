@@ -1,11 +1,45 @@
 import React, { useState } from 'react';
 import { LangMode } from '../../types/curriculum';
 import { Bi } from '../CollageDecor';
+import { LabQuestBanner } from './LabQuestBanner';
 
-export const MatterLab: React.FC<{ lang: LangMode; onInteract?: () => void }> = ({ lang, onInteract }) => {
+export const MatterLab: React.FC<{
+  lang: LangMode;
+  onInteract?: () => void;
+  completedQuests?: string[];
+  onQuestComplete?: (questId: string) => void;
+}> = ({ lang, onInteract, completedQuests, onQuestComplete }) => {
   const [tempC, setTempC] = useState(25); // -20 to 130 C
+  const [visitedGas, setVisitedGas] = useState(false);
+
+  const updateTemp = (nextTemp: number) => {
+    setTempC(nextTemp);
+    if (nextTemp >= 100) setVisitedGas(true);
+    onInteract?.();
+  };
 
   const state: 'solid' | 'liquid' | 'gas' = tempC <= 0 ? 'solid' : tempC < 100 ? 'liquid' : 'gas';
+
+  const quests = [
+    {
+      id: 'matter-q1',
+      title: { en: 'Freeze Water into Solid Ice (≤ 0°C)', id: 'Bekukan Air Jadi Es Padat (≤ 0°C)' },
+      hint: { en: 'Cool the chamber to 0°C or colder!', id: 'Dinginkan suhu ruang sampai 0°C atau lebih dingin!' },
+      achieved: tempC <= 0,
+    },
+    {
+      id: 'matter-q2',
+      title: { en: 'Boil Water into Fast Steam (≥ 100°C)', id: 'Didihkan Air Jadi Uap Gas (≥ 100°C)' },
+      hint: { en: 'Heat past 100°C so gas particles zoom everywhere!', id: 'Panaskan melewati 100°C hingga partikel gas melesat!' },
+      achieved: tempC >= 100,
+    },
+    {
+      id: 'matter-q3',
+      title: { en: 'Condense Steam Back into Liquid', id: 'Embunkan Uap Kembali Jadi Cair' },
+      hint: { en: 'First boil to ≥ 100°C, then cool back down to 10–80°C!', id: 'Didihkan dulu ≥ 100°C, lalu dinginkan lagi ke 10–80°C!' },
+      achieved: visitedGas && state === 'liquid',
+    },
+  ];
 
   const stateMeta = {
     solid: {
@@ -64,6 +98,14 @@ export const MatterLab: React.FC<{ lang: LangMode; onInteract?: () => void }> = 
           🌡️ {tempC}°C
         </div>
       </div>
+
+      {/* Guided Lab Quests */}
+      <LabQuestBanner
+        lang={lang}
+        quests={quests}
+        completedQuests={completedQuests}
+        onQuestComplete={onQuestComplete}
+      />
 
       {/* Chamber SVG */}
       <div className="rounded-2xl border-2 border-[#1F2933] p-4" style={{ backgroundColor: stateMeta.bg }}>
@@ -142,7 +184,7 @@ export const MatterLab: React.FC<{ lang: LangMode; onInteract?: () => void }> = 
             max={130}
             step={5}
             value={tempC}
-            onChange={(e) => { setTempC(Number(e.target.value)); onInteract?.(); }}
+            onChange={(e) => updateTemp(Number(e.target.value))}
             className="w-full accent-[#EE7B24] cursor-pointer"
           />
           <div className="flex justify-between text-xs font-fun font-bold opacity-75 mt-1">
@@ -159,7 +201,7 @@ export const MatterLab: React.FC<{ lang: LangMode; onInteract?: () => void }> = 
           ].map((btn) => (
             <button
               key={btn.t}
-              onClick={() => { setTempC(btn.t); onInteract?.(); }}
+              onClick={() => updateTemp(btn.t)}
               className="py-2 px-3 rounded-xl bg-white hover:bg-[#FFF8D6] font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer"
             >
               {lang === 'id' ? btn.label.id : btn.label.en}

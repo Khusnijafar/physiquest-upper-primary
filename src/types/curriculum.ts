@@ -133,6 +133,39 @@ export interface BadgeDef {
   color: string;
 }
 
+export interface ExplorerAvatar {
+  id: string;
+  emoji: string;
+  minXp: number;
+  title: BiText;
+  tagline: BiText;
+  bg: string;
+}
+
+export interface SequencingStep {
+  id: string;
+  emoji: string;
+  text: BiText;
+}
+
+export interface SequencingChallenge {
+  id: string;
+  grade: GradeLevel;
+  strand: IpasStrand;
+  title: BiText;
+  prompt: BiText;
+  steps: SequencingStep[]; // Stored in the exact CORRECT order
+  explanation: BiText;
+}
+
+export interface MatchBlitzRound {
+  id: string;
+  gradeTag: BiText;
+  title: BiText;
+  emoji: string;
+  pairs: MatchPair[];
+}
+
 export interface UserProgress {
   xp: number;
   completedChapters: string[];
@@ -146,4 +179,12 @@ export interface UserProgress {
   lightningHighScore: number;
   mythsSolved: string[];
   masteredVocab: string[];
+  // Paket B + E Gamification & Guided Lab Quest tracking
+  streakDays: number;
+  lastActiveDate: string | null;
+  dailyQuestDoneDate: string | null;
+  selectedAvatarId: string;
+  completedLabQuests: string[];
+  sequencingDone: string[];
+  matchBlitzHighScore: number;
 }

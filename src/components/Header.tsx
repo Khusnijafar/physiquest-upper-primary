@@ -1,6 +1,7 @@
 import React from 'react';
 import { LangMode, UserProgress } from '../types/curriculum';
-import { BookOpen, Compass, FlaskConical, Trophy, Award, Languages } from 'lucide-react';
+import { getActiveAvatar } from '../data/gamification';
+import { BookOpen, Compass, FlaskConical, Trophy, Award, Languages, Volume2, VolumeX } from 'lucide-react';
 
 export type NavTab = 'home' | 'chapter' | 'labs' | 'tests' | 'glossary';
 
@@ -10,6 +11,8 @@ interface HeaderProps {
   lang: LangMode;
   onChangeLang: (lang: LangMode) => void;
   progress: UserProgress;
+  soundMuted: boolean;
+  onToggleMute: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -18,15 +21,10 @@ export const Header: React.FC<HeaderProps> = ({
   lang,
   onChangeLang,
   progress,
+  soundMuted,
+  onToggleMute,
 }) => {
-  const rank =
-    progress.xp >= 900
-      ? { en: 'Grand IPAS Scholar', id: 'Cendekia IPAS Juara', icon: '🏆' }
-      : progress.xp >= 450
-        ? { en: 'Science & World Pro', id: 'Penjelajah Nusantara', icon: '🔬' }
-        : progress.xp >= 150
-          ? { en: 'IPAS Scout', id: 'Pengamat IPAS', icon: '🧭' }
-          : { en: 'Junior Explorer', id: 'Penjelajah Cilik', icon: '🌟' };
+  const avatar = getActiveAvatar(progress.xp, progress.selectedAvatarId);
 
   const navItems: Array<{ id: NavTab; icon: React.ReactNode; en: string; idLabel: string; shortEn: string; shortId: string }> = [
     { id: 'home', icon: <Compass className="w-4 h-4 sm:w-4 sm:h-4" />, en: 'Explore', idLabel: 'Beranda', shortEn: 'Home', shortId: 'Beranda' },
@@ -39,17 +37,17 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       <header className="sticky top-0 z-50 bg-[#FAF5E8]/95 backdrop-blur-md border-b-[3px] border-[#1F2933] shadow-sm">
-        <div className="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-5 py-2 flex items-center justify-between gap-1.5 sm:gap-2">
           {/* Brand */}
           <button
             onClick={() => onNavigate('home')}
-            className="flex items-center gap-2 group cursor-pointer text-left shrink-0"
+            className="flex items-center gap-1.5 sm:gap-2 group cursor-pointer text-left shrink-0"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F7CB3D] border-2 border-[#1F2933] shadow-[2px_2px_0px_#1F2933] flex items-center justify-center text-lg sm:text-xl group-hover:rotate-6 transition">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#F7CB3D] border-2 border-[#1F2933] shadow-[2px_2px_0px_#1F2933] flex items-center justify-center text-base sm:text-xl group-hover:rotate-6 transition">
               🌏
             </div>
             <div>
-              <div className="font-editorial font-extrabold text-base sm:text-xl leading-none tracking-tight text-[#1F2933]">
+              <div className="font-editorial font-extrabold text-[15px] sm:text-xl leading-none tracking-tight text-[#1F2933]">
                 IPAS<span className="text-[#D95B24]">Quest</span>!
               </div>
               <div className="text-[9px] sm:text-[11px] font-fun font-bold text-[#224E7A] leading-tight">
@@ -79,8 +77,8 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </nav>
 
-          {/* Right Controls: Always-visible Bilingual Switcher & Live XP Badge */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Right Controls: Always-visible Bilingual Switcher, Sound FX Toggle & Avatar/XP Badge */}
+          <div className="flex items-center gap-1 sm:gap-2">
             <div
               className="inline-flex items-center rounded-xl border-2 border-[#1F2933] bg-[#FFFDF7] p-0.5 shadow-[2px_2px_0px_#1F2933]"
               title="Switch Language Mode / Ganti Bahasa"
@@ -90,7 +88,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   key={m}
                   onClick={() => onChangeLang(m)}
-                  className={`px-2 sm:px-2.5 min-h-[34px] rounded-lg font-fun font-bold text-[11px] sm:text-xs transition cursor-pointer ${
+                  className={`px-1.5 sm:px-2.5 min-h-[32px] sm:min-h-[34px] rounded-lg font-fun font-bold text-[10px] sm:text-xs transition cursor-pointer ${
                     lang === m
                       ? 'bg-[#224E7A] text-white'
                       : 'text-[#1F2933] hover:bg-[#E3F1FA]'
@@ -102,11 +100,27 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             <button
-              onClick={() => onNavigate('glossary')}
-              className="inline-flex items-center gap-1 px-2.5 sm:px-3 min-h-[38px] rounded-xl bg-[#F7CB3D] border-2 border-[#1F2933] shadow-[2px_2px_0px_#1F2933] font-fun font-bold text-xs cursor-pointer hover:bg-[#F5B82E] shrink-0"
-              title={lang === 'id' ? rank.id : rank.en}
+              type="button"
+              onClick={onToggleMute}
+              aria-label={soundMuted ? 'Unmute sound effects' : 'Mute sound effects'}
+              title={
+                soundMuted
+                  ? lang === 'id' ? 'Suara Efek Mati (Ketuk untuk Nyalakan)' : 'Sound FX Muted (Tap to Unmute)'
+                  : lang === 'id' ? 'Suara Efek Nyala (Ketuk untuk Matikan)' : 'Sound FX On (Tap to Mute)'
+              }
+              className={`w-9 h-9 rounded-xl border-2 border-[#1F2933] shadow-[2px_2px_0px_#1F2933] flex items-center justify-center cursor-pointer transition shrink-0 ${
+                soundMuted ? 'bg-[#E2E8F0] text-[#64748B]' : 'bg-[#FFFDF7] text-[#224E7A] hover:bg-[#E3F1FA]'
+              }`}
             >
-              <span>{rank.icon}</span>
+              {soundMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+            </button>
+
+            <button
+              onClick={() => onNavigate('glossary')}
+              className="inline-flex items-center gap-1 px-2 sm:px-3 min-h-[36px] rounded-xl bg-[#F7CB3D] border-2 border-[#1F2933] shadow-[2px_2px_0px_#1F2933] font-fun font-bold text-[11px] sm:text-xs cursor-pointer hover:bg-[#F5B82E] shrink-0"
+              title={`${lang === 'id' ? avatar.title.id : avatar.title.en} • 🔥 ${progress.streakDays}d streak`}
+            >
+              <span>{avatar.emoji}</span>
               <span>{progress.xp} XP</span>
             </button>
           </div>
