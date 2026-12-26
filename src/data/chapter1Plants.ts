@@ -175,6 +175,7 @@ export const CHAPTER_1_PLANTS: Chapter = {
         en: 'Merdeka Bab 1 Topik B • Cambridge Primary Science',
         id: 'Merdeka Bab 1 Topik B • Cambridge Sains Dasar',
       },
+      diagramId: 'leaf-photosynthesis-3d',
       body: {
         en: 'Unlike humans and animals that must hunt or buy meals, green plants are PRODUCERS that cook their own food via PHOTOSYNTHESIS! Inside leaf cells, green CHLOROPHYLL traps SUNLIGHT energy, microscopic pores called STOMATA inhale CARBON DIOXIDE (CO₂), and roots supply WATER (H₂O). The reaction: Sunlight + Water + CO₂ → Carbohydrates (Glucose/Starch) + Oxygen (O₂)! Extra food is stored as starch (amilum) in fruits, seeds, roots (cassava), or stems (potatoes).',
         id: 'Berbeda dengan manusia dan hewan yang harus mencari makan, tumbuhan hijau adalah PRODUSEN yang memasak makanannya sendiri lewat FOTOSINTESIS! Di dalam daun, KLOROFIL hijau menangkap energi CAHAYA MATAHARI, pori-pori STOMATA menyerap KARBON DIOKSIDA (CO₂), dan akar memasok AIR (H₂O). Reaksinya: Cahaya Matahari + Air + CO₂ → Karbohidrat (Glukosa/Amilum) + Oksigen (O₂)! Sisa makanan disimpan sebagai cadangan di buah, biji, umbi akar (singkong), atau umbi batang (kentang).',
