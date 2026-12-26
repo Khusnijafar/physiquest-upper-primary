@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CHAPTERS, GRADE_META, STRAND_META } from '../data/chapters';
 import { Chapter, GradeLevel, LangMode, UserProgress } from '../types/curriculum';
 import { Bi, WashiTape } from './CollageDecor';
@@ -35,6 +35,7 @@ interface ChapterViewProps {
   chapter: Chapter;
   lang: LangMode;
   progress: UserProgress;
+  onBackHome: () => void;
   onSelectChapter: (chapterId: string) => void;
   onVideoWatched: (videoId: string) => void;
   onLabTried: (chapterId: string) => void;
@@ -50,6 +51,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
   chapter,
   lang,
   progress,
+  onBackHome,
   onSelectChapter,
   onVideoWatched,
   onLabTried,
@@ -67,6 +69,14 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
   const [quickChecks, setQuickChecks] = useState<Record<string, number>>({});
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
   const [navGrade, setNavGrade] = useState<GradeLevel>(chapter.grade);
+
+  // Keep grade selector & sub-tab state cleanly synced when navigating via Browser Back/Forward
+  useEffect(() => {
+    setNavGrade(chapter.grade);
+    setTab('concepts');
+    setVideoIdx(0);
+    setRevealedVideoAnswers({});
+  }, [chapter.id, chapter.grade]);
 
   const activeVideo = chapter.videos[videoIdx] || chapter.videos[0];
   const chIndex = CHAPTERS.findIndex((c) => c.id === chapter.id);
@@ -87,20 +97,30 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
-      {/* Grade-Grouped Chapter Quick Navigator */}
+      {/* Grade-Grouped Chapter Quick Navigator + Back to Home */}
       <div className="scrapbook-card rounded-2xl p-3.5 bg-[#FFFDF7] space-y-2.5">
-        <div className="flex flex-wrap items-center gap-2">
-          {([4, 5, 6] as GradeLevel[]).map((g) => (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
-              key={g}
-              onClick={() => setNavGrade(g)}
-              className={`px-3.5 py-1.5 min-h-[38px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
-                navGrade === g ? 'bg-[#224E7A] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-[#FAF5E8] hover:bg-[#FFF5D6]'
-              }`}
+              type="button"
+              onClick={onBackHome}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] bg-[#FFF8D6] hover:bg-[#F7CB3D] text-[#1F2933] shadow-[2px_2px_0px_#1F2933] cursor-pointer transition"
             >
-              {GRADE_META[g].emoji} {lang === 'id' ? GRADE_META[g].label.id : GRADE_META[g].label.en}
+              <ArrowLeft className="w-3.5 h-3.5" />
+              {lang === 'id' ? 'Beranda' : lang === 'en' ? 'Home' : 'Beranda / Home'}
             </button>
-          ))}
+            {([4, 5, 6] as GradeLevel[]).map((g) => (
+              <button
+                key={g}
+                onClick={() => setNavGrade(g)}
+                className={`px-3.5 py-1.5 min-h-[38px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+                  navGrade === g ? 'bg-[#224E7A] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-[#FAF5E8] hover:bg-[#FFF5D6]'
+                }`}
+              >
+                {GRADE_META[g].emoji} {lang === 'id' ? GRADE_META[g].label.id : GRADE_META[g].label.en}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           {CHAPTERS.filter((c) => c.grade === navGrade).map((c) => {

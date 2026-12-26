@@ -408,6 +408,7 @@ export const IPA_LAB_QUEST_IDS: Record<string, string[]> = {
   'plants-photosynthesis': ['plants-q1', 'plants-q2', 'plants-q3'],
   'states-of-matter': ['matter-q1', 'matter-q2', 'matter-q3'],
   'forces-motion': ['forces-q1', 'forces-q2', 'forces-q3'],
+  'culture-economy': ['culture-q1', 'culture-q2', 'culture-q3'],
   'light-shadows': ['light-q1', 'light-q2', 'light-q3'],
   'sound-vibrations': ['sound-q1', 'sound-q2', 'sound-q3'],
   'ecosystems-earth': ['eco-q1', 'eco-q2', 'eco-q3'],

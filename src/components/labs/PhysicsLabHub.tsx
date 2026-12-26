@@ -31,7 +31,7 @@ export const ChapterLabRenderer: React.FC<{
     case 'forces-motion':
       return <ForcesLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'culture-economy':
-      return <CultureEconomyLab lang={lang} onInteract={onInteract} />;
+      return <CultureEconomyLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'light-shadows':
       return <LightLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'sound-vibrations':

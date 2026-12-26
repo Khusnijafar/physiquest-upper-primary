@@ -43,9 +43,40 @@ const DEFAULT_PROGRESS: UserProgress = {
 
 const STORAGE_KEY = 'ipasquest_upper_primary_v2';
 
+interface AppRouteState {
+  ipas: true;
+  tab: NavTab;
+  chapterId: string;
+}
+
+const VALID_TABS: NavTab[] = ['home', 'chapter', 'labs', 'tests', 'glossary'];
+
+function parseRouteFromHash(hash: string): { tab: NavTab; chapterId: string } {
+  const cleaned = hash.replace(/^#\/?/, '').trim();
+  if (!cleaned) {
+    return { tab: 'home', chapterId: CHAPTERS[0].id };
+  }
+  const parts = cleaned.split('/').filter(Boolean);
+  if (parts[0] === 'chapter') {
+    const found = CHAPTERS.find((c) => c.id === parts[1]);
+    return { tab: 'chapter', chapterId: found ? found.id : CHAPTERS[0].id };
+  }
+  if (VALID_TABS.includes(parts[0] as NavTab)) {
+    return { tab: parts[0] as NavTab, chapterId: CHAPTERS[0].id };
+  }
+  return { tab: 'home', chapterId: CHAPTERS[0].id };
+}
+
+function buildHashForRoute(tab: NavTab, chapterId: string): string {
+  if (tab === 'home') return '#/';
+  if (tab === 'chapter') return `#/chapter/${chapterId}`;
+  return `#/${tab}`;
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>('home');
-  const [activeChapterId, setActiveChapterId] = useState<string>(CHAPTERS[0].id);
+  const initialRoute = parseRouteFromHash(window.location.hash);
+  const [activeTab, setActiveTab] = useState<NavTab>(initialRoute.tab);
+  const [activeChapterId, setActiveChapterId] = useState<string>(initialRoute.chapterId);
   const [lang, setLang] = useState<LangMode>('bilingual');
   const [muted, setMuted] = useState<boolean>(() => isSoundMuted());
   const [progress, setProgress] = useState<UserProgress>(() => {
@@ -69,6 +100,60 @@ export default function App() {
     return { ...DEFAULT_PROGRESS, lastActiveDate: today };
   });
 
+  // Sync browser History API so pressing Browser Back / Swipe Back returns to the
+  // previous in-app screen (or Home) instead of exiting to Google!
+  useEffect(() => {
+    const current = parseRouteFromHash(window.location.hash);
+    const baseUrl = window.location.pathname + window.location.search;
+    const homeState: AppRouteState = { ipas: true, tab: 'home', chapterId: CHAPTERS[0].id };
+
+    if (current.tab !== 'home') {
+      // Seed an in-app Home history entry behind a direct deep-link so Browser Back lands on Home!
+      window.history.replaceState(homeState, '', `${baseUrl}#/`);
+      window.history.pushState(
+        { ipas: true, tab: current.tab, chapterId: current.chapterId } satisfies AppRouteState,
+        '',
+        `${baseUrl}${buildHashForRoute(current.tab, current.chapterId)}`
+      );
+    } else if (!window.history.state?.ipas) {
+      window.history.replaceState(homeState, '', baseUrl);
+    }
+
+    const handlePopState = (event: PopStateEvent) => {
+      const state = event.state as Partial<AppRouteState> | null;
+      if (state?.ipas && state.tab && VALID_TABS.includes(state.tab)) {
+        setActiveTab(state.tab);
+        if (state.chapterId && CHAPTERS.some((c) => c.id === state.chapterId)) {
+          setActiveChapterId(state.chapterId);
+        }
+      } else {
+        const parsed = parseRouteFromHash(window.location.hash);
+        setActiveTab(parsed.tab);
+        if (parsed.tab === 'chapter') {
+          setActiveChapterId(parsed.chapterId);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const pushRoute = (nextTab: NavTab, nextChapterId: string) => {
+    if (nextTab === activeTab && (nextTab !== 'chapter' || nextChapterId === activeChapterId)) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const baseUrl = window.location.pathname + window.location.search;
+    const nextHash = buildHashForRoute(nextTab, nextChapterId);
+    const nextState: AppRouteState = { ipas: true, tab: nextTab, chapterId: nextChapterId };
+    window.history.pushState(nextState, '', `${baseUrl}${nextHash}`);
+    setActiveChapterId(nextChapterId);
+    setActiveTab(nextTab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleToggleMute = () => {
     const next = !muted;
     setMuted(next);
@@ -87,14 +172,11 @@ export default function App() {
   const activeChapter = CHAPTERS.find((c) => c.id === activeChapterId) || CHAPTERS[0];
 
   const handleSelectChapter = (chapterId: string) => {
-    setActiveChapterId(chapterId);
-    setActiveTab('chapter');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    pushRoute('chapter', chapterId);
   };
 
   const handleNavigate = (tab: NavTab) => {
-    setActiveTab(tab);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    pushRoute(tab, activeChapterId);
   };
 
   const addXp = (amount: number) => {
@@ -279,6 +361,7 @@ export default function App() {
               chapter={activeChapter}
               lang={lang}
               progress={progress}
+              onBackHome={() => handleNavigate('home')}
               onSelectChapter={handleSelectChapter}
               onVideoWatched={handleVideoWatched}
               onLabTried={handleLabTried}

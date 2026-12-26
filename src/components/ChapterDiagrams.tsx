@@ -1874,6 +1874,516 @@ const ForcesBuoyancy3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
   );
 };
 
+// =========================================================================
+// 11. CHAPTER 4 — 3D ARCHITECTURAL CUTAWAY: RUMAH GADANG VS. RUMAH HONAI
+// =========================================================================
+const CultureHouses3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type HousePin = 'gonjong' | 'stilts' | 'loft' | 'hearth';
+  const [pin, setPin] = useState<HousePin>('gonjong');
+
+  const PINS: Record<HousePin, { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }> = {
+    gonjong: {
+      emoji: '⛰️',
+      title: { en: 'Curved Gonjong Roof (Atap Gonjong)', id: 'Atap Gonjong Melengkung' },
+      desc: {
+        en: 'Inspired by Minangkabau buffalo horns, the steep curved roof sheds heavy tropical rain fast so water never pools or rots the timber!',
+        id: 'Terinspirasi tanduk kerbau Minangkabau, atap curam melengkung ini mengalirkan air hujan deras dengan cepat agar kayu tidak lapuk!',
+      },
+    },
+    stilts: {
+      emoji: '🌬️',
+      title: { en: 'Cool Stilt Airflow Space (Kolong Panggung)', id: 'Kolong Rumah Panggung Sejuk' },
+      desc: {
+        en: 'Tall wooden stilts joined with flexible wooden pegs (pasak) let cool breezes sweep under the floor, protect from river floods, and flex safely during earthquakes!',
+        id: 'Tiang kayu panggung bersambung pasak kayu mengalirkan angin sejuk dari bawah, melindungi dari banjir, dan lentur tahan gempa!',
+      },
+    },
+    loft: {
+      emoji: '🌾',
+      title: { en: 'Insulated Thatch Dome & Sleeping Loft', id: 'Kubah Jerami Tebal & Loteng Tidur' },
+      desc: {
+        en: 'Thick layered straw insulates against freezing highland winds, while warm air rises gently from the fire below into the cozy upper sleeping loft!',
+        id: 'Lapisan jerami tebal menahan angin gunung yang dingin, sementara udara hangat dari bawah naik perlahan menghangatkan loteng tidur di atas!',
+      },
+    },
+    hearth: {
+      emoji: '🔥',
+      title: { en: 'Central Stone Hearth (Tungku Perapian)', id: 'Tungku Perapian Tengah Hangat' },
+      desc: {
+        en: 'With compact circular wooden walls and minimal drafts, a small stone fire warms the whole family comfortably through chilly 15°C Papua highland nights!',
+        id: 'Dengan dinding kayu bundar rapat tanpa banyak celah angin, tungku batu mungil cukup menghangatkan seluruh keluarga di malam pegunungan Papua!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#B84710]">
+          🏛️ <Bi inline lang={lang} text={{ en: '3D Cutaway Nusantara Architecture — Tap Pins 1–4!', id: 'Arsitektur 3D Cutaway Rumah Adat Nusantara — Ketuk Pin 1–4!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0DB] text-[#9A3412] border border-[#EE7B24]/50">
+          Merdeka Bab 6 × Cambridge GP
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#FAF8F2] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <image
+            href="/images/diagrams/ch4-houses-3d.webp"
+            x="0"
+            y="0"
+            width="1000"
+            height="562"
+            preserveAspectRatio="xMidYMid slice"
+          />
+
+          {/* Top Bilingual Title Pills */}
+          <g onClick={() => setPin('gonjong')} className="cursor-pointer">
+            <rect x="24" y="12" width="448" height="40" rx="20" fill="#FFFDF7" fillOpacity="0.96" stroke="#B83227" strokeWidth="3" />
+            <text x="248" y="38" textAnchor="middle" fill="#991B1B" fontSize="17.5" fontWeight="900">
+              {lang === 'id' ? '🏠 RUMAH GADANG (Sumatera Barat)' : '🏠 RUMAH GADANG (West Sumatra)'}
+            </text>
+          </g>
+
+          <g onClick={() => setPin('loft')} className="cursor-pointer">
+            <rect x="528" y="12" width="448" height="40" rx="20" fill="#FFFDF7" fillOpacity="0.96" stroke="#1D476E" strokeWidth="3" />
+            <text x="752" y="38" textAnchor="middle" fill="#1D476E" fontSize="17.5" fontWeight="900">
+              {lang === 'id' ? '🏕️ RUMAH HONAI (Pegunungan Papua)' : '🏕️ RUMAH HONAI (Papua Highlands)'}
+            </text>
+          </g>
+
+          {/* 4 INTERACTIVE HOTSPOT PINS */}
+          <g onClick={() => setPin('gonjong')} className="cursor-pointer">
+            <circle cx="256" cy="146" r="24" fill="#F7CB3D" fillOpacity="0.45" />
+            <circle cx="256" cy="146" r="16" fill={pin === 'gonjong' ? '#EE7B24' : '#B83227'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="256" y="152" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">1</text>
+          </g>
+
+          <g onClick={() => setPin('stilts')} className="cursor-pointer">
+            <circle cx="282" cy="382" r="24" fill="#38BDF8" fillOpacity="0.45" />
+            <circle cx="282" cy="382" r="16" fill={pin === 'stilts' ? '#EE7B24' : '#15803D'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="282" y="388" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">2</text>
+          </g>
+
+          <g onClick={() => setPin('loft')} className="cursor-pointer">
+            <circle cx="774" cy="246" r="24" fill="#F7CB3D" fillOpacity="0.45" />
+            <circle cx="774" cy="246" r="16" fill={pin === 'loft' ? '#EE7B24' : '#1D476E'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="774" y="252" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">3</text>
+          </g>
+
+          <g onClick={() => setPin('hearth')} className="cursor-pointer">
+            <circle cx="750" cy="348" r="24" fill="#FB923C" fillOpacity="0.48" />
+            <circle cx="750" cy="348" r="16" fill={pin === 'hearth' ? '#EE7B24' : '#DC2626'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="750" y="354" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">4</text>
+          </g>
+
+          {/* Clean Bottom Adaptation Ribbons */}
+          <rect x="26" y="510" width="444" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="248" y="534" textAnchor="middle" fill="#FEF3C7" fontSize="14.5" fontWeight="800">
+            {lang === 'id' ? 'Tropis Panas & Hujan → Atap Curam + Kolong Sejuk' : 'Hot & Rainy → Steep Roof + Cool Stilt Airflow'}
+          </text>
+
+          <rect x="530" y="510" width="444" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="752" y="534" textAnchor="middle" fill="#BAE6FD" fontSize="14.5" fontWeight="800">
+            {lang === 'id' ? 'Gunung Dingin → Kubah Jerami + Tungku Hangat' : 'Cold Highlands → Thick Straw Dome + Warm Hearth'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['gonjong', 'stilts', 'loft', 'hearth'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 12. CHAPTER 4 — INTERACTIVE 3D NEEDS & PRIORITY PYRAMID
+// =========================================================================
+const EconomyNeedsPyramid3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type TierKey = 'primary' | 'secondary' | 'tertiary';
+  const [tier, setTier] = useState<TierKey>('primary');
+
+  const TIERS: Record<
+    TierKey,
+    { emoji: string; badge: { en: string; id: string }; rule: { en: string; id: string }; items: { en: string; id: string } }
+  > = {
+    primary: {
+      emoji: '🍚',
+      badge: { en: 'LEVEL 1: PRIMARY NEEDS (Kebutuhan Primer)', id: 'TINGKAT 1: KEBUTUHAN PRIMER (Wajib Hidup)' },
+      rule: {
+        en: 'PRIORITY #1 (Must Fulfill First!) — Without Food & Water (Pangan), Clothing (Sandang), and Shelter (Papan), humans cannot survive healthily.',
+        id: 'PRIORITAS #1 (Wajib Didahulukan!) — Tanpa Pangan (makanan/air), Sandang (pakaian), dan Papan (rumah), manusia tidak bisa bertahan hidup sehat.',
+      },
+      items: {
+        en: 'Examples: Rice & veggies, clean drinking water, school uniform, safe family home, essential medicine.',
+        id: 'Contoh: Nasi & sayur bergizi, air minum bersih, pakaian sehari-hari, rumah tinggal aman, obat saat sakit.',
+      },
+    },
+    secondary: {
+      emoji: '📚',
+      badge: { en: 'LEVEL 2: SECONDARY NEEDS (Kebutuhan Sekunder)', id: 'TINGKAT 2: KEBUTUHAN SEKUNDER (Penunjang)' },
+      rule: {
+        en: 'PRIORITY #2 (After Primary Is Met!) — Supports education, comfort, health, and getting to school smoothly.',
+        id: 'PRIORITAS #2 (Setelah Primer Terpenuhi!) — Menunjang belajar, kenyamanan, kesehatan, dan transportasi harian.',
+      },
+      items: {
+        en: 'Examples: School textbooks, backpack, study desk, eyeglasses, bicycle to school, basic family phone.',
+        id: 'Contoh: Buku sekolah, tas punggung, meja belajar, kacamata baca, sepeda ke sekolah, alat komunikasi.',
+      },
+    },
+    tertiary: {
+      emoji: '💎',
+      badge: { en: 'LEVEL 3: TERTIARY WANTS (Kebutuhan Tersier / Keinginan)', id: 'TINGKAT 3: KEBUTUHAN TERSIER (Keinginan / Mewah)' },
+      rule: {
+        en: 'PRIORITY #3 (Delay or Save Up!) — Fun luxury extras you can happily live without until Needs & Savings are safely covered!',
+        id: 'PRIORITAS #3 (Tunda / Tabung Dulu!) — Keinginan mewah atau koleksi yang boleh dibeli hanya jika Kebutuhan & Tabungan sudah aman!',
+      },
+      items: {
+        en: 'Examples: Rare collectible toys, expensive game skins, luxury jewelry, designer sneakers.',
+        id: 'Contoh: Mainan koleksi mahal, skin game berbayar, perhiasan mewah, sepatu edisi kolektor.',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🔺 <Bi inline lang={lang} text={{ en: 'Interactive 3D Priority Pyramid — Tap Any Level to Inspect!', id: 'Piramida 3D Skala Prioritas Kebutuhan — Ketuk Tiap Tingkat!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34]/40">
+          Merdeka Bab 7 Topik A
+        </span>
+      </div>
+
+      <svg viewBox="0 0 780 300" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-gradient-to-b from-[#FFFDF7] to-[#F3EEE0] select-none">
+        <defs>
+          <linearGradient id="pyrGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#4ADE80" />
+            <stop offset="65%" stopColor="#22C55E" />
+            <stop offset="100%" stopColor="#15803D" />
+          </linearGradient>
+          <linearGradient id="pyrBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#7DD3FC" />
+            <stop offset="65%" stopColor="#38BDF8" />
+            <stop offset="100%" stopColor="#0284C7" />
+          </linearGradient>
+          <linearGradient id="pyrGold" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FDE047" />
+            <stop offset="65%" stopColor="#FB923C" />
+            <stop offset="100%" stopColor="#EA580C" />
+          </linearGradient>
+          <filter id="pyrShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="6" stdDeviation="4" floodColor="#1E293B" floodOpacity="0.2" />
+          </filter>
+        </defs>
+
+        {/* LEVEL 3 PEAK: TERTIARY WANTS */}
+        <g onClick={() => setTier('tertiary')} className="cursor-pointer" filter="url(#pyrShadow)">
+          <polygon
+            points="250,24 328,108 172,108"
+            fill="url(#pyrGold)"
+            stroke={tier === 'tertiary' ? '#1F2933' : '#9A3412'}
+            strokeWidth={tier === 'tertiary' ? 4 : 2.2}
+          />
+          <polygon points="250,24 328,108 352,96 250,24" fill="#C2410C" opacity="0.85" />
+          <text x="250" y="76" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">💎</text>
+          <text x="250" y="96" textAnchor="middle" fill="#1F2933" fontSize="12" fontWeight="900">
+            {lang === 'id' ? '3. TERSIER' : '3. TERTIARY'}
+          </text>
+          {/* Right Callout Card */}
+          <line x1="336" y1="68" x2="432" y2="68" stroke="#EA580C" strokeWidth="2.5" strokeDasharray="5 4" />
+          <rect
+            x="434"
+            y="34"
+            width="324"
+            height="68"
+            rx="14"
+            fill={tier === 'tertiary' ? '#FFF0DB' : '#FFFFFF'}
+            stroke={tier === 'tertiary' ? '#EA580C' : '#CBD5E1'}
+            strokeWidth={tier === 'tertiary' ? 3 : 2}
+          />
+          <text x="452" y="59" fill="#9A3412" fontSize="13.5" fontWeight="900">
+            💎 {lang === 'id' ? '3. Tersier (Keinginan / Mewah)' : '3. Tertiary Wants (Luxury)'}
+          </text>
+          <text x="452" y="81" fill="#475569" fontSize="11.5" fontWeight="700">
+            {lang === 'id' ? 'Mainan koleksi, skin game → Tunda / Tabung!' : 'Rare toys, game skins → Delay or Save!'}
+          </text>
+        </g>
+
+        {/* LEVEL 2 MIDDLE: SECONDARY NEEDS */}
+        <g onClick={() => setTier('secondary')} className="cursor-pointer" filter="url(#pyrShadow)">
+          <polygon
+            points="166,116 334,116 394,194 106,194"
+            fill="url(#pyrBlue)"
+            stroke={tier === 'secondary' ? '#1F2933' : '#0369A1'}
+            strokeWidth={tier === 'secondary' ? 4 : 2.2}
+          />
+          <polygon points="334,116 394,194 416,180 356,106" fill="#0369A1" opacity="0.85" />
+          <text x="250" y="150" textAnchor="middle" fill="#FFFFFF" fontSize="15" fontWeight="900">
+            📚 {lang === 'id' ? '2. SEKUNDER' : '2. SECONDARY'}
+          </text>
+          <text x="250" y="172" textAnchor="middle" fill="#0C4A6E" fontSize="11.5" fontWeight="900">
+            {lang === 'id' ? 'Belajar, Sepeda & Kenyamanan' : 'Books, Bike & Daily Comfort'}
+          </text>
+          {/* Right Callout Card */}
+          <line x1="382" y1="154" x2="432" y2="154" stroke="#0284C7" strokeWidth="2.5" strokeDasharray="5 4" />
+          <rect
+            x="434"
+            y="118"
+            width="324"
+            height="70"
+            rx="14"
+            fill={tier === 'secondary' ? '#E3F1FA' : '#FFFFFF'}
+            stroke={tier === 'secondary' ? '#0284C7' : '#CBD5E1'}
+            strokeWidth={tier === 'secondary' ? 3 : 2}
+          />
+          <text x="452" y="144" fill="#0C4A6E" fontSize="13.5" fontWeight="900">
+            📚 {lang === 'id' ? '2. Sekunder (Penunjang Hidup)' : '2. Secondary Needs (Support)'}
+          </text>
+          <text x="452" y="167" fill="#334155" fontSize="11.5" fontWeight="700">
+            {lang === 'id' ? 'Buku, tas, sepeda, kacamata → Prioritas #2!' : 'Books, backpack, bike, glasses → Priority #2!'}
+          </text>
+        </g>
+
+        {/* LEVEL 1 BASE: PRIMARY NEEDS */}
+        <g onClick={() => setTier('primary')} className="cursor-pointer" filter="url(#pyrShadow)">
+          <polygon
+            points="98,202 402,202 456,282 44,282"
+            fill="url(#pyrGreen)"
+            stroke={tier === 'primary' ? '#1F2933' : '#14532D'}
+            strokeWidth={tier === 'primary' ? 4 : 2.2}
+          />
+          <polygon points="402,202 456,282 476,266 422,190" fill="#166534" opacity="0.88" />
+          <text x="250" y="236" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">
+            🍚 1. {lang === 'id' ? 'KEBUTUHAN PRIMER' : 'PRIMARY NEEDS'}
+          </text>
+          <text x="250" y="261" textAnchor="middle" fill="#052E16" fontSize="12.5" fontWeight="900">
+            {lang === 'id' ? 'Pangan • Sandang • Papan (WAJIB #1!)' : 'Food/Water • Clothing • Shelter (#1 FIRST!)'}
+          </text>
+          {/* Right Callout Card */}
+          <rect
+            x="484"
+            y="204"
+            width="274"
+            height="76"
+            rx="14"
+            fill={tier === 'primary' ? '#E5F6DF' : '#FFFFFF'}
+            stroke={tier === 'primary' ? '#15803D' : '#CBD5E1'}
+            strokeWidth={tier === 'primary' ? 3 : 2}
+          />
+          <text x="500" y="230" fill="#14532D" fontSize="13.5" fontWeight="900">
+            🍚 {lang === 'id' ? '1. Primer (Wajib Utama!)' : '1. Primary (Survival First!)'}
+          </text>
+          <text x="500" y="251" fill="#166534" fontSize="11.2" fontWeight="700">
+            {lang === 'id' ? 'Pangan, Sandang, Papan + Obat' : 'Food, Water, Clothes, Home'}
+          </text>
+          <text x="500" y="268" fill="#15803D" fontSize="10.8" fontWeight="800">
+            {lang === 'id' ? '★ Selalu Penuhi Paling Awal!' : '★ Always Cover #1 First!'}
+          </text>
+        </g>
+      </svg>
+
+      {/* Interactive Tier Detail Box */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3.5 space-y-1.5">
+        <div className="font-fun font-bold text-xs sm:text-sm text-[#D95B24]">
+          {TIERS[tier].emoji} {lang === 'id' ? TIERS[tier].badge.id : TIERS[tier].badge.en}
+        </div>
+        <p className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <Bi inline lang={lang} text={TIERS[tier].rule} />
+        </p>
+        <p className="text-xs font-bold text-[#1D476E]">
+          <Bi inline lang={lang} text={TIERS[tier].items} />
+        </p>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 13. CHAPTER 4 — 3D ISOMETRIC DIORAMA: ECONOMIC SUPPLY CHAIN
+// =========================================================================
+const EconomySupplyChain3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type ChainPin = 'producer' | 'transport' | 'market' | 'consumer';
+  const [pin, setPin] = useState<ChainPin>('producer');
+
+  const PINS: Record<ChainPin, { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }> = {
+    producer: {
+      emoji: '👨‍🌾',
+      title: { en: '1. Production (Petani = Produsen)', id: '1. Produksi (Petani = Produsen)' },
+      desc: {
+        en: 'Village farmers plant, irrigate, and harvest golden rice paddy — turning seeds, soil, and sunlight into essential food goods!',
+        id: 'Petani desa menanam, mengairi, dan memanen padi emas — menghasilkan bahan pangan pokok yang dibutuhkan semua warga!',
+      },
+    },
+    transport: {
+      emoji: '🚚',
+      title: { en: '2a. Distribution Transport (Truk Ekspedisi)', id: '2a. Distribusi Angkutan (Truk Kargo)' },
+      desc: {
+        en: 'Delivery trucks and cargo ships carry milled rice sacks safely from rural farms along roads and seas to towns and cities!',
+        id: 'Truk ekspedisi dan kapal kargo mengangkut karung beras dari desa melewati jalan raya dan lautan hingga sampai ke kota!',
+      },
+    },
+    market: {
+      emoji: '🏪',
+      title: { en: '2b. Market Retail (Pedagang Pasar UMKM)', id: '2b. Pasar & Pedagang UMKM' },
+      desc: {
+        en: 'Friendly traditional market stalls and shops display fresh harvests so neighborhood families can easily buy exact portions with Rupiah or QRIS!',
+        id: 'Pedagang pasar tradisional dan toko UMKM menyediakan hasil panen segar agar keluarga mudah membeli dengan Rupiah atau QRIS!',
+      },
+    },
+    consumer: {
+      emoji: '🍽️',
+      title: { en: '3. Consumption (Keluarga = Konsumen)', id: '3. Konsumsi (Keluarga = Konsumen)' },
+      desc: {
+        en: 'Inside the sunlit cutaway home, parents and children cook and enjoy nutritious steamed rice — completing the community economic chain!',
+        id: 'Di dalam rumah hangat ini, orang tua dan anak-anak memasak serta menyantap nasi bergizi — melengkapi rantai ekonomi masyarakat!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🚚 <Bi inline lang={lang} text={{ en: '3D Cutaway Economic Supply Chain — Tap Pins 1–4!', id: 'Diorama 3D Cutaway Rantai Ekonomi — Ketuk Pin 1–4!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1FA] text-[#1D476E] border border-[#224E7A]/40">
+          Merdeka Bab 7 Topik C × Cambridge GP
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#FAF8F2] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <image
+            href="/images/diagrams/ch4-supply-chain-3d.webp"
+            x="0"
+            y="0"
+            width="1000"
+            height="562"
+            preserveAspectRatio="xMidYMid slice"
+          />
+
+          {/* 3 Top Flow Stage Banners Connected by Arrows */}
+          <g onClick={() => setPin('producer')} className="cursor-pointer">
+            <rect x="22" y="12" width="288" height="40" rx="20" fill="#FFFDF7" fillOpacity="0.96" stroke="#15803D" strokeWidth="3" />
+            <text x="166" y="38" textAnchor="middle" fill="#14532D" fontSize="16.5" fontWeight="900">
+              {lang === 'id' ? '🌾 1. PRODUKSI (Desa)' : '🌾 1. PRODUCTION (Farm)'}
+            </text>
+          </g>
+
+          <line x1="316" y1="32" x2="342" y2="32" stroke="#1F2933" strokeWidth="4" strokeLinecap="round" />
+          <polygon points="352,32 338,24 338,40" fill="#1F2933" />
+
+          <g onClick={() => setPin('transport')} className="cursor-pointer">
+            <rect x="356" y="12" width="288" height="40" rx="20" fill="#FFFDF7" fillOpacity="0.96" stroke="#EA580C" strokeWidth="3" />
+            <text x="500" y="38" textAnchor="middle" fill="#9A3412" fontSize="16.5" fontWeight="900">
+              {lang === 'id' ? '🚚 2. DISTRIBUSI (Pasar)' : '🚚 2. DISTRIBUTION (Market)'}
+            </text>
+          </g>
+
+          <line x1="650" y1="32" x2="676" y2="32" stroke="#1F2933" strokeWidth="4" strokeLinecap="round" />
+          <polygon points="686,32 672,24 672,40" fill="#1F2933" />
+
+          <g onClick={() => setPin('consumer')} className="cursor-pointer">
+            <rect x="690" y="12" width="288" height="40" rx="20" fill="#FFFDF7" fillOpacity="0.96" stroke="#1D476E" strokeWidth="3" />
+            <text x="834" y="38" textAnchor="middle" fill="#1D476E" fontSize="16.5" fontWeight="900">
+              {lang === 'id' ? '🍽️ 3. KONSUMSI (Rumah)' : '🍽️ 3. CONSUMPTION (Home)'}
+            </text>
+          </g>
+
+          {/* 4 INTERACTIVE HOTSPOT PINS ON THE 3D DIORAMA */}
+          <g onClick={() => setPin('producer')} className="cursor-pointer">
+            <circle cx="272" cy="282" r="24" fill="#4ADE80" fillOpacity="0.45" />
+            <circle cx="272" cy="282" r="16" fill={pin === 'producer' ? '#EE7B24' : '#15803D'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="272" y="288" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">1</text>
+          </g>
+
+          <g onClick={() => setPin('transport')} className="cursor-pointer">
+            <circle cx="562" cy="340" r="24" fill="#F7CB3D" fillOpacity="0.48" />
+            <circle cx="562" cy="340" r="16" fill={pin === 'transport' ? '#EE7B24' : '#D97706'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="562" y="346" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">2</text>
+          </g>
+
+          <g onClick={() => setPin('market')} className="cursor-pointer">
+            <circle cx="592" cy="224" r="24" fill="#FB923C" fillOpacity="0.45" />
+            <circle cx="592" cy="224" r="16" fill={pin === 'market' ? '#EE7B24' : '#C2410C'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="592" y="230" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">3</text>
+          </g>
+
+          <g onClick={() => setPin('consumer')} className="cursor-pointer">
+            <circle cx="824" cy="296" r="24" fill="#38BDF8" fillOpacity="0.45" />
+            <circle cx="824" cy="296" r="16" fill={pin === 'consumer' ? '#EE7B24' : '#1D476E'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="824" y="302" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">4</text>
+          </g>
+
+          {/* 3 Clean Bottom Role Ribbons */}
+          <rect x="24" y="510" width="286" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="167" y="534" textAnchor="middle" fill="#BBF7D0" fontSize="14" fontWeight="800">
+            {lang === 'id' ? 'Petani = Produsen (Menghasilkan)' : 'Farmer = Producer (Creates Goods)'}
+          </text>
+
+          <rect x="357" y="510" width="286" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="500" y="534" textAnchor="middle" fill="#FED7AA" fontSize="14" fontWeight="800">
+            {lang === 'id' ? 'Truk & Pasar = Distributor' : 'Truck & Stall = Distributor'}
+          </text>
+
+          <rect x="690" y="510" width="286" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="833" y="534" textAnchor="middle" fill="#BAE6FD" fontSize="14" fontWeight="800">
+            {lang === 'id' ? 'Keluarga = Konsumen (Menikmati)' : 'Family = Consumer (Uses Goods)'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['producer', 'transport', 'market', 'consumer'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
   switch (diagramId) {
     case 'plant-organs-types':
@@ -1896,6 +2406,12 @@ export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
       return <ForcesGravityMoonDiagram lang={lang} />;
     case 'forces-buoyancy-3d':
       return <ForcesBuoyancy3DDiagram lang={lang} />;
+    case 'culture-houses-3d':
+      return <CultureHouses3DDiagram lang={lang} />;
+    case 'economy-needs-pyramid-3d':
+      return <EconomyNeedsPyramid3DDiagram lang={lang} />;
+    case 'economy-supply-chain-3d':
+      return <EconomySupplyChain3DDiagram lang={lang} />;
     default:
       return null;
   }

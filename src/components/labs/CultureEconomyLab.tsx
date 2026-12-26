@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 import { LangMode } from '../../types/curriculum';
 import { Bi } from '../CollageDecor';
+import { LabQuestBanner } from './LabQuestBanner';
+
+interface CultureEconomyLabProps {
+  lang: LangMode;
+  onInteract?: () => void;
+  completedQuests?: string[];
+  onQuestComplete?: (questId: string) => void;
+}
 
 const BUDGET_ITEMS = [
   {
@@ -33,13 +41,30 @@ const BUDGET_ITEMS = [
   },
 ];
 
-// Authentic custom mini-SVG Nusantara cultural emblems (no Japanese castle emoji!)
+interface PocketOption {
+  id: string;
+  emoji: string;
+  category: 'need' | 'saving' | 'want';
+  cost: number;
+  label: { en: string; id: string };
+}
+
+const ALLOWANCE_LIMIT = 50000;
+const POCKET_OPTIONS: PocketOption[] = [
+  { id: 'lunch', emoji: '🍱', category: 'need', cost: 15000, label: { en: 'Nutritious School Lunch', id: 'Makan Siang Bergizi' } },
+  { id: 'stationery', emoji: '✏️', category: 'need', cost: 10000, label: { en: 'Notebook & Pencils', id: 'Buku Tulis & Pensil' } },
+  { id: 'save15', emoji: '🐷', category: 'saving', cost: 15000, label: { en: 'Savings Jar (Tabungan)', id: 'Celengan Tabungan' } },
+  { id: 'share5', emoji: '💛', category: 'saving', cost: 5000, label: { en: 'Class Sharing Box (Berbagi)', id: 'Kotak Berbagi Kelas' } },
+  { id: 'sticker', emoji: '✨', category: 'want', cost: 5000, label: { en: 'Small Fun Stickers', id: 'Stiker Lucu Kecil' } },
+  { id: 'plush', emoji: '🧸', category: 'want', cost: 35000, label: { en: 'Expensive Collectible Toy', id: 'Mainan Koleksi Mahal' } },
+];
+
+// Authentic custom mini-SVG Nusantara cultural emblems
 const HeritageEmblem: React.FC<{ id: string }> = ({ id }) => {
   switch (id) {
     case 'gadang':
       return (
         <svg viewBox="0 0 80 80" className="w-16 h-16">
-          {/* Authentic Minangkabau Rumah Gadang Gonjong curved roof */}
           <path d="M6,38 Q22,38 26,12 Q32,34 40,26 Q48,34 54,12 Q58,38 74,38 L66,46 L14,46 Z" fill="#B83227" stroke="#1F2933" strokeWidth="2.5" strokeLinejoin="round" />
           <rect x="16" y="46" width="48" height="20" fill="#D9A76A" stroke="#1F2933" strokeWidth="2.5" />
           <rect x="34" y="52" width="12" height="14" fill="#7C4A27" stroke="#1F2933" strokeWidth="2" />
@@ -61,7 +86,6 @@ const HeritageEmblem: React.FC<{ id: string }> = ({ id }) => {
       return (
         <svg viewBox="0 0 80 80" className="w-16 h-16">
           <rect x="10" y="10" width="60" height="60" rx="10" fill="#7C3F19" stroke="#1F2933" strokeWidth="2.5" />
-          {/* Classic Kawung / Parang golden motif */}
           <ellipse cx="40" cy="28" rx="8" ry="12" fill="#F7CB3D" stroke="#1F2933" strokeWidth="1.5" />
           <ellipse cx="40" cy="52" rx="8" ry="12" fill="#F7CB3D" stroke="#1F2933" strokeWidth="1.5" />
           <ellipse cx="28" cy="40" rx="12" ry="8" fill="#F7CB3D" stroke="#1F2933" strokeWidth="1.5" />
@@ -72,7 +96,6 @@ const HeritageEmblem: React.FC<{ id: string }> = ({ id }) => {
     case 'honai':
       return (
         <svg viewBox="0 0 80 80" className="w-16 h-16">
-          {/* Papua Honai dome thatched roof */}
           <path d="M12,46 C12,18 68,18 68,46 Z" fill="#D98B3A" stroke="#1F2933" strokeWidth="2.5" />
           <rect x="20" y="46" width="40" height="24" fill="#8C5A34" stroke="#1F2933" strokeWidth="2.5" />
           <path d="M34,70 L34,54 Q40,49 46,54 L46,70 Z" fill="#1F2933" />
@@ -81,7 +104,6 @@ const HeritageEmblem: React.FC<{ id: string }> = ({ id }) => {
     default:
       return (
         <svg viewBox="0 0 80 80" className="w-16 h-16">
-          {/* Bugis-Makassar Phinisi Sailboat */}
           <path d="M10,56 L70,56 L60,68 L20,68 Z" fill="#8C5A34" stroke="#1F2933" strokeWidth="2.5" />
           <line x1="34" y1="56" x2="34" y2="16" stroke="#1F2933" strokeWidth="3" />
           <line x1="52" y1="56" x2="52" y2="24" stroke="#1F2933" strokeWidth="3" />
@@ -94,11 +116,11 @@ const HeritageEmblem: React.FC<{ id: string }> = ({ id }) => {
 };
 
 const HERITAGE_CARDS = [
-  { id: 'gadang', region: 'Sumatera Barat', name: 'Rumah Gadang & Tari Piring', desc: { en: 'Minangkabau buffalo-horn curved "gonjong" roofs designed to shed heavy tropical rain!', id: 'Atap "gonjong" melengkung bagai tanduk kerbau khas Minangkabau yang kokoh menghadapi hujan tropis!' } },
-  { id: 'subak', region: 'Bali', name: 'Sistem Irigasi Subak', desc: { en: 'UNESCO World Heritage community water-sharing keeping Balinese rice terraces fertile!', id: 'Warisan Dunia UNESCO untuk pembagian air sawah terasering Bali secara adil dan harmonis!' } },
-  { id: 'batik', region: 'Jawa Tengah / DIY', name: 'Batik Tulis & Rumah Joglo', desc: { en: 'Wax-resist cloth art with deep philosophy (Kawung & Parang motifs) & spacious Joglo timber architecture!', id: 'Seni kain batik tulis penuh makna filosofis (motif Kawung & Parang) serta Rumah Joglo!' } },
-  { id: 'honai', region: 'Papua', name: 'Rumah Honai & Tari Sajojo', desc: { en: 'Warm dome-shaped wooden huts keeping families cozy in Papua’s misty mountain highlands!', id: 'Rumah kayu berkubah hangat di dataran tinggi pegunungan Papua yang sejuk!' } },
-  { id: 'pinisi', region: 'Sulawesi Selatan', name: 'Kapal Pinisi & Tongkonan', desc: { en: 'Legendary wooden sailing ships built by Bugis-Makassar master mariners recognized by UNESCO!', id: 'Kapal layar kayu legendaris karya pelaut ulung Bugis-Makassar yang diakui UNESCO!' } },
+  { id: 'gadang', region: 'Sumatera Barat', name: 'Rumah Gadang & Tari Piring', desc: { en: 'Minangkabau buffalo-horn curved "gonjong" roofs designed to shed heavy tropical rain & wooden stilts for earthquake safety!', id: 'Atap "gonjong" melengkung bagai tanduk kerbau khas Minangkabau penahan hujan tropis & rumah panggung tahan gempa!' } },
+  { id: 'subak', region: 'Bali', name: 'Sistem Irigasi Subak', desc: { en: 'UNESCO World Heritage community water-sharing keeping Balinese rice terraces fertile under Tri Hita Karana!', id: 'Warisan Dunia UNESCO untuk pembagian air sawah terasering Bali secara adil dan harmonis (Tri Hita Karana)!' } },
+  { id: 'batik', region: 'Jawa Tengah / DIY', name: 'Batik Tulis & Rumah Joglo', desc: { en: 'Wax-resist cloth art with deep philosophy (Kawung & Parang motifs) & breezy open Joglo timber architecture!', id: 'Seni kain batik tulis penuh makna filosofis (motif Kawung & Parang) serta Rumah Joglo sejuk alami!' } },
+  { id: 'honai', region: 'Papua', name: 'Rumah Honai & Tari Sajojo', desc: { en: 'Warm dome-shaped wooden huts trapping cozy hearth heat in Papua’s misty mountain highlands!', id: 'Rumah kayu berkubah hangat yang menjaga panas perapian di pegunungan Papua yang dingin!' } },
+  { id: 'pinisi', region: 'Sulawesi Selatan', name: 'Kapal Pinisi & Tongkonan', desc: { en: 'Legendary wooden sailing ships built by Bugis-Makassar master mariners recognized by UNESCO!', id: 'Kapal layar kayu legendaris karya pelaut ulung Bugis-Makassar yang diakui Warisan Dunia UNESCO!' } },
 ];
 
 const SUPPLY_CHAINS = [
@@ -122,37 +144,78 @@ const SUPPLY_CHAINS = [
   },
 ];
 
-export const CultureEconomyLab: React.FC<{ lang: LangMode; onInteract?: () => void }> = ({ lang, onInteract }) => {
-  const [subTab, setSubTab] = useState<'needs' | 'chain' | 'heritage'>('needs');
+export const CultureEconomyLab: React.FC<CultureEconomyLabProps> = ({
+  lang,
+  onInteract,
+  completedQuests,
+  onQuestComplete,
+}) => {
+  const [subTab, setSubTab] = useState<'needs' | 'budget' | 'chain' | 'heritage'>('needs');
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [lastFeedback, setLastFeedback] = useState<{ ok: boolean; text: { en: string; id: string } } | null>(null);
   const [activeHeritage, setActiveHeritage] = useState(HERITAGE_CARDS[0]);
+  const [seenHeritage, setSeenHeritage] = useState<string[]>(['gadang']);
   const [chainIdx, setChainIdx] = useState(0);
+  const [seenChains, setSeenChains] = useState<number[]>([0]);
+  const [pickedBudget, setPickedBudget] = useState<string[]>(['lunch']);
 
   const correctCount = BUDGET_ITEMS.filter((it) => answers[it.id] === it.type).length;
   const activeChain = SUPPLY_CHAINS[chainIdx];
+
+  const totalSpent = POCKET_OPTIONS.filter((p) => pickedBudget.includes(p.id)).reduce((s, p) => s + p.cost, 0);
+  const needsCovered = pickedBudget.includes('lunch') && pickedBudget.includes('stationery');
+  const savedAmount = POCKET_OPTIONS.filter((p) => pickedBudget.includes(p.id) && p.category === 'saving').reduce((s, p) => s + p.cost, 0);
+  const smartBudgetPassed = totalSpent <= ALLOWANCE_LIMIT && needsCovered && savedAmount >= 15000;
+
+  const togglePocketItem = (id: string) => {
+    onInteract?.();
+    setPickedBudget((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const quests = [
+    {
+      id: 'culture-q1',
+      title: { en: 'Sort All 7 Needs vs. Wants Correctly!', id: 'Kelompokkan 7 Kebutuhan vs. Keinginan dengan Tepat!' },
+      hint: { en: `Sort all 7 items in the Needs vs. Wants tab (${correctCount}/7 correct).`, id: `Kelompokkan semua 7 item di tab Needs vs. Wants (${correctCount}/7 tepat).` },
+      achieved: correctCount === BUDGET_ITEMS.length,
+    },
+    {
+      id: 'culture-q2',
+      title: { en: 'Pass the Rp 50.000 Smart Kid Budget!', id: 'Lulus Tantangan Anggaran Cerdas Rp 50.000!' },
+      hint: { en: 'In Budget Planner: cover Lunch + Notebook, save ≥ Rp 15.000, and stay ≤ Rp 50.000!', id: 'Di Budget Planner: penuhi Makan + Buku, tabung ≥ Rp 15.000, total ≤ Rp 50.000!' },
+      achieved: smartBudgetPassed,
+    },
+    {
+      id: 'culture-q3',
+      title: { en: 'Explore Nusantara Chains & Heritage!', id: 'Jelajahi Rantai Ekonomi & Warisan Nusantara!' },
+      hint: { en: `Inspect ≥ 2 Supply Chains (${seenChains.length}/2) & ≥ 3 Heritage Icons (${seenHeritage.length}/3).`, id: `Buka ≥ 2 Rantai Ekonomi (${seenChains.length}/2) & ≥ 3 Budaya Nusantara (${seenHeritage.length}/3).` },
+      achieved: seenChains.length >= 2 && seenHeritage.length >= 3,
+    },
+  ];
 
   return (
     <div className="scrapbook-card rounded-2xl p-5 bg-[#FFFDF7] space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="inline-block px-3 py-1 rounded-full text-xs font-fun font-bold bg-[#FFF0DB] text-[#B84710] border border-[#EE7B24]">
-            🎭 <Bi inline lang={lang} text={{ en: 'Social Studies Studio: Economy, Trade & Nusantara Heritage', id: 'Studio IPS: Ekonomi Cerdas, Rantai Dagang & Budaya Nusantara' }} />
+            🎭 <Bi inline lang={lang} text={{ en: 'Social Studies Studio: Economy, Budget & Nusantara Heritage', id: 'Studio IPS: Ekonomi Cerdas, Anggaran Anak & Budaya Nusantara' }} />
           </span>
           <h3 className="text-xl font-editorial font-bold mt-1.5">
-            <Bi lang={lang} text={{ en: 'Sort Needs, Trace Economic Chains & Explore Nusantara!', id: 'Kelompokkan Kebutuhan, Lacak Ekonomi & Jelajahi Nusantara!' }} />
+            <Bi lang={lang} text={{ en: 'Sort Needs, Plan a Rp 50k Budget & Explore Nusantara!', id: 'Kelompokkan Kebutuhan, Atur Uang Rp 50rb & Jelajahi Nusantara!' }} />
           </h3>
         </div>
         <div className="flex flex-wrap gap-2">
           {[
             { id: 'needs', label: '💰 Needs vs. Wants' },
+            { id: 'budget', label: '🐷 Rp 50k Budget' },
             { id: 'chain', label: '🚚 Supply Chain' },
-            { id: 'heritage', label: '🏝️ Nusantara Heritage' },
+            { id: 'heritage', label: '🏝️ Nusantara' },
           ].map((t) => (
             <button
               key={t.id}
-              onClick={() => { setSubTab(t.id as 'needs' | 'chain' | 'heritage'); onInteract?.(); }}
-              className={`px-3.5 py-2 min-h-[42px] rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer ${
+              type="button"
+              onClick={() => { setSubTab(t.id as 'needs' | 'budget' | 'chain' | 'heritage'); onInteract?.(); }}
+              className={`px-3 py-2 min-h-[40px] rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer ${
                 subTab === t.id ? 'bg-[#EE7B24] text-white shadow-[3px_3px_0px_#1F2933]' : 'bg-white hover:bg-[#FFF0DB]'
               }`}
             >
@@ -161,6 +224,14 @@ export const CultureEconomyLab: React.FC<{ lang: LangMode; onInteract?: () => vo
           ))}
         </div>
       </div>
+
+      {/* Guided Lab Quests (+25 XP each!) */}
+      <LabQuestBanner
+        lang={lang}
+        quests={quests}
+        completedQuests={completedQuests}
+        onQuestComplete={onQuestComplete}
+      />
 
       {/* TAB 1: NEEDS VS WANTS WITH EXPLANATIONS */}
       {subTab === 'needs' && (
@@ -198,6 +269,7 @@ export const CultureEconomyLab: React.FC<{ lang: LangMode; onInteract?: () => vo
                       {(['primary', 'secondary', 'tertiary'] as const).map((cat) => (
                         <button
                           key={cat}
+                          type="button"
                           onClick={() => {
                             setAnswers((prev) => ({ ...prev, [item.id]: cat }));
                             setLastFeedback({ ok: cat === item.type, text: item.reason });
@@ -225,14 +297,98 @@ export const CultureEconomyLab: React.FC<{ lang: LangMode; onInteract?: () => vo
         </div>
       )}
 
-      {/* TAB 2: ECONOMIC SUPPLY CHAIN SIMULATOR */}
+      {/* TAB 2: SMART KID RP 50.000 ALLOWANCE BUDGET PLANNER */}
+      {subTab === 'budget' && (
+        <div className="space-y-4">
+          <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="font-fun font-bold text-sm text-[#1F2933]">
+                🐷 <Bi inline lang={lang} text={{ en: 'Weekly Pocket Money Challenge: Rp 50.000 (50–30–20 Rule!)', id: 'Tantangan Uang Saku Mingguan: Rp 50.000 (Aturan 50–30–20!)' }} />
+              </div>
+              <span className={`px-3 py-1 rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] ${
+                totalSpent > ALLOWANCE_LIMIT ? 'bg-[#FEE2E2] text-[#991B1B]' : 'bg-[#E5F6DF] text-[#1D5A20]'
+              }`}>
+                Rp {totalSpent.toLocaleString('id-ID')} / Rp 50.000
+              </span>
+            </div>
+
+            {/* Live Budget Meter */}
+            <div className="h-4 w-full rounded-full bg-white border-2 border-[#1F2933] overflow-hidden">
+              <div
+                className={`h-full transition-all duration-300 ${totalSpent > ALLOWANCE_LIMIT ? 'bg-[#DC2626]' : smartBudgetPassed ? 'bg-[#3A7D34]' : 'bg-[#EE7B24]'}`}
+                style={{ width: `${Math.min(100, (totalSpent / ALLOWANCE_LIMIT) * 100)}%` }}
+              />
+            </div>
+
+            {/* Smart Status Feedback */}
+            <div className={`rounded-xl border-2 px-4 py-2.5 text-xs sm:text-sm font-bold ${
+              totalSpent > ALLOWANCE_LIMIT
+                ? 'bg-[#FEE2E2] border-[#DC2626] text-[#991B1B]'
+                : smartBudgetPassed
+                ? 'bg-[#E5F6DF] border-[#3A7D34] text-[#1D5A20]'
+                : 'bg-[#FFF8D6] border-[#E5A910] text-[#8E5300]'
+            }`}>
+              {totalSpent > ALLOWANCE_LIMIT ? (
+                <Bi inline lang={lang} text={{ en: '⚠️ Over budget! Remove an expensive Want so total stays ≤ Rp 50.000!', id: '⚠️ Melebihi Rp 50.000! Kurangi Keinginan mahal agar anggaran tetap cukup!' }} />
+              ) : smartBudgetPassed ? (
+                <Bi inline lang={lang} text={{ en: '🎉 Brilliant Financial Literacy! Needs covered, Savings ≥ Rp 15.000, and within Rp 50.000!', id: '🎉 Literasi Keuangan Hebat! Kebutuhan terpenuhi, Tabungan ≥ Rp 15.000, dan hemat di bawah Rp 50.000!' }} />
+              ) : (
+                <Bi inline lang={lang} text={{ en: '💡 Tip: Cover both School Lunch + Notebook AND put at least Rp 15.000 into Savings!', id: '💡 Tip: Pilih Makan Siang + Buku Tulis DAN sisihkan minimal Rp 15.000 ke Celengan Tabungan!' }} />
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {POCKET_OPTIONS.map((opt) => {
+              const selected = pickedBudget.includes(opt.id);
+              const badgeColor =
+                opt.category === 'need'
+                  ? 'bg-[#E5F6DF] text-[#1D5A20]'
+                  : opt.category === 'saving'
+                  ? 'bg-[#E3F1FA] text-[#1D476E]'
+                  : 'bg-[#FFF0DB] text-[#9A3412]';
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => togglePocketItem(opt.id)}
+                  className={`p-3.5 rounded-2xl border-2 border-[#1F2933] text-left cursor-pointer transition ${
+                    selected ? 'bg-[#F7CB3D] shadow-[3px_3px_0px_#1F2933] -translate-y-0.5' : 'bg-white hover:bg-[#FAF5E8]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-2xl">{opt.emoji}</span>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-fun font-bold border border-[#1F2933]/30 ${badgeColor}`}>
+                      {opt.category === 'need' ? 'Need / Kebutuhan' : opt.category === 'saving' ? 'Save / Tabung' : 'Want / Keinginan'}
+                    </span>
+                  </div>
+                  <div className="font-fun font-bold text-sm mt-2">
+                    {lang === 'id' ? opt.label.id : opt.label.en}
+                  </div>
+                  <div className="flex items-center justify-between mt-1.5 text-xs font-extrabold text-[#1D476E]">
+                    <span>Rp {opt.cost.toLocaleString('id-ID')}</span>
+                    <span>{selected ? '✓ Selected' : '+ Add'}</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: ECONOMIC SUPPLY CHAIN SIMULATOR */}
       {subTab === 'chain' && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {SUPPLY_CHAINS.map((c, idx) => (
               <button
                 key={c.id}
-                onClick={() => { setChainIdx(idx); onInteract?.(); }}
+                type="button"
+                onClick={() => {
+                  setChainIdx(idx);
+                  setSeenChains((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
+                  onInteract?.();
+                }}
                 className={`p-3 rounded-xl border-2 border-[#1F2933] font-fun font-bold text-xs sm:text-sm cursor-pointer ${
                   chainIdx === idx ? 'bg-[#F7CB3D] shadow-[3px_3px_0px_#1F2933]' : 'bg-white hover:bg-[#FFF8D6]'
                 }`}
@@ -262,14 +418,19 @@ export const CultureEconomyLab: React.FC<{ lang: LangMode; onInteract?: () => vo
         </div>
       )}
 
-      {/* TAB 3: AUTHENTIC NUSANTARA HERITAGE EMBLEMS */}
+      {/* TAB 4: AUTHENTIC NUSANTARA HERITAGE EMBLEMS */}
       {subTab === 'heritage' && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             {HERITAGE_CARDS.map((h) => (
               <button
                 key={h.id}
-                onClick={() => { setActiveHeritage(h); onInteract?.(); }}
+                type="button"
+                onClick={() => {
+                  setActiveHeritage(h);
+                  setSeenHeritage((prev) => (prev.includes(h.id) ? prev : [...prev, h.id]));
+                  onInteract?.();
+                }}
                 className={`p-3 rounded-2xl border-2 border-[#1F2933] flex flex-col items-center cursor-pointer transition ${
                   activeHeritage.id === h.id ? 'bg-[#F7CB3D] shadow-[3px_3px_0px_#1F2933] -translate-y-0.5' : 'bg-white hover:bg-[#FFF8D6]'
                 }`}
