@@ -5007,6 +5007,844 @@ const MagElectromagnet3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
   );
 };
 
+// =========================================================================
+// 26. CHAPTER 9 — 3D CUTAWAY LUNGS, DIAPHRAGM & ALVEOLI GAS EXCHANGE
+// =========================================================================
+const BodyLungsCutaway3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  const [inhaling, setInhaling] = useState(true);
+  type LungPin = 'trachea' | 'bronchi' | 'lungs' | 'alveoli' | 'diaphragm';
+  const [pin, setPin] = useState<LungPin>('alveoli');
+
+  const PINS: Record<
+    LungPin,
+    { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }
+  > = {
+    trachea: {
+      emoji: '🌬️',
+      title: { en: '1. Trachea (Windpipe / Tenggorokan)', id: '1. Trakea (Saluran Napas Bercincin)' },
+      desc: {
+        en: 'Sturdy tube reinforced by C-shaped cartilage rings so your airway NEVER collapses! Tiny moving cilia hairs sweep trapped dust upward away from your lungs.',
+        id: 'Saluran napas yang diperkuat cincin tulang rawan agar tidak pernah kempis! Rambut halus silia menyapu debu keluar dari paru-paru.',
+      },
+    },
+    bronchi: {
+      emoji: '🌿',
+      title: { en: '2. Bronchi & Bronchioles (Bronkus)', id: '2. Bronkus & Bronkiolus (Cabang Udara)' },
+      desc: {
+        en: 'The trachea splits into two main Bronchi (left & right) and branches like an upside-down tree into thousands of tiny Bronchioles leading straight to alveoli!',
+        id: 'Trakea bercabang menjadi dua Bronkus (kanan & kiri) lalu meranting seperti pohon terbalik menjadi ribuan Bronkiolus menuju alveolus!',
+      },
+    },
+    lungs: {
+      emoji: '🫁',
+      title: { en: '3. Elastic Spongy Lungs (Paru-Paru)', id: '3. Paru-Paru Elastis (Dilindungi Rusuk)' },
+      desc: {
+        en: 'Shielded by your ribcage! Right lung has 3 lobes and Left lung has 2 lobes — leaving cozy space right next to your beating heart!',
+        id: 'Dilindungi tulang rusuk! Paru-paru kanan punya 3 lobus dan paru-paru kiri punya 2 lobus — menyisakan ruang nyaman untuk jantung!',
+      },
+    },
+    alveoli: {
+      emoji: '🫧',
+      title: { en: '4. Microscopic Alveoli (Gas Exchange!)', id: '4. Alveolus (Pusat Pertukaran O₂ & CO₂!)' },
+      desc: {
+        en: '300 million paper-thin grape-like air sacs wrapped in red blood capillaries: fresh Oxygen (O₂) jumps INTO blood while waste Carbon Dioxide (CO₂) exits to be exhaled!',
+        id: '300 juta kantung udara tipis berbentuk anggur yang diselimuti kapiler darah: Oksigen (O₂) masuk ke darah dan Karbon Dioksida (CO₂) keluar diembuskan!',
+      },
+    },
+    diaphragm: {
+      emoji: '💪',
+      title: { en: '5. Diaphragm Muscle (Otot Diafragma)', id: '5. Otot Diafragma (Pompa Pernapasan)' },
+      desc: {
+        en: 'Dome-shaped sheet of muscle below your lungs: flattens DOWN when you INHALE (drawing air in), and arches UP when you EXHALE (pushing CO₂ out)!',
+        id: 'Otot berbentuk kubah di bawah paru-paru: mendatar TURUN saat TARIK napas (menyedot udara), dan melengkung NAIK saat HEMBUS napas!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🫁 <Bi inline lang={lang} text={{ en: '3D Cutaway Lungs & Alveoli — Toggle Inhale vs. Exhale!', id: 'Potongan 3D Paru-Paru & Alveolus — Uji Tarik vs. Hembus Napas!' }} />
+        </span>
+        <div className="flex gap-1.5">
+          <button
+            type="button"
+            onClick={() => setInhaling(true)}
+            className={`px-3 py-1.5 min-h-[36px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+              inhaling ? 'bg-[#0284C7] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-white hover:bg-[#E0F2FE]'
+            }`}
+          >
+            🌬️ {lang === 'id' ? 'Tarik Napas (Inhale)' : 'Inhale (O₂ In)'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setInhaling(false)}
+            className={`px-3 py-1.5 min-h-[36px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+              !inhaling ? 'bg-[#EA580C] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-white hover:bg-[#FFF0DB]'
+            }`}
+          >
+            💨 {lang === 'id' ? 'Hembus Napas (Exhale)' : 'Exhale (CO₂ Out)'}
+          </button>
+        </div>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#F0F9FF] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <defs>
+            <linearGradient id="lungBg3d" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#E0F2FE" />
+              <stop offset="55%" stopColor="#FFFDF7" />
+              <stop offset="100%" stopColor="#FEF2F2" />
+            </linearGradient>
+            <radialGradient id="lungPink3d" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#FDA4AF" />
+              <stop offset="60%" stopColor="#FB7185" />
+              <stop offset="100%" stopColor="#E11D48" />
+            </radialGradient>
+            <linearGradient id="lungCut3d" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFE4E6" />
+              <stop offset="100%" stopColor="#FECDD3" />
+            </linearGradient>
+            <linearGradient id="capBloodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#2563EB" />
+              <stop offset="48%" stopColor="#9333EA" />
+              <stop offset="100%" stopColor="#DC2626" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="1000" height="562" fill="url(#lungBg3d)" />
+
+          {/* Top Title Pill */}
+          <rect x="194" y="10" width="612" height="36" rx="18" fill="#FFFDF7" stroke="#0284C7" strokeWidth="2.8" />
+          <text x="500" y="34" textAnchor="middle" fill="#0C4A6E" fontSize="15.5" fontWeight="900">
+            {lang === 'id' ? '🫁 POTONGAN 3D PARU-PARU, DIAFRAGMA & ALVEOLUS' : '🫁 3D CUTAWAY LUNGS, DIAPHRAGM & ALVEOLI EXCHANGE'}
+          </text>
+
+          {/* LEFT/CENTER: 3D CUTAWAY CHEST & LUNGS (x=100..520) */}
+          <g>
+            {/* Subtle Ribcage Frame */}
+            <rect x="108" y="64" width="424" height="424" rx="28" fill="#FFFFFF" fillOpacity="0.65" stroke="#BAE6FD" strokeWidth="2.5" />
+
+            {/* Ringed Cartilage Trachea */}
+            <rect x="304" y="76" width="32" height="106" rx="10" fill="#E0F2FE" stroke="#0284C7" strokeWidth="3" />
+            {[94, 112, 130, 148, 166].map((ry) => (
+              <line key={ry} x1="306" y1={ry} x2="334" y2={ry} stroke="#7DD3FC" strokeWidth="4" strokeLinecap="round" />
+            ))}
+            {/* Airflow Arrow Inside Trachea */}
+            <line
+              x1="320"
+              y1={inhaling ? 80 : 178}
+              x2="320"
+              y2={inhaling ? 174 : 84}
+              stroke={inhaling ? '#0284C7' : '#EA580C'}
+              strokeWidth="4.5"
+              strokeDasharray="7 5"
+              className="animate-dash-flow"
+            />
+            <polygon
+              points={inhaling ? '320,180 312,166 328,166' : '320,78 312,92 328,92'}
+              fill={inhaling ? '#0284C7' : '#EA580C'}
+            />
+
+            {/* Expanding/Contracting Lung Group */}
+            <g
+              style={{
+                transformOrigin: '320px 280px',
+                transform: `scale(${inhaling ? 1.05 : 0.94})`,
+                transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+            >
+              {/* Viewer-Left Lung (Whole 3D Sculpted Rose-Pink Lobe) */}
+              <path
+                d="M294,186 C236,174 166,226 154,304 C146,356 178,388 238,382 C278,378 296,364 298,322 Z"
+                fill="url(#lungPink3d)"
+                stroke="#9F1239"
+                strokeWidth="3"
+              />
+              {/* Glossy Lobe Highlight */}
+              <path d="M192,248 Q228,214 268,224" fill="none" stroke="#FFE4E6" strokeWidth="6" strokeLinecap="round" opacity="0.65" />
+              <path d="M174,316 Q216,304 282,314" fill="none" stroke="#BE123C" strokeWidth="2.5" opacity="0.45" />
+
+              {/* Viewer-Right Lung (3D CUTAWAY Revealing Bronchial Tree + Alveoli Clusters!) */}
+              <path
+                d="M346,186 C404,174 474,226 486,304 C494,356 462,388 402,382 C362,378 344,364 342,322 Z"
+                fill="url(#lungCut3d)"
+                stroke="#BE123C"
+                strokeWidth="3.5"
+              />
+              {/* Main Bronchi & Branching Bronchioles */}
+              <path d="M320,178 L368,218 L412,248 M368,218 L428,216 M368,218 L398,298 M398,298 L442,322 M398,298 L374,344" fill="none" stroke="#0284C7" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M320,178 L272,218" fill="none" stroke="#0284C7" strokeWidth="7" strokeLinecap="round" />
+              {/* Tiny Grape-Like Alveoli Clusters at Bronchiole Tips */}
+              {[
+                [434, 214], [444, 222], [420, 254], [430, 264], [448, 326], [456, 336], [374, 348], [386, 354],
+              ].map(([ax, ay], i) => (
+                <circle key={i} cx={ax} cy={ay} r="9" fill="#FDA4AF" stroke="#BE123C" strokeWidth="2" />
+              ))}
+            </g>
+
+            {/* Red Muscular Dome DIAPHRAGM (Animates Flat Down vs Arched Up!) */}
+            <path
+              d={inhaling ? 'M146,422 Q320,432 494,422 L494,442 Q320,450 146,442 Z' : 'M146,434 Q320,378 494,434 L494,450 Q320,398 146,450 Z'}
+              fill="#DC2626"
+              stroke="#7F1D1D"
+              strokeWidth="3"
+            />
+            <rect x="196" y="454" width="248" height="26" rx="13" fill={inhaling ? '#0284C7' : '#EA580C'} />
+            <text x="320" y="471" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="900">
+              {inhaling
+                ? lang === 'id' ? '↓ Diafragma Mendatar → Udara Masuk!' : '↓ Diaphragm Flattens → Air Rushes In!'
+                : lang === 'id' ? '↑ Diafragma Melengkung → CO₂ Keluar!' : '↑ Diaphragm Arches → CO₂ Pushes Out!'}
+            </text>
+          </g>
+
+          {/* ZOOM CONNECTOR BEAM FROM CUTAWAY ALVEOLI -> RIGHT MICROSCOPE WINDOW */}
+          <polygon points="452,326 588,128 588,434" fill="#38BDF8" fillOpacity="0.14" stroke="#0284C7" strokeWidth="1.5" strokeDasharray="6 5" />
+
+          {/* RIGHT SIDE: MAGNIFIED 3D ALVEOLUS GAS EXCHANGE WINDOW (x=586..968, y=64..488) */}
+          <g>
+            <rect x="586" y="64" width="382" height="424" rx="28" fill="#0F172A" stroke="#38BDF8" strokeWidth="3.5" />
+            <rect x="614" y="80" width="326" height="32" rx="16" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.8" />
+            <text x="777" y="101" textAnchor="middle" fill="#7DD3FC" fontSize="13.5" fontWeight="900">
+              🔬 {lang === 'id' ? 'ZOOM MIKROSKOP: 1 ALVEOLUS' : 'MICROSCOPE ZOOM: 1 ALVEOLUS'}
+            </text>
+
+            {/* Bronchiole Neck Entering Alveolus Air Sac */}
+            <rect x="752" y="120" width="50" height="58" rx="8" fill="#38BDF8" fillOpacity="0.28" stroke="#7DD3FC" strokeWidth="2.5" />
+            {/* Thin-Walled Grape-Like Alveolus Air Sac */}
+            <circle cx="777" cy="242" r="82" fill="#FFE4E6" fillOpacity="0.18" stroke="#FDA4AF" strokeWidth="5" />
+            <text x="777" y="218" textAnchor="middle" fill="#FFFFFF" fontSize="14.5" fontWeight="900">
+              {lang === 'id' ? 'Kantung Udara' : 'Alveolus Air Sac'}
+            </text>
+            <text x="777" y="238" textAnchor="middle" fill="#7DD3FC" fontSize="12.5" fontWeight="800">
+              {inhaling ? '↓ Fresh O₂ Enters!' : '↑ Waste CO₂ Exits!'}
+            </text>
+
+            {/* Wrapping Blood Capillary Below Alveolus (Blue O₂-Poor -> Red O₂-Rich!) */}
+            <path
+              d="M614,352 C666,352 706,334 777,334 C848,334 888,352 940,352"
+              fill="none"
+              stroke="url(#capBloodGrad)"
+              strokeWidth="36"
+              strokeLinecap="round"
+            />
+            <path
+              d="M618,352 C668,352 708,334 777,334 C846,334 886,352 936,352"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="4"
+              strokeDasharray="10 8"
+              opacity="0.7"
+              className="animate-dash-flow"
+            />
+
+            {/* O₂ JUMPING DOWN INTO BLOOD (Right Arrow) */}
+            <line x1="816" y1="264" x2="836" y2="328" stroke="#4ADE80" strokeWidth="5" strokeLinecap="round" />
+            <polygon points="838,334 826,322 842,318" fill="#4ADE80" />
+            <rect x="836" y="264" width="114" height="32" rx="12" fill="#14532D" stroke="#4ADE80" strokeWidth="2" />
+            <text x="893" y="285" textAnchor="middle" fill="#BBF7D0" fontSize="12.5" fontWeight="900">
+              O₂ → {lang === 'id' ? 'Darah!' : 'Blood!'}
+            </text>
+
+            {/* CO₂ JUMPING UP OUT OF BLOOD INTO ALVEOLUS (Left Arrow) */}
+            <line x1="718" y1="330" x2="736" y2="268" stroke="#FACC15" strokeWidth="5" strokeLinecap="round" />
+            <polygon points="738,260 726,272 742,276" fill="#FACC15" />
+            <rect x="604" y="264" width="118" height="32" rx="12" fill="#78350F" stroke="#FACC15" strokeWidth="2" />
+            <text x="663" y="285" textAnchor="middle" fill="#FEF08A" fontSize="12.5" fontWeight="900">
+              CO₂ ↑ {lang === 'id' ? 'Keluar!' : 'Exhale!'}
+            </text>
+
+            {/* Capillary Flow Labels */}
+            <rect x="606" y="400" width="156" height="34" rx="12" fill="#1E3A8A" stroke="#60A5FA" strokeWidth="1.8" />
+            <text x="684" y="421" textAnchor="middle" fill="#DBEAFE" fontSize="11.5" fontWeight="900">
+              🔵 {lang === 'id' ? 'Darah Kaya CO₂' : 'CO₂-Rich Blood'}
+            </text>
+            <rect x="792" y="400" width="156" height="34" rx="12" fill="#7F1D1D" stroke="#F87171" strokeWidth="1.8" />
+            <text x="870" y="421" textAnchor="middle" fill="#FEE2E2" fontSize="11.5" fontWeight="900">
+              🔴 {lang === 'id' ? 'Darah Kaya O₂!' : 'O₂-Rich Blood!'}
+            </text>
+            <text x="777" y="464" textAnchor="middle" fill="#CBD5E1" fontSize="11.5" fontWeight="700">
+              {lang === 'id' ? 'Kapiler tipis 1 lapis sel menukar gas super cepat!' : '1-cell-thick capillary swaps O₂ & CO₂ in milliseconds!'}
+            </text>
+          </g>
+
+          {/* 5 INTERACTIVE NUMBERED PINS */}
+          {[
+            { k: 'trachea' as LungPin, x: 368, y: 118, n: '1', c: '#0284C7' },
+            { k: 'bronchi' as LungPin, x: 378, y: 214, n: '2', c: '#1D476E' },
+            { k: 'lungs' as LungPin, x: 224, y: 278, n: '3', c: '#E11D48' },
+            { k: 'alveoli' as LungPin, x: 777, y: 168, n: '4', c: '#15803D' },
+            { k: 'diaphragm' as LungPin, x: 168, y: 428, n: '5', c: '#DC2626' },
+          ].map((p) => (
+            <g key={p.k} onClick={() => setPin(p.k)} className="cursor-pointer">
+              <circle cx={p.x} cy={p.y} r="20" fill="#FFFFFF" fillOpacity="0.45" />
+              <circle cx={p.x} cy={p.y} r="14" fill={pin === p.k ? '#EE7B24' : p.c} stroke="#FFFFFF" strokeWidth="3" />
+              <text x={p.x} y={p.y + 5} textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">{p.n}</text>
+            </g>
+          ))}
+
+          {/* Bottom Summary Ribbon */}
+          <rect x="24" y="512" width="952" height="38" rx="19" fill="#1F2933" fillOpacity="0.93" />
+          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
+            {lang === 'id'
+              ? '🫁 Jalur Napas: Hidung → Trakea → Bronkus → Bronkiolus → Alveolus (O₂ Masuk Darah, CO₂ Keluar!)'
+              : '🫁 Air Pathway: Nose → Trachea → Bronchi → Bronchioles → Alveoli (O₂ Enters Blood, CO₂ Exits!)'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['trachea', 'bronchi', 'lungs', 'alveoli', 'diaphragm'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 27. CHAPTER 9 — 3D CUTAWAY DIGESTIVE SYSTEM & SMALL INTESTINE VILLI ZOOM
+// =========================================================================
+const BodyDigestiveCutaway3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type DigPin = 'mouth' | 'esophagus' | 'stomach' | 'liver' | 'small' | 'large';
+  const [pin, setPin] = useState<DigPin>('small');
+
+  const PINS: Record<
+    DigPin,
+    { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }
+  > = {
+    mouth: {
+      emoji: '🦷',
+      title: { en: '1. Mouth (Mechanical + Saliva Amylase)', id: '1. Mulut (Gigi Mekanis + Enzim Ptialin)' },
+      desc: {
+        en: 'Teeth chop food mechanically while salivary glands release Amylase (Ptialin) enzyme that starts breaking starchy rice into sweet simple sugars!',
+        id: 'Gigi mengunyah makanan secara mekanis sementara air liur mengeluarkan enzim Ptialin (Amilase) yang mulai mengubah pati jadi gula sederhana!',
+      },
+    },
+    esophagus: {
+      emoji: '🌊',
+      title: { en: '2. Esophagus (Peristalsis Waves)', id: '2. Kerongkongan (Gerak Peristaltik)' },
+      desc: {
+        en: 'Muscular food pipe ~25 cm long using automatic smooth-muscle wave squeezes (Peristalsis) to push swallowed food cleanly down into your stomach!',
+        id: 'Saluran otot ~25 cm yang mendorong makanan turun menuju lambung memakai gerakan meremas otomatis (Gerak Peristaltik)!',
+      },
+    },
+    stomach: {
+      emoji: '🧪',
+      title: { en: '3. Stomach (Acid HCl + Pepsin Churner)', id: '3. Lambung (Asam HCl + Enzim Pepsin)' },
+      desc: {
+        en: 'J-shaped muscular sac producing strong Hydrochloric Acid (HCl) to kill swallowed germs plus Pepsin enzyme to break down proteins into nutrient soup!',
+        id: 'Kantung otot berbentuk J yang menghasilkan Asam Klorida (HCl) pembunuh kuman serta enzim Pepsin pemecah protein menjadi bubur makanan!',
+      },
+    },
+    liver: {
+      emoji: '🟢',
+      title: { en: '4. Liver, Gallbladder & Pancreas Helpers', id: '4. Hati, Empedu & Pankreas (Kelenjar Pembantu)' },
+      desc: {
+        en: 'The Liver produces green Bile (emulsifies fats into tiny droplets) and the Pancreas sends powerful enzymes into the Small Intestine to finish chemical digestion!',
+        id: 'Hati menghasilkan cairan Empedu (memecah lemak) dan Pankreas mengirim enzim pencerna menuju Usus Halus agar makanan siap diserap!',
+      },
+    },
+    small: {
+      emoji: '🧬',
+      title: { en: '5. Small Intestine (~6m) & Microscopic Villi', id: '5. Usus Halus (~6m) & Jonjot Vili Penyerap' },
+      desc: {
+        en: 'Star nutrient absorber! Millions of finger-like VILLI line its inner walls, absorbing >90% of glucose, amino acids, fats, and vitamins straight into your blood!',
+        id: 'Bintang penyerap gizi! Jutaan jonjot VILI melapisi dinding dalamnya untuk menyerap >90% glukosa, asam amino, lemak, dan vitamin ke pembuluh darah!',
+      },
+    },
+    large: {
+      emoji: '💧',
+      title: { en: '6. Large Intestine (Water Reabsorption)', id: '6. Usus Besar (Penyerapan Air & Sisa)' },
+      desc: {
+        en: 'Reabsorbs leftover water & minerals back into your body while helpful gut bacteria produce Vitamin K — leaving solid waste to exit cleanly via Anus!',
+        id: 'Menyerap kembali sisa air & mineral sambil dibantu bakteri baik penghasil Vitamin K sebelum ampas padat dikeluarkan lewat Anus!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#9A3412]">
+          🍎 <Bi inline lang={lang} text={{ en: '3D Cutaway Digestive System & Villi Zoom — Tap Pins 1–6!', id: 'Potongan 3D Sistem Pencernaan & Zoom Vili — Ketuk Pin 1–6!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0DB] text-[#9A3412] border border-[#EA580C]/40">
+          Merdeka Kls 5 Bab 5 • Cambridge 5Bs
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#FFFDF7] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <defs>
+            <linearGradient id="digBg3d" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFF7ED" />
+              <stop offset="55%" stopColor="#FFFDF7" />
+              <stop offset="100%" stopColor="#FEF2F2" />
+            </linearGradient>
+            <linearGradient id="stomachAcid3d" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#FDE047" />
+              <stop offset="100%" stopColor="#F59E0B" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="1000" height="562" fill="url(#digBg3d)" />
+
+          {/* Top Title Pill */}
+          <rect x="190" y="10" width="620" height="36" rx="18" fill="#FFFDF7" stroke="#EA580C" strokeWidth="2.8" />
+          <text x="500" y="34" textAnchor="middle" fill="#9A3412" fontSize="15.5" fontWeight="900">
+            {lang === 'id' ? '🍎 POTONGAN 3D SALURAN PENCERNAAN & VILI USUS HALUS' : '🍎 3D CUTAWAY DIGESTIVE TRACT & SMALL INTESTINE VILLI'}
+          </text>
+
+          {/* LEFT/CENTER: CLEAN ANATOMICAL TORSO + 6 DIGESTIVE ORGANS (x=96..536) */}
+          <g>
+            {/* Friendly Stylized Upper-Body Silhouette Frame */}
+            <rect x="108" y="64" width="424" height="424" rx="28" fill="#FFFFFF" fillOpacity="0.72" stroke="#FED7AA" strokeWidth="2.5" />
+            {/* Head + Neck + Torso Soft Contour */}
+            <circle cx="320" cy="100" r="32" fill="#FFEDD5" stroke="#FB923C" strokeWidth="2" />
+            <path d="M214,174 C214,146 254,136 320,136 C386,136 426,146 426,174 L426,466 C426,474 418,480 408,480 L232,480 C222,480 214,474 214,466 Z" fill="#FFEDD5" fillOpacity="0.58" stroke="#FB923C" strokeWidth="2" />
+
+            {/* 1. Mouth */}
+            <ellipse cx="320" cy="108" rx="20" ry="10" fill="#FB7185" stroke="#9F1239" strokeWidth="2" />
+            {/* 2. Muscular Esophagus */}
+            <rect x="311" y="116" width="18" height="92" rx="8" fill="#FCA5A5" stroke="#B91C1C" strokeWidth="2.5" />
+            <line x1="320" y1="122" x2="320" y2="202" stroke="#FACC15" strokeWidth="4.5" strokeDasharray="7 6" className="animate-dash-flow" />
+
+            {/* 4. Liver (Top-Left Abdomen) + Green Gallbladder */}
+            <path d="M236,214 C236,188 292,182 322,202 C314,228 282,248 242,250 C234,242 234,226 236,214 Z" fill="#991B1B" stroke="#450A0A" strokeWidth="2.5" />
+            <ellipse cx="288" cy="242" rx="14" ry="8" fill="#16A34A" stroke="#14532D" strokeWidth="2" />
+
+            {/* 3. J-Shaped 3D Cutaway Stomach with Golden HCl Acid Pool! */}
+            <path
+              d="M322,204 C354,196 404,218 400,262 C396,294 348,304 322,286 C306,274 310,236 322,204 Z"
+              fill="#FB923C"
+              stroke="#9A3412"
+              strokeWidth="3"
+            />
+            {/* Cutaway Acid Pool Inside Stomach */}
+            <path d="M328,256 Q358,246 390,258 C388,284 352,292 328,278 Z" fill="url(#stomachAcid3d)" opacity="0.92" />
+            <circle cx="348" cy="268" r="3.5" fill="#FFFFFF" opacity="0.85" />
+            <circle cx="366" cy="274" r="4.5" fill="#FFFFFF" opacity="0.85" />
+
+            {/* 6. Large Intestine Frame (Outer Colon Loop) */}
+            <path
+              d="M250,428 L250,318 C250,302 264,296 280,296 L360,296 C378,296 390,304 390,320 L390,418 C390,432 374,438 354,438 L320,438 L320,468"
+              fill="none"
+              stroke="#C2410C"
+              strokeWidth="26"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M250,428 L250,318 C250,302 264,296 280,296 L360,296 C378,296 390,304 390,320 L390,418 C390,432 374,438 354,438 L320,438 L320,468"
+              fill="none"
+              stroke="#FDBA74"
+              strokeWidth="12"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.4"
+            />
+
+            {/* 5. Coiled 6m Small Intestine Inside Colon */}
+            <path
+              d="M282,324 C320,318 358,324 358,338 C358,352 282,352 282,366 C282,380 358,380 358,394 C358,408 286,408 294,418"
+              fill="none"
+              stroke="#F472B6"
+              strokeWidth="20"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M282,324 C320,318 358,324 358,338 C358,352 282,352 282,366 C282,380 358,380 358,394 C358,408 286,408 294,418"
+              fill="none"
+              stroke="#FEF08A"
+              strokeWidth="4"
+              strokeDasharray="8 7"
+              className="animate-dash-flow"
+            />
+          </g>
+
+          {/* ZOOM BEAM FROM SMALL INTESTINE -> RIGHT VILLI WINDOW */}
+          <polygon points="366,368 586,144 586,442" fill="#F472B6" fillOpacity="0.14" stroke="#EC4899" strokeWidth="1.5" strokeDasharray="6 5" />
+
+          {/* RIGHT SIDE: MAGNIFIED 3D VILLI NUTRIENT ABSORPTION WINDOW */}
+          <g>
+            <rect x="586" y="64" width="382" height="424" rx="28" fill="#1E1B4B" stroke="#F472B6" strokeWidth="3.5" />
+            <rect x="608" y="80" width="338" height="32" rx="16" fill="#312E81" stroke="#F472B6" strokeWidth="1.8" />
+            <text x="777" y="101" textAnchor="middle" fill="#FBCFE8" fontSize="13.5" fontWeight="900">
+              🔬 {lang === 'id' ? 'ZOOM VILI USUS HALUS (SERAP SARI)' : 'ZOOM: SMALL INTESTINE VILLI'}
+            </text>
+
+            {/* Digested Nutrient Soup Above Villi */}
+            <rect x="608" y="128" width="338" height="62" rx="14" fill="#FEF3C7" fillOpacity="0.14" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="6 4" />
+            <text x="777" y="152" textAnchor="middle" fill="#FEF08A" fontSize="11.8" fontWeight="900">
+              ✨ {lang === 'id' ? 'Sari Makanan: Glukosa, Protein & Vitamin' : 'Nutrients: Glucose, Amino Acids & Vitamins'}
+            </text>
+            {[648, 706, 764, 824, 886].map((nx, idx) => (
+              <circle key={idx} cx={nx} cy={174} r="6.5" fill={idx % 2 === 0 ? '#4ADE80' : '#FACC15'} />
+            ))}
+
+            {/* 3 Sculpted Finger-Like Villi Projections With Inner Red Capillaries! */}
+            {[676, 777, 878].map((vx, i) => (
+              <g key={i}>
+                {/* Outer Villus Tissue Finger */}
+                <path
+                  d={`M${vx - 44},382 L${vx - 34},238 C${vx - 34},204 ${vx + 34},204 ${vx + 34},238 L${vx + 44},382 Z`}
+                  fill="#F472B6"
+                  stroke="#FBCFE8"
+                  strokeWidth="3"
+                />
+                {/* Inner Scarlet Blood Capillary Loop */}
+                <path
+                  d={`M${vx - 14},386 L${vx - 12},248 C${vx - 12},228 ${vx + 12},228 ${vx + 12},248 L${vx + 14},386`}
+                  fill="none"
+                  stroke="#DC2626"
+                  strokeWidth="9"
+                  strokeLinecap="round"
+                />
+                {/* Nutrient Absorption Arrow Crossing Into Capillary */}
+                <line x1={vx} y1="186" x2={vx} y2="232" stroke="#4ADE80" strokeWidth="4" strokeDasharray="5 4" className="animate-dash-flow" />
+                <polygon points={`${vx},238 ${vx - 7},226 ${vx + 7},226`} fill="#4ADE80" />
+              </g>
+            ))}
+
+            {/* Main Bloodstream Carrying Nutrients Out to Body Cells */}
+            <rect x="608" y="382" width="338" height="48" rx="14" fill="#DC2626" stroke="#FCA5A5" strokeWidth="2.5" />
+            <text x="777" y="405" textAnchor="middle" fill="#FFFFFF" fontSize="12.8" fontWeight="900">
+              ❤️ {lang === 'id' ? 'Nutrisi Masuk Darah → Seluruh Tubuh!' : 'Nutrients Enter Blood → Whole Body!'}
+            </text>
+            <line x1="636" y1="420" x2="918" y2="420" stroke="#FEF08A" strokeWidth="3" strokeDasharray="10 8" opacity="0.85" className="animate-dash-flow" />
+            <text x="777" y="458" textAnchor="middle" fill="#E0E7FF" fontSize="11.8" fontWeight="700">
+              {lang === 'id' ? 'Jutaan jonjot vili memperluas permukaan serap hingga >90%!' : 'Millions of finger-like villi absorb >90% of food nutrients!'}
+            </text>
+          </g>
+
+          {/* 6 INTERACTIVE NUMBERED PINS */}
+          {[
+            { k: 'mouth' as DigPin, x: 374, y: 104, n: '1', c: '#E11D48' },
+            { k: 'esophagus' as DigPin, x: 368, y: 162, n: '2', c: '#D97706' },
+            { k: 'stomach' as DigPin, x: 422, y: 248, n: '3', c: '#EA580C' },
+            { k: 'liver' as DigPin, x: 222, y: 218, n: '4', c: '#15803D' },
+            { k: 'small' as DigPin, x: 320, y: 366, n: '5', c: '#DB2777' },
+            { k: 'large' as DigPin, x: 224, y: 382, n: '6', c: '#9A3412' },
+          ].map((p) => (
+            <g key={p.k} onClick={() => setPin(p.k)} className="cursor-pointer">
+              <circle cx={p.x} cy={p.y} r="20" fill="#FFFFFF" fillOpacity="0.45" />
+              <circle cx={p.x} cy={p.y} r="14" fill={pin === p.k ? '#EE7B24' : p.c} stroke="#FFFFFF" strokeWidth="3" />
+              <text x={p.x} y={p.y + 5} textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">{p.n}</text>
+            </g>
+          ))}
+
+          {/* Bottom Summary Ribbon */}
+          <rect x="24" y="512" width="952" height="38" rx="19" fill="#1F2933" fillOpacity="0.93" />
+          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
+            {lang === 'id'
+              ? '🍎 Perjalanan Makanan: Mulut → Kerongkongan → Lambung (HCl) → Usus Halus (Vili Serap Sari!) → Usus Besar (Serap Air)'
+              : '🍎 Food Journey: Mouth → Esophagus → Stomach (HCl) → Small Intestine (Villi Absorb Nutrients!) → Large Intestine'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['mouth', 'esophagus', 'stomach', 'liver', 'small', 'large'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 28. CHAPTER 9 — 3D CUTAWAY 4-CHAMBER HEART & DOUBLE CIRCULATION EXPLORER
+// =========================================================================
+const BodyHeartCutaway3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type HeartPin = 'ra' | 'rv' | 'la' | 'lv' | 'aorta' | 'valves';
+  const [pin, setPin] = useState<HeartPin>('lv');
+
+  const PINS: Record<
+    HeartPin,
+    { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }
+  > = {
+    ra: {
+      emoji: '🔵',
+      title: { en: '1. Right Atrium (Serambi Kanan)', id: '1. Serambi Kanan (Right Atrium)' },
+      desc: {
+        en: 'Upper-right receiving chamber! Collects returning oxygen-poor blood from your entire body via the Vena Cava and passes it down to the Right Ventricle.',
+        id: 'Ruang penerima kanan atas! Menerima darah miskin oksigen dari seluruh tubuh lewat Vena Kava lalu meneruskannya ke Bilik Kanan.',
+      },
+    },
+    rv: {
+      emoji: '🫁',
+      title: { en: '2. Right Ventricle → Lungs (Small Loop)', id: '2. Bilik Kanan → Paru-Paru (Peredaran Kecil)' },
+      desc: {
+        en: 'Pumps oxygen-poor blood UP through the Pulmonary Artery straight to your LUNGS to drop off CO₂ and pick up fresh Oxygen!',
+        id: 'Memompa darah miskin oksigen lewat Arteri Pulmonalis menuju PARU-PARU untuk membuang CO₂ dan mengambil Oksigen segar!',
+      },
+    },
+    la: {
+      emoji: '🔴',
+      title: { en: '3. Left Atrium ← From Lungs', id: '3. Serambi Kiri ← Dari Paru-Paru' },
+      desc: {
+        en: 'Receives bright oxygen-RICH blood returning from the lungs via Pulmonary Veins and guides it down into the mighty Left Ventricle!',
+        id: 'Menerima darah segar KAYA OKSIGEN dari paru-paru lewat Vena Pulmonalis lalu mengalirkan ke Bilik Kiri!',
+      },
+    },
+    lv: {
+      emoji: '💪',
+      title: { en: '4. Left Ventricle (Thickest Muscle Wall!)', id: '4. Bilik Kiri (Dinding Otot Paling Tebal!)' },
+      desc: {
+        en: 'Powerhouse of the heart! Has the thickest muscular wall because it pumps oxygen-rich blood through the Aorta all the way from your brain to your toes!',
+        id: 'Ruang pemompa terkuat! Berdinding otot paling tebal karena memompa darah kaya oksigen lewat Aorta dari otak hingga ujung kaki!',
+      },
+    },
+    aorta: {
+      emoji: '🚀',
+      title: { en: '5. Aorta Artery → Entire Body (Large Loop)', id: '5. Arteri Aorta → Seluruh Tubuh (Peredaran Besar)' },
+      desc: {
+        en: 'Largest high-pressure artery in your body! Arches gracefully over the heart, branching out to deliver Oxygen and digested nutrients to every organ and muscle!',
+        id: 'Pembuluh nadi terbesar di tubuh! Melengkung di atas jantung dan bercabang mengantar Oksigen serta sari makanan ke seluruh organ dan otot!',
+      },
+    },
+    valves: {
+      emoji: '🚪',
+      title: { en: '6. One-Way Heart Valves (“LUB-DUB!”)', id: '6. Katup Jantung Satu Arah (Bunyi “LUB-DUB!”)' },
+      desc: {
+        en: 'Four delicate one-way trapdoors keep blood flowing strictly forward — never backward! Their rhythmic snap shut creates the “LUB-DUB” sound doctors hear with a stethoscope!',
+        id: 'Empat katup satu arah menjaga darah tak pernah berbalik! Suara katup menutup bergantian menciptakan detak “LUB-DUB” di stetoskop dokter!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#991B1B]">
+          🫀 <Bi inline lang={lang} text={{ en: '3D Cutaway 4-Chamber Heart & Double Loop — Tap Pins 1–6!', id: 'Potongan 3D Jantung 4 Ruang & Peredaran Ganda — Ketuk Pin 1–6!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#FEE2E2] text-[#991B1B] border border-[#C53030]/40">
+          Cambridge 6Bs.01 • Merdeka Kls 5–6
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#0F172A] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <defs>
+            <radialGradient id="heartBg" cx="50%" cy="48%" r="65%">
+              <stop offset="0%" stopColor="#1E293B" />
+              <stop offset="100%" stopColor="#090F1D" />
+            </radialGradient>
+            <linearGradient id="heartWall" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#EF4444" />
+              <stop offset="55%" stopColor="#B91C1C" />
+              <stop offset="100%" stopColor="#7F1D1D" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="1000" height="562" fill="url(#heartBg)" />
+
+          {/* Top Title Pill */}
+          <rect x="180" y="10" width="640" height="36" rx="18" fill="#FFFDF7" stroke="#EF4444" strokeWidth="2.8" />
+          <text x="500" y="34" textAnchor="middle" fill="#991B1B" fontSize="15.5" fontWeight="900">
+            {lang === 'id' ? '🫀 POTONGAN 3D JANTUNG 4 RUANG & PEREDARAN DARAH GANDA' : '🫀 3D CUTAWAY 4-CHAMBER HEART & DOUBLE CIRCULATION'}
+          </text>
+
+          {/* LEFT DESTINATION BOX: LUNGS (PULMONARY LOOP) */}
+          <g>
+            <rect x="34" y="168" width="212" height="122" rx="22" fill="#1E3A5F" stroke="#38BDF8" strokeWidth="3" />
+            <text x="140" y="206" textAnchor="middle" fontSize="34">🫁</text>
+            <text x="140" y="238" textAnchor="middle" fill="#FFFFFF" fontSize="15" fontWeight="900">
+              {lang === 'id' ? 'PARU-PARU (Lungs)' : 'LUNGS (Pulmonary)'}
+            </text>
+            <text x="140" y="262" textAnchor="middle" fill="#7DD3FC" fontSize="12" fontWeight="800">
+              {lang === 'id' ? 'Buang CO₂ → Ambil O₂!' : 'Drop CO₂ → Load O₂!'}
+            </text>
+          </g>
+
+          {/* RIGHT DESTINATION BOX: WHOLE BODY CELLS (SYSTEMIC LOOP) */}
+          <g>
+            <rect x="754" y="168" width="212" height="122" rx="22" fill="#3B1D2A" stroke="#F87171" strokeWidth="3" />
+            <text x="860" y="206" textAnchor="middle" fontSize="34">🏃</text>
+            <text x="860" y="238" textAnchor="middle" fill="#FFFFFF" fontSize="15" fontWeight="900">
+              {lang === 'id' ? 'SELURUH TUBUH' : 'ENTIRE BODY'}
+            </text>
+            <text x="860" y="262" textAnchor="middle" fill="#FCA5A5" fontSize="12" fontWeight="800">
+              {lang === 'id' ? 'Antar O₂ & Nutrisi!' : 'Deliver O₂ & Fuel!'}
+            </text>
+          </g>
+
+          {/* DOUBLE-LOOP CIRCULATION HIGHWAYS */}
+          {/* 1. Pulmonary Artery (Blue: Right Ventricle -> Lungs) */}
+          <path d="M446,204 C446,102 254,94 140,164" fill="none" stroke="#3B82F6" strokeWidth="14" strokeLinecap="round" />
+          <path d="M446,204 C446,102 254,94 140,164" fill="none" stroke="#BAE6FD" strokeWidth="4" strokeDasharray="10 8" className="animate-dash-flow" />
+
+          {/* 2. Pulmonary Vein (Red: Lungs -> Left Atrium) */}
+          <path d="M140,294 C140,428 296,470 554,470 C650,470 676,348 614,244" fill="none" stroke="#EF4444" strokeWidth="12" strokeLinecap="round" opacity="0.88" />
+          <path d="M140,294 C140,428 296,470 554,470 C650,470 676,348 614,244" fill="none" stroke="#FEF08A" strokeWidth="3.5" strokeDasharray="10 8" className="animate-dash-flow" />
+
+          {/* 3. Aorta (Bold Scarlet: Left Ventricle -> Whole Body) */}
+          <path d="M542,208 C542,96 742,90 860,164" fill="none" stroke="#DC2626" strokeWidth="16" strokeLinecap="round" />
+          <path d="M542,208 C542,96 742,90 860,164" fill="none" stroke="#FEF08A" strokeWidth="4.5" strokeDasharray="10 8" className="animate-dash-flow" />
+
+          {/* 4. Vena Cava (Blue: Whole Body -> Right Atrium) */}
+          <path d="M860,294 C860,442 700,486 432,486 C332,486 306,336 382,238" fill="none" stroke="#2563EB" strokeWidth="12" strokeLinecap="round" opacity="0.88" />
+          <path d="M860,294 C860,442 700,486 432,486 C332,486 306,336 382,238" fill="none" stroke="#BAE6FD" strokeWidth="3.5" strokeDasharray="10 8" className="animate-dash-flow" />
+
+          {/* ========================================================== */}
+          {/* CENTRAL SCULPTED 3D CUTAWAY 4-CHAMBER HUMAN HEART */}
+          {/* ========================================================== */}
+          <g>
+            {/* Outer Muscular Heart Silhouette (Thicker Left Ventricle Wall!) */}
+            <path
+              d="M500,174 C434,154 358,196 364,284 C370,362 436,426 502,442 C572,426 640,362 638,278 C636,192 566,154 500,174 Z"
+              fill="url(#heartWall)"
+              stroke="#FCA5A5"
+              strokeWidth="4"
+            />
+
+            {/* RIGHT ATRIUM (Viewer Left-Top — Blue O₂-Poor) */}
+            <rect x="382" y="198" width="104" height="74" rx="22" fill="#1D4ED8" stroke="#93C5FD" strokeWidth="2.8" />
+            <text x="434" y="230" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="900">
+              {lang === 'id' ? 'Serambi' : 'Right'}
+            </text>
+            <text x="434" y="248" textAnchor="middle" fill="#DBEAFE" fontSize="12.5" fontWeight="900">
+              {lang === 'id' ? 'Kanan' : 'Atrium'}
+            </text>
+
+            {/* RIGHT VENTRICLE (Viewer Left-Bottom — Blue O₂-Poor) */}
+            <path d="M388,292 L486,292 L486,408 C432,398 394,354 388,292 Z" fill="#1E40AF" stroke="#93C5FD" strokeWidth="2.8" />
+            <text x="442" y="336" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="900">
+              {lang === 'id' ? 'Bilik' : 'Right'}
+            </text>
+            <text x="442" y="354" textAnchor="middle" fill="#DBEAFE" fontSize="12.5" fontWeight="900">
+              {lang === 'id' ? 'Kanan' : 'Ventricle'}
+            </text>
+
+            {/* LEFT ATRIUM (Viewer Right-Top — Crimson O₂-Rich) */}
+            <rect x="514" y="198" width="104" height="74" rx="22" fill="#DC2626" stroke="#FCA5A5" strokeWidth="2.8" />
+            <text x="566" y="230" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="900">
+              {lang === 'id' ? 'Serambi' : 'Left'}
+            </text>
+            <text x="566" y="248" textAnchor="middle" fill="#FEE2E2" fontSize="12.5" fontWeight="900">
+              {lang === 'id' ? 'Kiri' : 'Atrium'}
+            </text>
+
+            {/* LEFT VENTRICLE (Viewer Right-Bottom — Crimson O₂-Rich + Extra Thick Wall!) */}
+            <path d="M514,292 L610,292 C604,354 566,398 514,408 Z" fill="#991B1B" stroke="#FCA5A5" strokeWidth="4.5" />
+            <text x="558" y="336" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="900">
+              {lang === 'id' ? 'Bilik' : 'Left'}
+            </text>
+            <text x="558" y="354" textAnchor="middle" fill="#FEE2E2" fontSize="12.5" fontWeight="900">
+              {lang === 'id' ? 'Kiri' : 'Ventricle'}
+            </text>
+
+            {/* Central Muscular SEPTUM Wall */}
+            <rect x="491" y="204" width="18" height="214" rx="9" fill="#7F1D1D" stroke="#FCA5A5" strokeWidth="2" />
+
+            {/* Glowing Golden ONE-WAY VALVES Between Atria & Ventricles */}
+            <line x1="412" y1="282" x2="462" y2="282" stroke="#FACC15" strokeWidth="6" strokeLinecap="round" />
+            <line x1="538" y1="282" x2="588" y2="282" stroke="#FACC15" strokeWidth="6" strokeLinecap="round" />
+          </g>
+
+          {/* Clean Color Key Tags Top-Left & Top-Right */}
+          <rect x="40" y="64" width="234" height="32" rx="16" fill="#1E3A8A" stroke="#60A5FA" strokeWidth="2" />
+          <text x="157" y="85" textAnchor="middle" fill="#DBEAFE" fontSize="12.5" fontWeight="900">
+            🔵 {lang === 'id' ? 'Darah Miskin O₂ (Kaya CO₂)' : 'O₂-Poor Blood (Blue Code)'}
+          </text>
+          <rect x="726" y="64" width="234" height="32" rx="16" fill="#7F1D1D" stroke="#F87171" strokeWidth="2" />
+          <text x="843" y="85" textAnchor="middle" fill="#FEE2E2" fontSize="12.5" fontWeight="900">
+            🔴 {lang === 'id' ? 'Darah Kaya O₂ (Segar!)' : 'O₂-Rich Blood (Red Code)'}
+          </text>
+
+          {/* 6 INTERACTIVE NUMBERED PINS */}
+          {[
+            { k: 'ra' as HeartPin, x: 374, y: 212, n: '1', c: '#2563EB' },
+            { k: 'rv' as HeartPin, x: 382, y: 368, n: '2', c: '#0284C7' },
+            { k: 'la' as HeartPin, x: 626, y: 212, n: '3', c: '#DC2626' },
+            { k: 'lv' as HeartPin, x: 618, y: 368, n: '4', c: '#991B1B' },
+            { k: 'aorta' as HeartPin, x: 654, y: 112, n: '5', c: '#EA580C' },
+            { k: 'valves' as HeartPin, x: 500, y: 282, n: '6', c: '#D97706' },
+          ].map((p) => (
+            <g key={p.k} onClick={() => setPin(p.k)} className="cursor-pointer">
+              <circle cx={p.x} cy={p.y} r="20" fill="#FFFFFF" fillOpacity="0.4" />
+              <circle cx={p.x} cy={p.y} r="14" fill={pin === p.k ? '#EE7B24' : p.c} stroke="#FFFFFF" strokeWidth="3" />
+              <text x={p.x} y={p.y + 5} textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">{p.n}</text>
+            </g>
+          ))}
+
+          {/* Bottom Summary Ribbon */}
+          <rect x="24" y="512" width="952" height="38" rx="19" fill="#0F172A" fillOpacity="0.95" stroke="#F87171" strokeWidth="1.8" />
+          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="13.2" fontWeight="800">
+            {lang === 'id'
+              ? '🫀 Peredaran Ganda: Kecil (Bilik Kanan → Paru-Paru → Serambi Kiri) • Besar (Bilik Kiri → Aorta → Tubuh → Serambi Kanan)'
+              : '🫀 Double Loop: Pulmonary (Right Ventricle → Lungs → Left Atrium) • Systemic (Left Ventricle → Aorta → Body → Right Atrium)'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['ra', 'rv', 'la', 'lv', 'aorta', 'valves'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
   switch (diagramId) {
     case 'plant-organs-types':
@@ -5059,6 +5897,12 @@ export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
       return <Mag3Ways3DDiagram lang={lang} />;
     case 'mag-electromagnet-3d':
       return <MagElectromagnet3DDiagram lang={lang} />;
+    case 'body-lungs-cutaway-3d':
+      return <BodyLungsCutaway3DDiagram lang={lang} />;
+    case 'body-digestive-cutaway-3d':
+      return <BodyDigestiveCutaway3DDiagram lang={lang} />;
+    case 'body-heart-cutaway-3d':
+      return <BodyHeartCutaway3DDiagram lang={lang} />;
     default:
       return null;
   }
