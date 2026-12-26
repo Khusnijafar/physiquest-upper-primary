@@ -2975,6 +2975,501 @@ const LightEyeCutaway3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
   );
 };
 
+// =========================================================================
+// 17. CHAPTER 6 — INTERACTIVE 3D OSCILLOSCOPE: PITCH (HZ) VS VOLUME (DB)
+// =========================================================================
+const SoundPitchVolume3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type WaveCompare = 'pitch' | 'volume';
+  const [mode, setMode] = useState<WaveCompare>('pitch');
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          〰️ <Bi inline lang={lang} text={{ en: '3D Wave Explorer: Never Confuse Pitch vs. Volume!', id: 'Penjelajah Gelombang 3D: Bedakan Tinggi Nada vs. Volume!' }} />
+        </span>
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => setMode('pitch')}
+            className={`px-3 py-1.5 min-h-[36px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+              mode === 'pitch' ? 'bg-[#EE7B24] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-white hover:bg-[#FFF0DB]'
+            }`}
+          >
+            🎵 {lang === 'id' ? '1. Tinggi Nada (Frekuensi)' : '1. High vs. Low Pitch'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('volume')}
+            className={`px-3 py-1.5 min-h-[36px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+              mode === 'volume' ? 'bg-[#224E7A] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-white hover:bg-[#E3F1FA]'
+            }`}
+          >
+            🔊 {lang === 'id' ? '2. Volume (Amplitudo)' : '2. Loud vs. Soft Volume'}
+          </button>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 780 260" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-gradient-to-b from-[#0E1E33] to-[#172C47] select-none">
+        {/* Center Divider */}
+        <line x1="390" y1="18" x2="390" y2="244" stroke="#475569" strokeWidth="2" strokeDasharray="6 6" />
+
+        {mode === 'pitch' ? (
+          <>
+            {/* LEFT: HIGH PITCH (Many tight waves, medium height) */}
+            <rect x="22" y="16" width="346" height="32" rx="16" fill="#EA580C" />
+            <text x="195" y="37" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="900">
+              🐦 {lang === 'id' ? 'NADA TINGGI (Frekuensi Tinggi)' : 'HIGH PITCH (High Frequency)'}
+            </text>
+            <line x1="32" y1="130" x2="358" y2="130" stroke="#64748B" strokeWidth="1.5" strokeDasharray="5 5" />
+            <path
+              d="M36,130 Q49,84 62,130 T88,130 T114,130 T140,130 T166,130 T192,130 T218,130 T244,130 T270,130 T296,130 T322,130 T348,130"
+              fill="none"
+              stroke="#FDE047"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+            <text x="195" y="210" textAnchor="middle" fill="#FEF08A" fontSize="12.5" fontWeight="800">
+              {lang === 'id' ? 'Gelombang RAPAT • Getaran Cepat (Hz Tinggi)' : 'Waves PACKED TIGHT • Fast Vibrations (High Hz)'}
+            </text>
+            <text x="195" y="232" textAnchor="middle" fill="#CBD5E1" fontSize="11.5" fontWeight="700">
+              {lang === 'id' ? 'Contoh: Peluit, Burung, Angklung Pendek' : 'Ex: Whistle, Bird Chirp, Short Bamboo Tube'}
+            </text>
+
+            {/* RIGHT: LOW PITCH (Few wide waves, SAME medium height!) */}
+            <rect x="412" y="16" width="346" height="32" rx="16" fill="#0284C7" />
+            <text x="585" y="37" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="900">
+              🥁 {lang === 'id' ? 'NADA RENDAH (Frekuensi Rendah)' : 'LOW PITCH (Low Frequency)'}
+            </text>
+            <line x1="422" y1="130" x2="748" y2="130" stroke="#64748B" strokeWidth="1.5" strokeDasharray="5 5" />
+            <path
+              d="M426,130 Q466,84 506,130 T586,130 T666,130 T746,130"
+              fill="none"
+              stroke="#38BDF8"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+            <text x="585" y="210" textAnchor="middle" fill="#BAE6FD" fontSize="12.5" fontWeight="800">
+              {lang === 'id' ? 'Gelombang RENGGANG • Getaran Lambat (Hz Rendah)' : 'Waves SPREAD WIDE • Slow Vibrations (Low Hz)'}
+            </text>
+            <text x="585" y="232" textAnchor="middle" fill="#CBD5E1" fontSize="11.5" fontWeight="700">
+              {lang === 'id' ? 'Contoh: Bedug, Guntur, Angklung Panjang' : 'Ex: Bass Drum, Lion Roar, Long Bamboo Tube'}
+            </text>
+          </>
+        ) : (
+          <>
+            {/* LEFT: LOUD VOLUME (Tall Amplitude, SAME frequency!) */}
+            <rect x="22" y="16" width="346" height="32" rx="16" fill="#DC2626" />
+            <text x="195" y="37" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="900">
+              🔊 {lang === 'id' ? 'VOLUME KERAS (Amplitudo Besar)' : 'LOUD VOLUME (Large Amplitude)'}
+            </text>
+            <line x1="32" y1="130" x2="358" y2="130" stroke="#64748B" strokeWidth="1.5" strokeDasharray="5 5" />
+            <path
+              d="M36,130 Q62,54 88,130 T140,130 T192,130 T244,130 T296,130 T348,130"
+              fill="none"
+              stroke="#FB923C"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            <text x="195" y="212" textAnchor="middle" fill="#FED7AA" fontSize="12.5" fontWeight="800">
+              {lang === 'id' ? 'Puncak TINGGI • Energi Getaran Besar (dB Tinggi)' : 'TALL Wave Peaks • Big Vibration Energy (High dB)'}
+            </text>
+            <text x="195" y="234" textAnchor="middle" fill="#CBD5E1" fontSize="11.5" fontWeight="700">
+              {lang === 'id' ? 'Dipukul / Dipetik KUAT • Hati-hati ≥85 dB!' : 'Struck / Plucked HARD • Protect ears ≥85 dB!'}
+            </text>
+
+            {/* RIGHT: SOFT VOLUME (Short Amplitude, SAME frequency!) */}
+            <rect x="412" y="16" width="346" height="32" rx="16" fill="#15803D" />
+            <text x="585" y="37" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="900">
+              🤫 {lang === 'id' ? 'VOLUME PELAN (Amplitudo Kecil)' : 'SOFT VOLUME (Small Amplitude)'}
+            </text>
+            <line x1="422" y1="130" x2="748" y2="130" stroke="#64748B" strokeWidth="1.5" strokeDasharray="5 5" />
+            <path
+              d="M426,130 Q452,108 478,130 T530,130 T582,130 T634,130 T686,130 T738,130"
+              fill="none"
+              stroke="#4ADE80"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+            <text x="585" y="212" textAnchor="middle" fill="#BBF7D0" fontSize="12.5" fontWeight="800">
+              {lang === 'id' ? 'Puncak PENDEK • Getaran Lembut (dB Rendah)' : 'SHORT Wave Peaks • Gentle Vibrations (Low dB)'}
+            </text>
+            <text x="585" y="234" textAnchor="middle" fill="#CBD5E1" fontSize="11.5" fontWeight="700">
+              {lang === 'id' ? 'Contoh: Bisikan Lembut (~25 dB) • Aman!' : 'Ex: Quiet Whisper (~25 dB) • Gentle & Safe!'}
+            </text>
+          </>
+        )}
+      </svg>
+    </div>
+  );
+};
+
+// =========================================================================
+// 18. CHAPTER 6 — 3D CUTAWAY: ECHO CONCRETE ROOM VS. SOUNDPROOF STUDIO
+// =========================================================================
+const SoundEchoStudio3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type AcPin = 'hard' | 'bounce' | 'foam' | 'carpet';
+  const [pin, setPin] = useState<AcPin>('foam');
+
+  const PINS: Record<AcPin, { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }> = {
+    hard: {
+      emoji: '🧱',
+      title: { en: 'Hard Smooth Concrete & Tile', id: 'Dinding Beton & Keramik Keras Licin' },
+      desc: {
+        en: 'Hard, flat surfaces cannot soak up vibrations — they act like acoustic mirrors bouncing sound waves straight back across the room!',
+        id: 'Permukaan keras dan rata tidak dapat menyerap getaran — dinding beton memantulkan gelombang bunyi kembali seperti cermin bunyi!',
+      },
+    },
+    bounce: {
+      emoji: '📣',
+      title: { en: 'Bouncing Reflections (Gema & Gaung)', id: 'Pantulan Bunyi (Gema & Gaung)' },
+      desc: {
+        en: 'Reflected waves overlap the original speaker sound inside an empty hall (muddy Gaung!), or arrive clearly later off a far canyon cliff (Echo / Gema)!',
+        id: 'Gelombang pantul bertumpuk dengan suara asli di ruang kosong (Gaung!), atau terdengar jelas setelah bunyi asli di tebing jauh (Gema)!',
+      },
+    },
+    foam: {
+      emoji: '🧽',
+      title: { en: 'Pyramid Acoustic Foam & Velvet Curtains', id: 'Busa Akustik Piramida & Tirai Tebal' },
+      desc: {
+        en: 'Soft, bumpy porous foam and heavy curtains trap sound waves inside millions of tiny air pockets, converting sound energy into tiny harmless warmth!',
+        id: 'Busa berpori berbentuk piramida dan tirai kain tebal menjebak gelombang bunyi di pori-pori udara sehingga pantulan gaung hilang!',
+      },
+    },
+    carpet: {
+      emoji: '🎙️',
+      title: { en: 'Plush Wool Carpet & Crisp Studio Audio', id: 'Karpet Wol Empuk & Suara Studio Jernih' },
+      desc: {
+        en: 'Covering floor and walls with soft absorbers muffles excess bounce so studio microphones and movie cinemas deliver crisp, clean sound!',
+        id: 'Melapisi lantai dengan karpet empuk dan dinding dengan busa membuat mikrofon studio dan bioskop menghasilkan audio yang sangat jernih!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🎙️ <Bi inline lang={lang} text={{ en: '3D Cutaway Acoustic Lab: Sound Reflection vs. Muffling — Tap Pins 1–4!', id: 'Lab Akustik 3D: Pemantulan vs. Peredam Bunyi — Ketuk Pin 1–4!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1FA] text-[#1D476E] border border-[#224E7A]/40">
+          Cambridge 5Ps.04 • Merdeka Topik C
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#EEF2F6] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <image
+            href="/images/diagrams/ch6-echo-studio-3d.webp"
+            x="0"
+            y="0"
+            width="1000"
+            height="562"
+            preserveAspectRatio="xMidYMid slice"
+          />
+
+          {/* Top Bilingual Title Pills */}
+          <g onClick={() => setPin('hard')} className="cursor-pointer">
+            <rect x="24" y="12" width="448" height="40" rx="20" fill="#FFFDF7" fillOpacity="0.96" stroke="#DC2626" strokeWidth="3" />
+            <text x="248" y="38" textAnchor="middle" fill="#991B1B" fontSize="16.5" fontWeight="900">
+              {lang === 'id' ? '📣 RUANG KOSONG → GAUNG / GEMA!' : '📣 HARD EMPTY ROOM → ECHOES!'}
+            </text>
+          </g>
+
+          <g onClick={() => setPin('foam')} className="cursor-pointer">
+            <rect x="528" y="12" width="448" height="40" rx="20" fill="#FFFDF7" fillOpacity="0.96" stroke="#15803D" strokeWidth="3" />
+            <text x="752" y="38" textAnchor="middle" fill="#14532D" fontSize="16.5" fontWeight="900">
+              {lang === 'id' ? '🎙️ STUDIO BERBUSA → SUARA JERNIH!' : '🎙️ FOAM STUDIO → SOUND MUFFLED!'}
+            </text>
+          </g>
+
+          {/* LEFT OVERLAY: SOUND WAVES BOUNCING BACK OFF HARD CONCRETE WALL */}
+          <path d="M210,334 Q275,296 346,272" fill="none" stroke="#F59E0B" strokeWidth="4.5" strokeDasharray="8 6" className="animate-dash-flow" />
+          <path d="M346,272 Q290,322 222,366" fill="none" stroke="#EF4444" strokeWidth="4.5" strokeDasharray="8 6" className="animate-dash-flow" />
+          <polygon points="214,370 232,368 223,354" fill="#EF4444" />
+
+          {/* RIGHT OVERLAY: SOUND WAVES SMOOTHLY ABSORBED BY SOFT FOAM & CURTAINS */}
+          <path d="M680,334 Q725,308 764,288" fill="none" stroke="#38BDF8" strokeWidth="4.5" strokeDasharray="7 6" opacity="0.88" className="animate-dash-flow" />
+          <circle cx="772" cy="284" r="9" fill="#22C55E" fillOpacity="0.45" />
+
+          {/* 4 INTERACTIVE HOTSPOT PINS */}
+          <g onClick={() => setPin('hard')} className="cursor-pointer">
+            <circle cx="372" cy="240" r="23" fill="#EF4444" fillOpacity="0.38" />
+            <circle cx="372" cy="240" r="16" fill={pin === 'hard' ? '#EE7B24' : '#DC2626'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="372" y="246" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">1</text>
+          </g>
+
+          <g onClick={() => setPin('bounce')} className="cursor-pointer">
+            <circle cx="282" cy="316" r="23" fill="#F59E0B" fillOpacity="0.42" />
+            <circle cx="282" cy="316" r="16" fill={pin === 'bounce' ? '#EE7B24' : '#D97706'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="282" y="322" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">2</text>
+          </g>
+
+          <g onClick={() => setPin('foam')} className="cursor-pointer">
+            <circle cx="614" cy="232" r="23" fill="#22C55E" fillOpacity="0.42" />
+            <circle cx="614" cy="232" r="16" fill={pin === 'foam' ? '#EE7B24' : '#15803D'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="614" y="238" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">3</text>
+          </g>
+
+          <g onClick={() => setPin('carpet')} className="cursor-pointer">
+            <circle cx="748" cy="404" r="23" fill="#38BDF8" fillOpacity="0.42" />
+            <circle cx="748" cy="404" r="16" fill={pin === 'carpet' ? '#EE7B24' : '#1D476E'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="748" y="410" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">4</text>
+          </g>
+
+          {/* Clean Bottom Comparison Ribbons */}
+          <rect x="26" y="510" width="444" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="248" y="534" textAnchor="middle" fill="#FECACA" fontSize="14.5" fontWeight="800">
+            {lang === 'id' ? 'Dinding Beton Keras → Memantulkan Bunyi (Gaung!)' : 'Hard Concrete & Tile → Reflects Waves Back!'}
+          </text>
+
+          <rect x="530" y="510" width="444" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="752" y="534" textAnchor="middle" fill="#BBF7D0" fontSize="14.5" fontWeight="800">
+            {lang === 'id' ? 'Busa, Tirai & Karpet → Menyerap Bunyi (Peredam!)' : 'Foam, Curtains & Rug → Absorbs Excess Sound!'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['hard', 'bounce', 'foam', 'carpet'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 19. CHAPTER 6 — 3D CUTAWAY HUMAN EAR ANATOMY (6 INTERACTIVE CALLOUTS!)
+// =========================================================================
+const SoundEarCutaway3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type EarPart = 'pinna' | 'eardrum' | 'ossicles' | 'canals' | 'cochlea' | 'nerve';
+  const [part, setPart] = useState<EarPart>('pinna');
+
+  const PARTS: Record<EarPart, { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }> = {
+    pinna: {
+      emoji: '👂',
+      title: { en: '1. Outer Ear: Pinna & Ear Canal', id: '1. Telinga Luar: Daun & Saluran Telinga' },
+      desc: {
+        en: 'Your curved outer ear (Pinna) gathers sound waves from the air and funnels them down the Ear Canal toward the eardrum while earwax traps dust!',
+        id: 'Daun telinga menangkap gelombang bunyi dari udara lalu menyalurkannya melewati Saluran Telinga menuju gendang telinga (kotoran telinga menyaring debu)!',
+      },
+    },
+    eardrum: {
+      emoji: '🥁',
+      title: { en: '2. Eardrum (Gendang Telinga)', id: '2. Gendang Telinga (Membran Timpani)' },
+      desc: {
+        en: 'A delicate, stretched pearl-thin membrane that vibrates instantly whenever sound waves hit it — passing vibrations into the middle ear!',
+        id: 'Selaput tipis elastis yang langsung bergetar begitu gelombang bunyi menabraknya, lalu meneruskan getaran ke telinga tengah!',
+      },
+    },
+    ossicles: {
+      emoji: '🦴',
+      title: { en: '3. 3 Tiny Ossicle Bones (Martil, Landasan, Sanggurdi)', id: '3. 3 Tulang Pendengaran (Martil–Landasan–Sanggurdi)' },
+      desc: {
+        en: 'The 3 smallest bones in the entire human body amplify eardrum vibrations cleanly into the inner ear! Below sits the Eustachian tube equalizing air pressure!',
+        id: 'Tiga tulang terkecil di tubuh manusia ini memperkuat getaran menuju telinga dalam! Di bawahnya terdapat Saluran Eustachius penyeimbang tekanan udara!',
+      },
+    },
+    canals: {
+      emoji: '⚖️',
+      title: { en: '4. Semicircular Canals (Body Balance!)', id: '4. Saluran Setengah Lingkaran (Keseimbangan!)' },
+      desc: {
+        en: 'Three fluid-filled glass-like arches acting as your built-in gyroscope — sensing head motion so you stay balanced walking, running, or biking!',
+        id: 'Tiga saluran melengkung berisi cairan yang bekerja seperti kompas keseimbangan — menjaga tubuhmu tetap tegak saat berjalan atau bersepeda!',
+      },
+    },
+    cochlea: {
+      emoji: '🐚',
+      title: { en: '5. Cochlea (Rumah Siput)', id: '5. Koklea (Rumah Siput)' },
+      desc: {
+        en: 'Coiled like a turquoise snail shell and lined with microscopic hair cells that convert liquid vibrations into electrical nerve signals!',
+        id: 'Berbentuk spiral seperti rumah siput dan berisi ribuan sel rambut halus pengubah getaran menjadi sinyal listrik saraf!',
+      },
+    },
+    nerve: {
+      emoji: '🧠',
+      title: { en: '6. Auditory Nerve (Saraf Pendengaran)', id: '6. Saraf Pendengaran (Menuju Otak)' },
+      desc: {
+        en: 'High-speed nerve cables zip sound signals straight to your brain so you immediately understand speech, music, and safety alarms!',
+        id: 'Kabel saraf cepat menghantarkan impuls bunyi langsung ke otak agar kamu seketika mengenali suara, musik, dan peringatan bahaya!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          👂 <Bi inline lang={lang} text={{ en: '3D Cutaway Human Ear Model — Tap Parts #1–#6 to Inspect!', id: 'Model 3D Cutaway Telinga Manusia — Ketuk Bagian #1–#6!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1FA] text-[#1D476E] border border-[#224E7A]/40">
+          Merdeka IPAS Kls 5 Bab 1 Topik D
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#F7F6F2] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <image
+            href="/images/diagrams/ch6-ear-cutaway-3d.webp"
+            x="0"
+            y="0"
+            width="1000"
+            height="562"
+            preserveAspectRatio="xMidYMid slice"
+          />
+
+          {/* Top Title Pill */}
+          <rect x="285" y="6" width="430" height="34" rx="17" fill="#FFFDF7" fillOpacity="0.95" stroke="#1D476E" strokeWidth="2.6" />
+          <text x="500" y="29" textAnchor="middle" fill="#1D476E" fontSize="16" fontWeight="900">
+            {lang === 'id' ? '👂 POTONGAN 3D TELINGA MANUSIA' : '👂 3D CUTAWAY HUMAN EAR'}
+          </text>
+
+          {/* 1. PINNA & EAR CANAL (Left Margin) */}
+          <g onClick={() => setPart('pinna')} className="cursor-pointer">
+            <line x1="196" y1="108" x2="216" y2="178" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+            <line x1="196" y1="108" x2="216" y2="178" stroke="#EA580C" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="216" cy="178" r="13" fill={part === 'pinna' ? '#EE7B24' : '#EA580C'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="216" y="183" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">1</text>
+            <rect x="14" y="60" width="194" height="54" rx="14" fill={part === 'pinna' ? '#FFF0DB' : '#FFFDF7'} stroke={part === 'pinna' ? '#EE7B24' : '#EA580C'} strokeWidth="2.8" />
+            <text x="111" y="83" textAnchor="middle" fill="#9A3412" fontSize="14" fontWeight="900">
+              1. {lang === 'id' ? 'Daun & Saluran' : 'Pinna & Canal'}
+            </text>
+            <text x="111" y="103" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700">
+              {lang === 'id' ? 'Telinga Luar' : 'Outer Ear Funnel'}
+            </text>
+          </g>
+
+          {/* 2. EARDRUM (Bottom-Center-Left Margin) */}
+          <g onClick={() => setPart('eardrum')} className="cursor-pointer">
+            <line x1="464" y1="444" x2="504" y2="322" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+            <line x1="464" y1="444" x2="504" y2="322" stroke="#DC2626" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="504" cy="322" r="13" fill={part === 'eardrum' ? '#EE7B24' : '#DC2626'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="504" y="327" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">2</text>
+            <rect x="358" y="444" width="212" height="52" rx="14" fill={part === 'eardrum' ? '#FFF0DB' : '#FFFDF7'} stroke={part === 'eardrum' ? '#EE7B24' : '#DC2626'} strokeWidth="2.8" />
+            <text x="464" y="467" textAnchor="middle" fill="#991B1B" fontSize="14" fontWeight="900">
+              2. {lang === 'id' ? 'Gendang Telinga' : 'Eardrum'}
+            </text>
+            <text x="464" y="486" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700">
+              {lang === 'id' ? 'Bergetar saat bunyi masuk' : 'Vibrates with sound'}
+            </text>
+          </g>
+
+          {/* 3. 3 OSSICLE BONES (Top-Center Margin) */}
+          <g onClick={() => setPart('ossicles')} className="cursor-pointer">
+            <line x1="454" y1="108" x2="522" y2="232" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+            <line x1="454" y1="108" x2="522" y2="232" stroke="#B45309" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="522" cy="232" r="13" fill={part === 'ossicles' ? '#EE7B24' : '#B45309'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="522" y="237" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">3</text>
+            <rect x="348" y="54" width="212" height="54" rx="14" fill={part === 'ossicles' ? '#FFF0DB' : '#FFFDF7'} stroke={part === 'ossicles' ? '#EE7B24' : '#B45309'} strokeWidth="2.8" />
+            <text x="454" y="77" textAnchor="middle" fill="#78350F" fontSize="14" fontWeight="900">
+              3. {lang === 'id' ? '3 Tulang Telinga' : '3 Ossicle Bones'}
+            </text>
+            <text x="454" y="96" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700">
+              {lang === 'id' ? 'Martil, Landasan, Sanggurdi' : 'Amplifies vibrations'}
+            </text>
+          </g>
+
+          {/* 4. SEMICIRCULAR CANALS (Top-Right-Center Margin) */}
+          <g onClick={() => setPart('canals')} className="cursor-pointer">
+            <line x1="690" y1="108" x2="646" y2="152" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+            <line x1="690" y1="108" x2="646" y2="152" stroke="#0284C7" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="646" cy="152" r="13" fill={part === 'canals' ? '#EE7B24' : '#0284C7'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="646" y="157" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">4</text>
+            <rect x="578" y="54" width="224" height="54" rx="14" fill={part === 'canals' ? '#FFF0DB' : '#FFFDF7'} stroke={part === 'canals' ? '#EE7B24' : '#0284C7'} strokeWidth="2.8" />
+            <text x="690" y="77" textAnchor="middle" fill="#0C4A6E" fontSize="13.5" fontWeight="900">
+              4. {lang === 'id' ? 'Saluran ½ Lingkaran' : 'Semicircular Canals'}
+            </text>
+            <text x="690" y="96" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700">
+              {lang === 'id' ? 'Alat Keseimbangan Tubuh!' : 'Body Balance Sensor!'}
+            </text>
+          </g>
+
+          {/* 5. COCHLEA (Bottom-Right Margin) */}
+          <g onClick={() => setPart('cochlea')} className="cursor-pointer">
+            <line x1="838" y1="444" x2="732" y2="338" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+            <line x1="838" y1="444" x2="732" y2="338" stroke="#0D9488" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="732" cy="338" r="13" fill={part === 'cochlea' ? '#EE7B24' : '#0D9488'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="732" y="343" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">5</text>
+            <rect x="748" y="444" width="236" height="52" rx="14" fill={part === 'cochlea' ? '#FFF0DB' : '#FFFDF7'} stroke={part === 'cochlea' ? '#EE7B24' : '#0D9488'} strokeWidth="2.8" />
+            <text x="866" y="467" textAnchor="middle" fill="#115E59" fontSize="14" fontWeight="900">
+              5. {lang === 'id' ? 'Koklea (Rumah Siput)' : 'Cochlea (Spiral)'}
+            </text>
+            <text x="866" y="486" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700">
+              {lang === 'id' ? 'Ubah getaran jadi sinyal' : 'Vibrations → Signals'}
+            </text>
+          </g>
+
+          {/* 6. AUDITORY NERVE (Mid-Right Margin Above Nerves) */}
+          <g onClick={() => setPart('nerve')} className="cursor-pointer">
+            <line x1="872" y1="176" x2="818" y2="208" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+            <line x1="872" y1="176" x2="818" y2="208" stroke="#7C3AED" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="818" cy="208" r="13" fill={part === 'nerve' ? '#EE7B24' : '#7C3AED'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="818" y="213" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">6</text>
+            <rect x="814" y="120" width="172" height="56" rx="14" fill={part === 'nerve' ? '#FFF0DB' : '#FFFDF7'} stroke={part === 'nerve' ? '#EE7B24' : '#7C3AED'} strokeWidth="2.8" />
+            <text x="900" y="144" textAnchor="middle" fill="#5B21B6" fontSize="13.5" fontWeight="900">
+              6. {lang === 'id' ? 'Saraf Telinga' : 'Auditory Nerve'}
+            </text>
+            <text x="900" y="164" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700">
+              {lang === 'id' ? 'Kirim sinyal ke otak!' : 'Sends signals to brain!'}
+            </text>
+          </g>
+
+          {/* Bottom Hearing Journey Ribbon */}
+          <rect x="64" y="514" width="872" height="36" rx="18" fill="#1F2933" fillOpacity="0.92" />
+          <text x="500" y="537" textAnchor="middle" fill="#BAE6FD" fontSize="14.5" fontWeight="800">
+            {lang === 'id'
+              ? '🔊 Jalur Bunyi: Daun Telinga → Saluran → Gendang → 3 Tulang → Koklea → Saraf → Otak!'
+              : '🔊 Sound Path: Pinna → Canal → Eardrum → 3 Ossicles → Cochlea → Auditory Nerve → Brain!'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PARTS[part].emoji} {lang === 'id' ? PARTS[part].title.id : PARTS[part].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PARTS[part].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['pinna', 'eardrum', 'ossicles', 'canals', 'cochlea', 'nerve'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPart(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                part === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              #{idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
   switch (diagramId) {
     case 'plant-organs-types':
@@ -3009,6 +3504,12 @@ export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
       return <LightRefractionPrism3DDiagram lang={lang} />;
     case 'light-eye-cutaway-3d':
       return <LightEyeCutaway3DDiagram lang={lang} />;
+    case 'sound-pitch-volume-3d':
+      return <SoundPitchVolume3DDiagram lang={lang} />;
+    case 'sound-echo-studio-3d':
+      return <SoundEchoStudio3DDiagram lang={lang} />;
+    case 'sound-ear-cutaway-3d':
+      return <SoundEarCutaway3DDiagram lang={lang} />;
     default:
       return null;
   }
