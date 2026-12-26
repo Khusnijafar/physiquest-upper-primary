@@ -3470,6 +3470,800 @@ const SoundEarCutaway3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
   );
 };
 
+// =========================================================================
+// 20. CHAPTER 7 — INTERACTIVE 3D SYMBIOSIS TRIO EXPLORER (+/+, +/0, +/-)
+// =========================================================================
+const EcoSymbiosis3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type SymKey = 'mutual' | 'commensal' | 'parasite';
+  const [sym, setSym] = useState<SymKey>('mutual');
+
+  const META: Record<
+    SymKey,
+    {
+      score: string;
+      color: string;
+      border: string;
+      title: { en: string; id: string };
+      pairA: { emoji: string; role: { en: string; id: string }; effect: string };
+      pairB: { emoji: string; role: { en: string; id: string }; effect: string };
+      desc: { en: string; id: string };
+    }
+  > = {
+    mutual: {
+      score: '+ / +',
+      color: '#15803D',
+      border: 'border-[#15803D] bg-[#E5F6DF]',
+      title: { en: '1. Mutualism (Both Win!)', id: '1. Mutualisme (Saling Untung!)' },
+      pairA: { emoji: '🐝', role: { en: 'Honeybee / Starling', id: 'Lebah / Burung Jalak' }, effect: '+ Gets Sweet Nectar / Ticks!' },
+      pairB: { emoji: '🌺', role: { en: 'Flower / Water Buffalo', id: 'Bunga / Kerbau' }, effect: '+ Pollinated / Clean Skin!' },
+      desc: {
+        en: 'BOTH partners benefit! Bees get energy-rich nectar while flowers get pollinated; Starling birds eat itchy ticks off buffaloes!',
+        id: 'KEDUA makhluk hidup sama-sama diuntungkan! Lebah mendapat nektar dan bunga terbantu penyerbukan; Jalak makan kutu di punggung kerbau!',
+      },
+    },
+    commensal: {
+      score: '+ / 0',
+      color: '#0284C7',
+      border: 'border-[#0284C7] bg-[#E3F1FA]',
+      title: { en: '2. Commensalism (One Wins, Host Neutral)', id: '2. Komensalisme (Satu Untung, Inang Netral)' },
+      pairA: { emoji: '🌸', role: { en: 'Wild Orchid / Remora', id: 'Anggrek / Ikan Remora' }, effect: '+ Gets Sunlight Perch / Ride!' },
+      pairB: { emoji: '🌳', role: { en: 'Mango Tree / Shark', id: 'Pohon Mangga / Hiu' }, effect: '0 Neither Helped Nor Harmed!' },
+      desc: {
+        en: 'ONE partner gains a sunny branch or protection (+), while the host makes its own food unaffected (0)!',
+        id: 'SATU pihak untung mendapat tempat terang atau perlindungan (+), sedangkan inangnya tidak dirugikan maupun diuntungkan (0)!',
+      },
+    },
+    parasite: {
+      score: '+ / −',
+      color: '#DC2626',
+      border: 'border-[#DC2626] bg-[#FEE2E2]',
+      title: { en: '3. Parasitism (Parasite Wins, Host Harmed!)', id: '3. Parasitisme (Parasit Untung, Inang Rugi!)' },
+      pairA: { emoji: '🦟', role: { en: 'Mosquito / Benalu / Rafflesia', id: 'Nyamuk / Benalu / Rafflesia' }, effect: '+ Steals Blood or Plant Sap!' },
+      pairB: { emoji: '🌿', role: { en: 'Human / Mango Host Vine', id: 'Manusia / Pohon Inang' }, effect: '− Loses Nutrients / Gets Itchy!' },
+      desc: {
+        en: 'The parasite gains nutrients or blood (+) while weakening or harming its living host (−)!',
+        id: 'Parasit mengambil sari makanan atau darah (+) sementara inangnya menjadi lemah, gatal, atau merugi (−)!',
+      },
+    },
+  };
+
+  const cur = META[sym];
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D5A20]">
+          🤝 <Bi inline lang={lang} text={{ en: 'Interactive Symbiosis Scoreboard — Tap All 3 Types!', id: 'Papan Skor Simbiosis Interaktif — Ketuk Ke-3 Jenisnya!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34]/40">
+          Merdeka IPAS Kls 5 Bab 2
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        {(['mutual', 'commensal', 'parasite'] as const).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setSym(k)}
+            className={`px-3 py-2 min-h-[40px] rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer transition ${
+              sym === k ? 'bg-[#F7CB3D] text-[#1F2933] shadow-[3px_3px_0px_#1F2933]' : 'bg-white hover:bg-[#FFF8D6]'
+            }`}
+          >
+            {META[k].score} {lang === 'id' ? META[k].title.id.split('(')[0] : META[k].title.en.split('(')[0]}
+          </button>
+        ))}
+      </div>
+
+      <div className={`rounded-2xl border-2 p-4 space-y-3 ${cur.border}`}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h4 className="font-editorial font-extrabold text-lg text-[#1F2933]">
+            {lang === 'id' ? cur.title.id : cur.title.en}
+          </h4>
+          <span
+            className="px-3.5 py-1 rounded-full font-fun font-extrabold text-sm text-white border-2 border-[#1F2933]"
+            style={{ backgroundColor: cur.color }}
+          >
+            Score: {cur.score}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3.5 flex items-center gap-3">
+            <span className="text-4xl">{cur.pairA.emoji}</span>
+            <div>
+              <div className="font-fun font-bold text-sm text-[#1F2933]">{lang === 'id' ? cur.pairA.role.id : cur.pairA.role.en}</div>
+              <div className="text-xs font-extrabold text-[#15803D] mt-0.5">{cur.pairA.effect}</div>
+            </div>
+          </div>
+          <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3.5 flex items-center gap-3">
+            <span className="text-4xl">{cur.pairB.emoji}</span>
+            <div>
+              <div className="font-fun font-bold text-sm text-[#1F2933]">{lang === 'id' ? cur.pairB.role.id : cur.pairB.role.en}</div>
+              <div className="text-xs font-extrabold mt-0.5" style={{ color: cur.color }}>{cur.pairB.effect}</div>
+            </div>
+          </div>
+        </div>
+
+        <p className="text-xs sm:text-sm font-semibold text-[#1F2933] bg-white/80 rounded-xl p-3 border border-[#1F2933]/20">
+          <Bi inline lang={lang} text={cur.desc} />
+        </p>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 21. CHAPTER 7 — VOLUMETRIC 3D CUTAWAY RICE-FIELD FOOD WEB & SOIL DECOMPOSERS
+// =========================================================================
+const EcoFoodWeb3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type OrgKey = 'padi' | 'grasshopper' | 'rat' | 'frog' | 'snake' | 'eagle' | 'decomposer';
+  const [selected, setSelected] = useState<OrgKey>('padi');
+
+  const ORGS: Record<
+    OrgKey,
+    { emoji: string; role: { en: string; id: string }; desc: { en: string; id: string }; links: OrgKey[] }
+  > = {
+    padi: {
+      emoji: '🌾',
+      role: { en: 'Producer (Produsen) — 100% Energy Base', id: 'Produsen (Tumbuhan Hijau) — Dasar 100% Energi' },
+      desc: {
+        en: 'Rice plants trap sunlight via photosynthesis! They form the widest energy base feeding BOTH grasshoppers AND field rats!',
+        id: 'Tanaman padi menangkap energi Matahari lewat fotosintesis! Menjadi dasar piramida energi yang memberi makan belalang DAN tikus!',
+      },
+      links: ['grasshopper', 'rat', 'decomposer'],
+    },
+    grasshopper: {
+      emoji: '🦗',
+      role: { en: 'Primary Consumer I (Herbivore)', id: 'Konsumen Tingkat I (Herbivora)' },
+      desc: {
+        en: 'Eats green rice leaves directly (~10% energy transferred from Padi) and passes energy upward when eaten by frogs!',
+        id: 'Memakan daun padi langsung (~10% energi berpindah dari Padi) dan meneruskan energi saat dimangsa katak!',
+      },
+      links: ['padi', 'frog'],
+    },
+    rat: {
+      emoji: '🐭',
+      role: { en: 'Primary Consumer I (Herbivore / Pest)', id: 'Konsumen Tingkat I (Herbivora / Hama)' },
+      desc: {
+        en: 'Feeds on golden rice grains — controlled naturally by rice-field snakes and eagles so farmers keep healthy harvests!',
+        id: 'Memakan bulir padi — populasinya dikendalikan secara alami oleh ular sawah dan elang agar panen petani tetap aman!',
+      },
+      links: ['padi', 'snake', 'eagle'],
+    },
+    frog: {
+      emoji: '🐸',
+      role: { en: 'Secondary Consumer II (Carnivore)', id: 'Konsumen Tingkat II (Karnivora)' },
+      desc: {
+        en: 'Hunts grasshoppers and insects around the wet paddy water channel, and in turn feeds rice-field snakes!',
+        id: 'Memangsa belalang dan serangga di saluran air sawah, lalu menjadi mangsa ular sawah!',
+      },
+      links: ['grasshopper', 'snake'],
+    },
+    snake: {
+      emoji: '🐍',
+      role: { en: 'Secondary / Tertiary Consumer', id: 'Konsumen Tingkat II / III (Karnivora)' },
+      desc: {
+        en: 'Hunts BOTH frogs AND field rats! Removing snakes triggers a domino rat explosion that destroys rice crops!',
+        id: 'Memangsa katak DAN tikus sawah! Jika ular diburu habis, tikus meledak dan merusak panen padi petani!',
+      },
+      links: ['frog', 'rat', 'eagle'],
+    },
+    eagle: {
+      emoji: '🦅',
+      role: { en: 'Apex Predator (Konsumen Puncak — ~0.1% Energy)', id: 'Predator Puncak (Konsumen Akhir — ~0,1% Energi)' },
+      desc: {
+        en: 'Soars above the paddy hunting snakes and rats! Because energy shrinks up the pyramid, only a few eagles live per valley.',
+        id: 'Terbang tinggi memangsa ular dan tikus! Karena energi mengecil di puncak piramida, jumlah elang paling sedikit.',
+      },
+      links: ['snake', 'rat', 'decomposer'],
+    },
+    decomposer: {
+      emoji: '🍄',
+      role: { en: 'Underground Decomposers (Pengurai Tanah)', id: 'Pengurai / Dekomposer (Jamur, Bakteri & Cacing)' },
+      desc: {
+        en: 'Inside the rich cutaway soil layer, mushrooms, bacteria, and earthworms recycle fallen stalks & dead organisms back into fertile humus for new rice plants!',
+        id: 'Di lapisan tanah subur ini, jamur, bakteri, dan cacing menguraikan sisa tumbuhan & hewan mati kembali menjadi humus subur bagi padi!',
+      },
+      links: ['padi', 'eagle'],
+    },
+  };
+
+  const isHighlighted = (a: OrgKey, b: OrgKey) =>
+    (selected === a && ORGS[a].links.includes(b)) || (selected === b && ORGS[b].links.includes(a));
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D5A20]">
+          🌾 <Bi inline lang={lang} text={{ en: 'Interactive 3D Cutaway Rice-Field Food Web — Tap Any Organism!', id: 'Diorama 3D Cutaway Jaring Makanan Sawah — Ketuk Makhluk Hidupnya!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34]/40">
+          Cambridge 6Be.01 • Merdeka Bab 2
+        </span>
+      </div>
+
+      <svg viewBox="0 0 780 340" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-gradient-to-b from-[#BAE6FD] via-[#E0F2FE] to-[#FAF5E8] select-none">
+        <defs>
+          <linearGradient id="fwSoil3d" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#78350F" />
+            <stop offset="55%" stopColor="#5C280B" />
+            <stop offset="100%" stopColor="#3B1A07" />
+          </linearGradient>
+          <linearGradient id="fwPaddy3d" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#86EFAC" />
+            <stop offset="50%" stopColor="#4ADE80" />
+            <stop offset="100%" stopColor="#22C55E" />
+          </linearGradient>
+          <filter id="fwShadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="5" stdDeviation="3.5" floodColor="#1E293B" floodOpacity="0.22" />
+          </filter>
+        </defs>
+
+        {/* Radiant Golden Sun (Origin of ALL Energy) */}
+        <circle cx="62" cy="48" r="28" fill="#FDE047" stroke="#F59E0B" strokeWidth="3" />
+        <text x="62" y="54" textAnchor="middle" fontSize="22">☀️</text>
+        <line x1="80" y1="74" x2="112" y2="144" stroke="#F59E0B" strokeWidth="3.5" strokeDasharray="6 5" className="animate-dash-flow" />
+
+        {/* 3D Isometric Raised Rice Paddy Block + Cutaway Underground Soil Layer */}
+        <polygon points="28,226 752,226 768,256 12,256" fill="url(#fwPaddy3d)" stroke="#14532D" strokeWidth="2.2" />
+        {/* Paddy Water Channel */}
+        <polygon points="282,226 420,226 436,256 266,256" fill="#38BDF8" opacity="0.65" />
+        {/* Rich Underground Soil Cutaway Slice (Decomposer Zone!) */}
+        <rect x="12" y="256" width="756" height="72" rx="8" fill="url(#fwSoil3d)" stroke="#1F2933" strokeWidth="2.5" />
+        <line x1="22" y1="292" x2="758" y2="292" stroke="#92400E" strokeWidth="2" strokeDasharray="10 8" opacity="0.5" />
+
+        {/* ENERGY TRANSFER ARROWS (Food -> Eater, lighting up dynamically!) */}
+        {[
+          { from: 'padi' as OrgKey, to: 'grasshopper' as OrgKey, x1: 162, y1: 170, x2: 244, y2: 120 },
+          { from: 'padi' as OrgKey, to: 'rat' as OrgKey, x1: 168, y1: 204, x2: 246, y2: 208 },
+          { from: 'grasshopper' as OrgKey, to: 'frog' as OrgKey, x1: 356, y1: 112, x2: 432, y2: 112 },
+          { from: 'frog' as OrgKey, to: 'snake' as OrgKey, x1: 530, y1: 132, x2: 562, y2: 176 },
+          { from: 'rat' as OrgKey, to: 'snake' as OrgKey, x1: 356, y1: 208, x2: 492, y2: 208 },
+          { from: 'snake' as OrgKey, to: 'eagle' as OrgKey, x1: 598, y1: 176, x2: 652, y2: 108 },
+          { from: 'rat' as OrgKey, to: 'eagle' as OrgKey, x1: 344, y1: 190, x2: 632, y2: 88 },
+          { from: 'decomposer' as OrgKey, to: 'padi' as OrgKey, x1: 256, y1: 288, x2: 132, y2: 234 },
+        ].map((e, i) => {
+          const hot = isHighlighted(e.from, e.to);
+          return (
+            <line
+              key={i}
+              x1={e.x1}
+              y1={e.y1}
+              x2={e.x2}
+              y2={e.y2}
+              stroke={hot ? '#EE7B24' : '#334155'}
+              strokeWidth={hot ? 5 : 2.5}
+              strokeDasharray="8 5"
+              opacity={hot ? 1 : 0.45}
+              className="animate-dash-flow"
+            />
+          );
+        })}
+
+        {/* 7 CLICKABLE ORGANISM NODES */}
+        {/* 1. PADI (Producer) */}
+        <g onClick={() => setSelected('padi')} className="cursor-pointer" filter="url(#fwShadow)">
+          <rect x="42" y="148" width="128" height="72" rx="16" fill={selected === 'padi' ? '#DCFCE7' : '#FFFDF7'} stroke={selected === 'padi' ? '#EE7B24' : '#15803D'} strokeWidth={selected === 'padi' ? 3.5 : 2.5} />
+          <text x="106" y="182" textAnchor="middle" fontSize="28">🌾</text>
+          <text x="106" y="206" textAnchor="middle" fill="#14532D" fontSize="11.5" fontWeight="900">
+            {lang === 'id' ? 'Padi (Produsen)' : 'Rice (Producer)'}
+          </text>
+        </g>
+
+        {/* 2. GRASSHOPPER (Consumer I) */}
+        <g onClick={() => setSelected('grasshopper')} className="cursor-pointer" filter="url(#fwShadow)">
+          <rect x="234" y="76" width="124" height="68" rx="16" fill={selected === 'grasshopper' ? '#FFF0DB' : '#FFFDF7'} stroke={selected === 'grasshopper' ? '#EE7B24' : '#15803D'} strokeWidth={selected === 'grasshopper' ? 3.5 : 2.2} />
+          <text x="296" y="108" textAnchor="middle" fontSize="26">🦗</text>
+          <text x="296" y="131" textAnchor="middle" fill="#1F2933" fontSize="11.5" fontWeight="900">
+            {lang === 'id' ? 'Belalang (K-I)' : 'Grasshopper'}
+          </text>
+        </g>
+
+        {/* 3. FIELD RAT (Consumer I) */}
+        <g onClick={() => setSelected('rat')} className="cursor-pointer" filter="url(#fwShadow)">
+          <rect x="234" y="174" width="124" height="68" rx="16" fill={selected === 'rat' ? '#FFF0DB' : '#FFFDF7'} stroke={selected === 'rat' ? '#EE7B24' : '#B45309'} strokeWidth={selected === 'rat' ? 3.5 : 2.2} />
+          <text x="296" y="206" textAnchor="middle" fontSize="26">🐭</text>
+          <text x="296" y="229" textAnchor="middle" fill="#1F2933" fontSize="11.5" fontWeight="900">
+            {lang === 'id' ? 'Tikus (K-I)' : 'Field Rat'}
+          </text>
+        </g>
+
+        {/* 4. FROG (Consumer II) */}
+        <g onClick={() => setSelected('frog')} className="cursor-pointer" filter="url(#fwShadow)">
+          <rect x="430" y="76" width="116" height="68" rx="16" fill={selected === 'frog' ? '#FFF0DB' : '#FFFDF7'} stroke={selected === 'frog' ? '#EE7B24' : '#0284C7'} strokeWidth={selected === 'frog' ? 3.5 : 2.2} />
+          <text x="488" y="108" textAnchor="middle" fontSize="26">🐸</text>
+          <text x="488" y="131" textAnchor="middle" fill="#1F2933" fontSize="11.5" fontWeight="900">
+            {lang === 'id' ? 'Katak (K-II)' : 'Frog (C-II)'}
+          </text>
+        </g>
+
+        {/* 5. RICE SNAKE (Consumer II/III) */}
+        <g onClick={() => setSelected('snake')} className="cursor-pointer" filter="url(#fwShadow)">
+          <rect x="492" y="174" width="126" height="68" rx="16" fill={selected === 'snake' ? '#FFF0DB' : '#FFFDF7'} stroke={selected === 'snake' ? '#EE7B24' : '#1D476E'} strokeWidth={selected === 'snake' ? 3.5 : 2.2} />
+          <text x="555" y="206" textAnchor="middle" fontSize="26">🐍</text>
+          <text x="555" y="229" textAnchor="middle" fill="#1F2933" fontSize="11.5" fontWeight="900">
+            {lang === 'id' ? 'Ular Sawah' : 'Rice Snake'}
+          </text>
+        </g>
+
+        {/* 6. EAGLE (Apex Predator) */}
+        <g onClick={() => setSelected('eagle')} className="cursor-pointer" filter="url(#fwShadow)">
+          <rect x="614" y="32" width="136" height="72" rx="16" fill={selected === 'eagle' ? '#FEE2E2' : '#FFFDF7'} stroke={selected === 'eagle' ? '#EE7B24' : '#DC2626'} strokeWidth={selected === 'eagle' ? 3.5 : 2.5} />
+          <text x="682" y="66" textAnchor="middle" fontSize="28">🦅</text>
+          <text x="682" y="90" textAnchor="middle" fill="#991B1B" fontSize="11.5" fontWeight="900">
+            {lang === 'id' ? 'Elang (Puncak!)' : 'Eagle (Apex!)'}
+          </text>
+        </g>
+
+        {/* 7. UNDERGROUND DECOMPOSER BAR (Mushrooms, Bacteria & Earthworms inside Soil Cutaway!) */}
+        <g onClick={() => setSelected('decomposer')} className="cursor-pointer">
+          <rect x="210" y="266" width="380" height="52" rx="14" fill={selected === 'decomposer' ? '#FEF3C7' : '#FFFDF7'} stroke={selected === 'decomposer' ? '#EE7B24' : '#D97706'} strokeWidth={selected === 'decomposer' ? 3.5 : 2.2} />
+          <text x="400" y="289" textAnchor="middle" fill="#78350F" fontSize="13" fontWeight="900">
+            🍄🪱 {lang === 'id' ? 'PENGURAI TANAH (Jamur, Bakteri & Cacing)' : 'SOIL DECOMPOSERS (Fungi, Bacteria & Worms)'}
+          </text>
+          <text x="400" y="307" textAnchor="middle" fill="#92400E" fontSize="11" fontWeight="700">
+            {lang === 'id' ? 'Menguraikan sisa makhluk hidup kembali menjadi humus bagi Padi!' : 'Recycles dead matter back into rich humus for Rice plants!'}
+          </text>
+        </g>
+      </svg>
+
+      {/* Interactive Organism Inspector */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 text-xs sm:text-sm font-semibold text-[#1F2933]">
+        <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+          {ORGS[selected].emoji} {lang === 'id' ? ORGS[selected].role.id : ORGS[selected].role.en}:
+        </span>
+        <Bi inline lang={lang} text={ORGS[selected].desc} />
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 22. CHAPTER 7 — VOLUMETRIC 3D ISOMETRIC CUTAWAY WATER CYCLE EARTH-BLOCK
+// =========================================================================
+const EcoWaterCycle3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type CyclePin = 'evap' | 'transp' | 'cond' | 'precip' | 'infilt';
+  const [pin, setPin] = useState<CyclePin>('evap');
+
+  const PINS: Record<
+    CyclePin,
+    { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }
+  > = {
+    evap: {
+      emoji: '☀️',
+      title: { en: '1. Evaporation (Evaporasi — Ocean to Vapor)', id: '1. Evaporasi (Penguapan Air Laut)' },
+      desc: {
+        en: 'Heat energy from the Sun warms liquid ocean, river, and lake water — turning it into invisible water vapor gas that rises high into the sky (leaving sea salt behind!).',
+        id: 'Energi panas Matahari menghangatkan air laut, sungai, dan danau — mengubahnya menjadi gas uap air tak kasatmata yang naik ke angkasa (garam laut tertinggal!).',
+      },
+    },
+    transp: {
+      emoji: '🌳',
+      title: { en: '2. Transpiration (Transpirasi — Forest Breathing)', id: '2. Transpirasi (Penguapan dari Hutan)' },
+      desc: {
+        en: 'Green forest trees pull groundwater up through their roots and release pure water vapor through tiny leaf pores (stomata), feeding fresh rain clouds!',
+        id: 'Pepohonan hutan menyerap air tanah lewat akar lalu melepaskan uap air murni melalui stomata daun — ikut membentuk awan hujan!',
+      },
+    },
+    cond: {
+      emoji: '☁️',
+      title: { en: '3. Condensation (Kondensasi — Clouds Form)', id: '3. Kondensasi (Pengembunan Jadi Awan)' },
+      desc: {
+        en: 'High in the cold upper atmosphere, invisible water vapor COOLS DOWN and turns back into billions of tiny liquid water droplets or ice crystals — creating visible clouds!',
+        id: 'Di langit tinggi yang dingin, uap air MENDINGIN dan berubah kembali menjadi miliaran titik air mikroskopis atau kristal es — membentuk awan yang terlihat!',
+      },
+    },
+    precip: {
+      emoji: '🌧️',
+      title: { en: '4. Precipitation (Presipitasi — Rain Falls)', id: '4. Presipitasi (Hujan Turun ke Bumi)' },
+      desc: {
+        en: 'When cloud droplets merge and grow too heavy for rising air currents to hold up, Earth’s gravity pulls them down as rain (or snow on icy peaks)!',
+        id: 'Saat butiran air di awan bergabung menjadi terlalu berat untuk ditopang angin, gravitasi Bumi menariknya jatuh sebagai hujan (atau salju di puncak es)!',
+      },
+    },
+    infilt: {
+      emoji: '💧',
+      title: { en: '5. Infiltration & Aquifer (Infiltrasi & Air Tanah)', id: '5. Infiltrasi & Akuifer (Resapan Air Tanah)' },
+      desc: {
+        en: 'Tree roots & porous forest soil soak rainwater deep underground through gravel layers into glowing clean groundwater aquifers — preventing floods while rivers carry surface runoff back to the ocean!',
+        id: 'Akar pohon & tanah hutan berpori menyerap air hujan menembus kerikil masuk ke cadangan air tanah (akuifer) bersih — mencegah banjir sambil sungai mengalirkan sisa air kembali ke laut!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🌍 <Bi inline lang={lang} text={{ en: '3D Cutaway Water Cycle Diorama — Tap Pins 1–5 to Trace Every Stage!', id: 'Diorama 3D Cutaway Siklus Air — Ketuk Pin 1–5 untuk Telusuri Setiap Tahap!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1FA] text-[#1D476E] border border-[#224E7A]/40">
+          Cambridge 5ESc.01 • Merdeka Bab 4
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#E0F2FE] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <defs>
+            <linearGradient id="wcSky3d" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#93C5FD" />
+              <stop offset="48%" stopColor="#DBEAFE" />
+              <stop offset="100%" stopColor="#FFFDF7" />
+            </linearGradient>
+            <radialGradient id="wcSunGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#FEF08A" stopOpacity="1" />
+              <stop offset="52%" stopColor="#FACC15" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="wcOceanTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="55%" stopColor="#0EA5E9" />
+              <stop offset="100%" stopColor="#0284C7" />
+            </linearGradient>
+            <linearGradient id="wcOceanCut" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#0284C7" />
+              <stop offset="65%" stopColor="#0369A1" />
+              <stop offset="100%" stopColor="#0C4A6E" />
+            </linearGradient>
+            <linearGradient id="wcLandTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#86EFAC" />
+              <stop offset="55%" stopColor="#4ADE80" />
+              <stop offset="100%" stopColor="#22C55E" />
+            </linearGradient>
+            <linearGradient id="wcMtnLit" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#4ADE80" />
+              <stop offset="60%" stopColor="#16A34A" />
+              <stop offset="100%" stopColor="#15803D" />
+            </linearGradient>
+            <linearGradient id="wcMtnShade" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#15803D" />
+              <stop offset="100%" stopColor="#14532D" />
+            </linearGradient>
+            <linearGradient id="wcTopsoil" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#7C441D" />
+              <stop offset="100%" stopColor="#5C2D0C" />
+            </linearGradient>
+            <linearGradient id="wcGravel" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#D6A873" />
+              <stop offset="100%" stopColor="#A67643" />
+            </linearGradient>
+            <linearGradient id="wcAquifer" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="50%" stopColor="#22D3EE" />
+              <stop offset="100%" stopColor="#0EA5E9" />
+            </linearGradient>
+            <linearGradient id="wcBedrock" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#475569" />
+              <stop offset="100%" stopColor="#1E293B" />
+            </linearGradient>
+            <linearGradient id="wcDarkCloud" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#CBD5E1" />
+              <stop offset="55%" stopColor="#64748B" />
+              <stop offset="100%" stopColor="#334155" />
+            </linearGradient>
+            <filter id="wcSoftShadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="8" stdDeviation="6" floodColor="#0F172A" floodOpacity="0.22" />
+            </filter>
+          </defs>
+
+          {/* Studio Sky Backdrop */}
+          <rect x="0" y="0" width="1000" height="562" fill="url(#wcSky3d)" />
+
+          {/* Floating Block Ground Cast Shadow */}
+          <ellipse cx="500" cy="494" rx="438" ry="18" fill="#0F172A" opacity="0.14" />
+
+          {/* 3D GOLDEN SUN (Upper-Left) */}
+          <circle cx="96" cy="112" r="64" fill="url(#wcSunGlow)" />
+          <circle cx="96" cy="112" r="34" fill="#FACC15" stroke="#F59E0B" strokeWidth="3.5" />
+          <circle cx="88" cy="103" r="10" fill="#FEF9C3" opacity="0.7" />
+          {/* Gentle diagonal sunlight beams warming the ocean */}
+          <line x1="126" y1="142" x2="178" y2="210" stroke="#F59E0B" strokeWidth="3" strokeDasharray="6 6" opacity="0.55" />
+          <line x1="94" y1="154" x2="112" y2="230" stroke="#F59E0B" strokeWidth="3" strokeDasharray="6 6" opacity="0.55" />
+
+          {/* ========================================================== */}
+          {/* 3D ISOMETRIC EARTH-BLOCK DIORAMA (OCEAN + MOUNTAIN + CUTAWAY) */}
+          {/* ========================================================== */}
+          <g filter="url(#wcSoftShadow)">
+            {/* OCEAN SURFACE (Top-Left Isometric Face) */}
+            <polygon
+              points="58,344 156,278 430,278 368,344"
+              fill="url(#wcOceanTop)"
+              stroke="#0369A1"
+              strokeWidth="2"
+            />
+            {/* Shimmering Ocean Ripples */}
+            <path d="M132,306 Q162,299 192,306" fill="none" stroke="#E0F2FE" strokeWidth="3" strokeLinecap="round" opacity="0.75" />
+            <path d="M214,324 Q248,317 282,324" fill="none" stroke="#E0F2FE" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+            <path d="M112,330 Q140,324 168,330" fill="none" stroke="#BAE6FD" strokeWidth="2.5" strokeLinecap="round" opacity="0.65" />
+
+            {/* LAND & VALLEY PLAIN (Top-Right Isometric Face) */}
+            <polygon
+              points="368,344 430,278 886,278 942,344"
+              fill="url(#wcLandTop)"
+              stroke="#15803D"
+              strokeWidth="2"
+            />
+
+            {/* VOLCANIC EMERALD MOUNTAIN RANGE (Sculpted Lit + Shaded 3D Facets) */}
+            <polygon points="622,294 794,178 758,312" fill="url(#wcMtnLit)" stroke="#15803D" strokeWidth="2" />
+            <polygon points="794,178 914,298 758,312" fill="url(#wcMtnShade)" stroke="#14532D" strokeWidth="2" />
+            {/* Secondary Foothill */}
+            <polygon points="518,302 640,236 706,314" fill="url(#wcMtnLit)" stroke="#15803D" strokeWidth="1.8" />
+            <polygon points="640,236 742,308 706,314" fill="url(#wcMtnShade)" />
+            {/* Subtle Peak Mist Cap */}
+            <polygon points="764,199 794,178 818,202 792,208" fill="#F8FAFC" opacity="0.88" />
+
+            {/* WINDING BLUE RIVER FLOWING DOWNHILL FROM MOUNTAIN TO OCEAN */}
+            <path
+              d="M748,256 C702,276 664,284 612,296 C552,308 498,298 446,314 C412,324 388,324 362,328"
+              fill="none"
+              stroke="#0284C7"
+              strokeWidth="20"
+              strokeLinecap="round"
+            />
+            <path
+              d="M748,256 C702,276 664,284 612,296 C552,308 498,298 446,314 C412,324 388,324 362,328"
+              fill="none"
+              stroke="#7DD3FC"
+              strokeWidth="8"
+              strokeLinecap="round"
+              strokeDasharray="12 10"
+              className="animate-dash-flow"
+            />
+
+            {/* SCULPTED MINIATURE 3D FOREST TREES (Transpiration & Infiltration Zone!) */}
+            {[
+              { x: 526, y: 292, s: 1 },
+              { x: 562, y: 282, s: 1.15 },
+              { x: 598, y: 294, s: 0.95 },
+              { x: 656, y: 286, s: 1.05 },
+              { x: 704, y: 316, s: 1.1 },
+              { x: 746, y: 320, s: 1.05 },
+              { x: 834, y: 296, s: 1.1 },
+              { x: 874, y: 312, s: 1.0 },
+            ].map((t, idx) => (
+              <g key={idx} transform={`translate(${t.x}, ${t.y}) scale(${t.s})`}>
+                <rect x="-3.5" y="4" width="7" height="14" rx="2" fill="#78350F" />
+                <polygon points="0,-24 -15,6 15,6" fill="#15803D" stroke="#14532D" strokeWidth="1.5" />
+                <polygon points="0,-32 -12,-6 12,-6" fill="#22C55E" stroke="#15803D" strokeWidth="1.2" />
+              </g>
+            ))}
+
+            {/* FRONT VERTICAL CUTAWAY — DEEP OCEAN FACE (Left) */}
+            <rect x="58" y="344" width="310" height="142" fill="url(#wcOceanCut)" stroke="#1F2933" strokeWidth="2.5" />
+            {/* Ocean Sea-Floor Sand Strip */}
+            <path d="M58,456 Q160,446 260,456 T368,450 L368,486 L58,486 Z" fill="#C29B61" stroke="#78350F" strokeWidth="1.5" />
+            {/* Underwater Light Shafts */}
+            <polygon points="108,346 144,346 184,452 138,452" fill="#7DD3FC" opacity="0.16" />
+            <polygon points="212,346 254,346 296,452 246,452" fill="#7DD3FC" opacity="0.14" />
+
+            {/* FRONT VERTICAL CUTAWAY — GEOLOGICAL SOIL / GRAVEL / AQUIFER / BEDROCK (Right) */}
+            {/* Layer 1: Rich Brown Topsoil with Roots */}
+            <rect x="368" y="344" width="574" height="38" fill="url(#wcTopsoil)" stroke="#1F2933" strokeWidth="2" />
+            {/* Layer 2: Permeable Tan Sand & Gravel */}
+            <rect x="368" y="382" width="574" height="44" fill="url(#wcGravel)" stroke="#1F2933" strokeWidth="1.8" />
+            {/* Gravel Pebbles */}
+            {[408, 456, 512, 578, 636, 702, 766, 822, 888].map((px, i) => (
+              <ellipse key={i} cx={px} cy={398 + (i % 3) * 8} rx="7" ry="4" fill="#92400E" opacity="0.35" />
+            ))}
+            {/* Layer 3: Deep Slate Bedrock */}
+            <rect x="368" y="426" width="574" height="60" fill="url(#wcBedrock)" stroke="#1F2933" strokeWidth="2.5" />
+
+            {/* GLOWING LUMINOUS BLUE UNDERGROUND GROUNDWATER AQUIFER VEIN */}
+            <path
+              d="M368,422 C448,418 524,424 612,422 C712,420 794,412 878,396 C904,392 924,396 938,404 L938,434 C878,448 784,456 664,456 C552,456 460,452 368,452 Z"
+              fill="url(#wcAquifer)"
+              stroke="#BAE6FD"
+              strokeWidth="2.5"
+              opacity="0.95"
+            />
+            {/* Animated Groundwater Flow Back to Ocean */}
+            <path
+              d="M890,418 C792,434 696,438 584,438 C496,438 432,436 376,436"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="4"
+              strokeDasharray="10 8"
+              opacity="0.85"
+              className="animate-dash-flow"
+            />
+            <polygon points="366,436 382,428 382,444" fill="#E0F2FE" />
+
+            {/* Downward Rain Infiltration Streams Through Soil Into Aquifer */}
+            {[720, 774, 834].map((ix, idx) => (
+              <g key={idx}>
+                <line
+                  x1={ix}
+                  y1="348"
+                  x2={ix - 6}
+                  y2="412"
+                  stroke="#38BDF8"
+                  strokeWidth="4"
+                  strokeDasharray="6 6"
+                  className="animate-dash-flow"
+                />
+                <polygon points={`${ix - 6},418 ${ix - 12},406 ${ix},406`} fill="#7DD3FC" />
+              </g>
+            ))}
+
+            {/* Tree Root Fibres Inside Topsoil Holding Water */}
+            <path d="M704,344 Q698,364 686,374 M704,344 Q712,366 724,376" fill="none" stroke="#D97706" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M746,344 Q740,362 732,374 M746,344 Q756,364 766,374" fill="none" stroke="#D97706" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M834,344 Q828,364 818,376 M834,344 Q844,364 854,374" fill="none" stroke="#D97706" strokeWidth="2.5" strokeLinecap="round" />
+          </g>
+
+          {/* ========================================================== */}
+          {/* ATMOSPHERIC CLOUDS, RISING VAPOR & FALLING RAIN STREAKS */}
+          {/* ========================================================== */}
+          {/* 1. Rising Golden-Blue Evaporation Vapor (Ocean -> White Cloud) */}
+          <path
+            d="M172,306 C158,266 196,242 204,200 C210,168 256,144 334,132"
+            fill="none"
+            stroke="#F59E0B"
+            strokeWidth="5"
+            strokeDasharray="10 7"
+            className="animate-dash-flow"
+          />
+          <polygon points="342,130 326,124 328,140" fill="#F59E0B" />
+          <path d="M236,304 Q224,274 242,248 T244,204" fill="none" stroke="#0EA5E9" strokeWidth="3.5" strokeDasharray="6 6" opacity="0.7" className="animate-dash-flow" />
+
+          {/* 2. Rising Mint-Green Transpiration Vapor (Forest -> Clouds) */}
+          <path
+            d="M562,272 C560,234 550,206 520,164"
+            fill="none"
+            stroke="#16A34A"
+            strokeWidth="4.5"
+            strokeDasharray="8 6"
+            className="animate-dash-flow"
+          />
+          <polygon points="514,156 516,172 529,163" fill="#16A34A" />
+
+          {/* 3. Fluffy Sculpted 3D White Cumulus Cloud (Condensation) */}
+          <g filter="url(#wcSoftShadow)">
+            <ellipse cx="436" cy="138" rx="76" ry="24" fill="#E2E8F0" />
+            <circle cx="386" cy="126" r="28" fill="#FFFFFF" />
+            <circle cx="434" cy="112" r="36" fill="#FFFFFF" />
+            <circle cx="482" cy="126" r="26" fill="#FFFFFF" />
+            <rect x="382" y="126" width="102" height="24" rx="12" fill="#FFFFFF" />
+          </g>
+
+          {/* Wind Drift Arrow Between White Cloud -> Heavy Rain Cloud */}
+          <line x1="528" y1="126" x2="640" y2="126" stroke="#1D476E" strokeWidth="4.5" strokeDasharray="9 6" className="animate-dash-flow" />
+          <polygon points="650,126 634,118 634,134" fill="#1D476E" />
+
+          {/* 4. Dark Heavy 3D Rain Cloud (Precipitation over Volcanic Peak) */}
+          <g filter="url(#wcSoftShadow)">
+            <ellipse cx="772" cy="138" rx="92" ry="24" fill="#334155" />
+            <circle cx="712" cy="124" r="30" fill="url(#wcDarkCloud)" />
+            <circle cx="766" cy="108" r="38" fill="url(#wcDarkCloud)" />
+            <circle cx="826" cy="122" r="30" fill="url(#wcDarkCloud)" />
+            <rect x="708" y="122" width="122" height="26" rx="13" fill="#475569" />
+          </g>
+
+          {/* Falling Silvery-Blue Rain Streaks onto Mountain Forest */}
+          {[704, 730, 756, 782, 808, 834].map((rx, idx) => (
+            <line
+              key={idx}
+              x1={rx}
+              y1="156"
+              x2={rx - 12}
+              y2={idx % 2 === 0 ? 228 : 206}
+              stroke="#0284C7"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeDasharray="9 7"
+              className="animate-dash-flow"
+            />
+          ))}
+
+          {/* ========================================================== */}
+          {/* NON-OVERLAPPING TOP TITLE, 5 STAGE BADGES & INTERACTIVE PINS */}
+          {/* ========================================================== */}
+          {/* Top Main Title Pill */}
+          <rect x="230" y="10" width="540" height="36" rx="18" fill="#FFFDF7" fillOpacity="0.96" stroke="#1D476E" strokeWidth="2.8" />
+          <text x="500" y="34" textAnchor="middle" fill="#1D476E" fontSize="16.5" fontWeight="900">
+            {lang === 'id' ? '🌍 DIORAMA 3D CUTAWAY SIKLUS AIR BUMI' : '🌍 3D CUTAWAY EARTH WATER CYCLE DIORAMA'}
+          </text>
+
+          {/* Stage Badge 1 + Pin 1: Evaporation */}
+          <g onClick={() => setPin('evap')} className="cursor-pointer">
+            <rect x="24" y="190" width="246" height="34" rx="17" fill={pin === 'evap' ? '#FFF0DB' : '#FFFDF7'} stroke={pin === 'evap' ? '#EE7B24' : '#D97706'} strokeWidth="2.6" />
+            <text x="147" y="212" textAnchor="middle" fill="#9A3412" fontSize="13.5" fontWeight="900">
+              ☀️ {lang === 'id' ? '1. Evaporasi (Laut)' : '1. Evaporation (Ocean)'}
+            </text>
+            <circle cx="192" cy="260" r="22" fill="#F7CB3D" fillOpacity="0.45" />
+            <circle cx="192" cy="260" r="15" fill={pin === 'evap' ? '#EE7B24' : '#D97706'} stroke="#FFFFFF" strokeWidth="3.2" />
+            <text x="192" y="265" textAnchor="middle" fill="#FFFFFF" fontSize="15" fontWeight="900">1</text>
+          </g>
+
+          {/* Stage Badge 2 + Pin 2: Transpiration */}
+          <g onClick={() => setPin('transp')} className="cursor-pointer">
+            <rect x="440" y="190" width="236" height="34" rx="17" fill={pin === 'transp' ? '#DCFCE7' : '#FFFDF7'} stroke={pin === 'transp' ? '#EE7B24' : '#15803D'} strokeWidth="2.6" />
+            <text x="558" y="212" textAnchor="middle" fill="#14532D" fontSize="13.5" fontWeight="900">
+              🌳 {lang === 'id' ? '2. Transpirasi (Hutan)' : '2. Transpiration (Trees)'}
+            </text>
+            <circle cx="562" cy="256" r="22" fill="#4ADE80" fillOpacity="0.45" />
+            <circle cx="562" cy="256" r="15" fill={pin === 'transp' ? '#EE7B24' : '#15803D'} stroke="#FFFFFF" strokeWidth="3.2" />
+            <text x="562" y="261" textAnchor="middle" fill="#FFFFFF" fontSize="15" fontWeight="900">2</text>
+          </g>
+
+          {/* Stage Badge 3 + Pin 3: Condensation */}
+          <g onClick={() => setPin('cond')} className="cursor-pointer">
+            <rect x="318" y="54" width="236" height="32" rx="16" fill={pin === 'cond' ? '#E0F2FE' : '#FFFDF7'} stroke={pin === 'cond' ? '#EE7B24' : '#0284C7'} strokeWidth="2.6" />
+            <text x="436" y="75" textAnchor="middle" fill="#0C4A6E" fontSize="13.5" fontWeight="900">
+              ☁️ {lang === 'id' ? '3. Kondensasi (Awan)' : '3. Condensation (Clouds)'}
+            </text>
+            <circle cx="436" cy="126" r="22" fill="#38BDF8" fillOpacity="0.42" />
+            <circle cx="436" cy="126" r="15" fill={pin === 'cond' ? '#EE7B24' : '#0284C7'} stroke="#FFFFFF" strokeWidth="3.2" />
+            <text x="436" y="131" textAnchor="middle" fill="#FFFFFF" fontSize="15" fontWeight="900">3</text>
+          </g>
+
+          {/* Stage Badge 4 + Pin 4: Precipitation */}
+          <g onClick={() => setPin('precip')} className="cursor-pointer">
+            <rect x="652" y="54" width="246" height="32" rx="16" fill={pin === 'precip' ? '#E0F2FE' : '#FFFDF7'} stroke={pin === 'precip' ? '#EE7B24' : '#1D476E'} strokeWidth="2.6" />
+            <text x="775" y="75" textAnchor="middle" fill="#1D476E" fontSize="13.5" fontWeight="900">
+              🌧️ {lang === 'id' ? '4. Presipitasi (Hujan)' : '4. Precipitation (Rain)'}
+            </text>
+            <circle cx="772" cy="182" r="22" fill="#0EA5E9" fillOpacity="0.45" />
+            <circle cx="772" cy="182" r="15" fill={pin === 'precip' ? '#EE7B24' : '#1D476E'} stroke="#FFFFFF" strokeWidth="3.2" />
+            <text x="772" y="187" textAnchor="middle" fill="#FFFFFF" fontSize="15" fontWeight="900">4</text>
+          </g>
+
+          {/* Stage Badge 5 + Pin 5: Infiltration & Underground Aquifer */}
+          <g onClick={() => setPin('infilt')} className="cursor-pointer">
+            <rect x="390" y="420" width="248" height="34" rx="17" fill={pin === 'infilt' ? '#E0F2FE' : '#FFFDF7'} stroke={pin === 'infilt' ? '#EE7B24' : '#0284C7'} strokeWidth="2.6" />
+            <text x="514" y="442" textAnchor="middle" fill="#0C4A6E" fontSize="13.5" fontWeight="900">
+              💧 {lang === 'id' ? '5. Infiltrasi & Akuifer' : '5. Infiltration & Aquifer'}
+            </text>
+            <circle cx="672" cy="437" r="22" fill="#22D3EE" fillOpacity="0.48" />
+            <circle cx="672" cy="437" r="15" fill={pin === 'infilt' ? '#EE7B24' : '#0369A1'} stroke="#FFFFFF" strokeWidth="3.2" />
+            <text x="672" y="442" textAnchor="middle" fill="#FFFFFF" fontSize="15" fontWeight="900">5</text>
+          </g>
+
+          {/* Clean Cutaway Strata Legend on Ocean Floor */}
+          <rect x="74" y="410" width="276" height="34" rx="14" fill="#0F172A" fillOpacity="0.72" />
+          <text x="212" y="432" textAnchor="middle" fill="#BAE6FD" fontSize="13" fontWeight="800">
+            🌊 {lang === 'id' ? 'Lautan (~97% Air Bumi)' : 'Ocean (~97% Earth’s Water)'}
+          </text>
+
+          {/* Bottom Summary Cycle Ribbon */}
+          <rect x="24" y="512" width="952" height="38" rx="19" fill="#1F2933" fillOpacity="0.93" />
+          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
+            {lang === 'id'
+              ? '♻️ Siklus Air Tertutup: Evaporasi + Transpirasi → Kondensasi → Presipitasi → Infiltrasi & Sungai → Laut!'
+              : '♻️ Closed Water Cycle: Evaporation + Transpiration → Condensation → Precipitation → Infiltration & River → Ocean!'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['evap', 'transp', 'cond', 'precip', 'infilt'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
   switch (diagramId) {
     case 'plant-organs-types':
@@ -3510,6 +4304,12 @@ export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
       return <SoundEchoStudio3DDiagram lang={lang} />;
     case 'sound-ear-cutaway-3d':
       return <SoundEarCutaway3DDiagram lang={lang} />;
+    case 'eco-foodweb-3d':
+      return <EcoFoodWeb3DDiagram lang={lang} />;
+    case 'eco-symbiosis-3d':
+      return <EcoSymbiosis3DDiagram lang={lang} />;
+    case 'eco-watercycle-3d':
+      return <EcoWaterCycle3DDiagram lang={lang} />;
     default:
       return null;
   }
