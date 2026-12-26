@@ -3,95 +3,221 @@ import { LangMode } from '../../types/curriculum';
 import { Bi } from '../CollageDecor';
 
 const BUDGET_ITEMS = [
-  { id: 'rice', emoji: '🍚', name: { en: 'Healthy Lunch & Water', id: 'Makan Sehat & Air Bersih' }, type: 'primary' as const },
-  { id: 'uniform', emoji: '👕', name: { en: 'School Clothes', id: 'Pakaian Layak' }, type: 'primary' as const },
-  { id: 'house', emoji: '🏠', name: { en: 'Safe Family Home', id: 'Rumah Tempat Tinggal' }, type: 'primary' as const },
-  { id: 'books', emoji: '📚', name: { en: 'Study Books & Backpack', id: 'Buku Pelajaran & Tas' }, type: 'secondary' as const },
-  { id: 'bike', emoji: '🚲', name: { en: 'Bicycle to School', id: 'Sepeda ke Sekolah' }, type: 'secondary' as const },
-  { id: 'console', emoji: '🎮', name: { en: 'Rare Game Skin', id: 'Skin Game Langka' }, type: 'tertiary' as const },
-  { id: 'diamond', emoji: '💎', name: { en: 'Luxury Toy Watch', id: 'Jam Mainan Mewah' }, type: 'tertiary' as const },
+  {
+    id: 'rice', emoji: '🍚', name: { en: 'Healthy Lunch & Water', id: 'Makan Sehat & Air Bersih' }, type: 'primary' as const,
+    reason: { en: 'Food & clean water (Pangan) are Primary Needs required to survive every day!', id: 'Pangan & air bersih adalah Kebutuhan Primer yang wajib dipenuhi agar tetap hidup!' },
+  },
+  {
+    id: 'uniform', emoji: '👕', name: { en: 'Everyday Clothing', id: 'Pakaian Sehari-hari' }, type: 'primary' as const,
+    reason: { en: 'Clothing (Sandang) protects our body from heat & rain — a core Primary Need!', id: 'Pakaian (Sandang) melindungi tubuh dari panas & hujan — termasuk Kebutuhan Primer!' },
+  },
+  {
+    id: 'house', emoji: '🏠', name: { en: 'Safe Family Home', id: 'Rumah Tempat Tinggal' }, type: 'primary' as const,
+    reason: { en: 'Shelter (Papan) keeps families safe — one of the 3 Primary Needs!', id: 'Rumah (Papan) melindungi keluarga — salah satu dari 3 Kebutuhan Primer!' },
+  },
+  {
+    id: 'books', emoji: '📚', name: { en: 'Study Books & Backpack', id: 'Buku Pelajaran & Tas' }, type: 'secondary' as const,
+    reason: { en: 'Books & backpacks support school learning comfortably — Secondary Need!', id: 'Buku & tas menunjang kenyamanan belajar setelah primer terpenuhi — Kebutuhan Sekunder!' },
+  },
+  {
+    id: 'bike', emoji: '🚲', name: { en: 'Bicycle to School', id: 'Sepeda ke Sekolah' }, type: 'secondary' as const,
+    reason: { en: 'A bicycle makes travel easier & healthier — Secondary Need!', id: 'Sepeda memudahkan perjalanan ke sekolah — termasuk Kebutuhan Sekunder!' },
+  },
+  {
+    id: 'console', emoji: '🎮', name: { en: 'Rare Game Skin', id: 'Skin Game Langka' }, type: 'tertiary' as const,
+    reason: { en: 'Digital game skins are fun luxury extras you can live without — Tertiary Want!', id: 'Skin game langka hanya kesenangan/kemewahan pelengkap — Keinginan (Tersier)!' },
+  },
+  {
+    id: 'diamond', emoji: '💎', name: { en: 'Luxury Toy Watch', id: 'Jam Mainan Mewah' }, type: 'tertiary' as const,
+    reason: { en: 'Luxury accessories are Tertiary Wants — always fulfill Needs first!', id: 'Aksesori mewah adalah Kebutuhan Tersier — selalu dahulukan Primer & Sekunder!' },
+  },
 ];
 
+// Authentic custom mini-SVG Nusantara cultural emblems (no Japanese castle emoji!)
+const HeritageEmblem: React.FC<{ id: string }> = ({ id }) => {
+  switch (id) {
+    case 'gadang':
+      return (
+        <svg viewBox="0 0 80 80" className="w-16 h-16">
+          {/* Authentic Minangkabau Rumah Gadang Gonjong curved roof */}
+          <path d="M6,38 Q22,38 26,12 Q32,34 40,26 Q48,34 54,12 Q58,38 74,38 L66,46 L14,46 Z" fill="#B83227" stroke="#1F2933" strokeWidth="2.5" strokeLinejoin="round" />
+          <rect x="16" y="46" width="48" height="20" fill="#D9A76A" stroke="#1F2933" strokeWidth="2.5" />
+          <rect x="34" y="52" width="12" height="14" fill="#7C4A27" stroke="#1F2933" strokeWidth="2" />
+          <line x1="22" y1="66" x2="22" y2="74" stroke="#1F2933" strokeWidth="3" />
+          <line x1="58" y1="66" x2="58" y2="74" stroke="#1F2933" strokeWidth="3" />
+        </svg>
+      );
+    case 'subak':
+      return (
+        <svg viewBox="0 0 80 80" className="w-16 h-16">
+          <path d="M8,64 Q40,50 72,64 L72,72 L8,72 Z" fill="#2E7D32" stroke="#1F2933" strokeWidth="2" />
+          <path d="M12,50 Q40,38 68,50 L72,62 Q40,50 8,62 Z" fill="#559B38" stroke="#1F2933" strokeWidth="2" />
+          <path d="M18,36 Q40,26 62,36 L68,48 Q40,38 12,48 Z" fill="#81C748" stroke="#1F2933" strokeWidth="2" />
+          <path d="M36,24 Q42,40 38,68" fill="none" stroke="#38BDF8" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="62" cy="18" r="9" fill="#F7CB3D" stroke="#1F2933" strokeWidth="2" />
+        </svg>
+      );
+    case 'batik':
+      return (
+        <svg viewBox="0 0 80 80" className="w-16 h-16">
+          <rect x="10" y="10" width="60" height="60" rx="10" fill="#7C3F19" stroke="#1F2933" strokeWidth="2.5" />
+          {/* Classic Kawung / Parang golden motif */}
+          <ellipse cx="40" cy="28" rx="8" ry="12" fill="#F7CB3D" stroke="#1F2933" strokeWidth="1.5" />
+          <ellipse cx="40" cy="52" rx="8" ry="12" fill="#F7CB3D" stroke="#1F2933" strokeWidth="1.5" />
+          <ellipse cx="28" cy="40" rx="12" ry="8" fill="#F7CB3D" stroke="#1F2933" strokeWidth="1.5" />
+          <ellipse cx="52" cy="40" rx="12" ry="8" fill="#F7CB3D" stroke="#1F2933" strokeWidth="1.5" />
+          <circle cx="40" cy="40" r="5" fill="#EE7B24" stroke="#1F2933" strokeWidth="1.5" />
+        </svg>
+      );
+    case 'honai':
+      return (
+        <svg viewBox="0 0 80 80" className="w-16 h-16">
+          {/* Papua Honai dome thatched roof */}
+          <path d="M12,46 C12,18 68,18 68,46 Z" fill="#D98B3A" stroke="#1F2933" strokeWidth="2.5" />
+          <rect x="20" y="46" width="40" height="24" fill="#8C5A34" stroke="#1F2933" strokeWidth="2.5" />
+          <path d="M34,70 L34,54 Q40,49 46,54 L46,70 Z" fill="#1F2933" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 80 80" className="w-16 h-16">
+          {/* Bugis-Makassar Phinisi Sailboat */}
+          <path d="M10,56 L70,56 L60,68 L20,68 Z" fill="#8C5A34" stroke="#1F2933" strokeWidth="2.5" />
+          <line x1="34" y1="56" x2="34" y2="16" stroke="#1F2933" strokeWidth="3" />
+          <line x1="52" y1="56" x2="52" y2="24" stroke="#1F2933" strokeWidth="3" />
+          <polygon points="34,18 14,50 34,50" fill="#FFFDF7" stroke="#1F2933" strokeWidth="2" />
+          <polygon points="52,26 36,50 52,50" fill="#FCE068" stroke="#1F2933" strokeWidth="2" />
+          <path d="M6,72 Q22,66 40,72 T74,72" fill="none" stroke="#224E7A" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+      );
+  }
+};
+
 const HERITAGE_CARDS = [
-  { id: 'gadang', emoji: '🏯', region: 'Sumatera Barat', name: 'Rumah Gadang & Tari Piring', desc: { en: 'Minangkabau buffalo-horn curved roofs designed to shed heavy tropical rain!', id: 'Atap melengkung bagai tanduk kerbau khas Minangkabau yang kokoh menghadapi hujan tropis!' } },
-  { id: 'subak', emoji: '🌾', region: 'Bali', name: 'Sistem Irigasi Subak', desc: { en: 'UNESCO World Heritage community water-sharing keeping Balinese rice terraces fertile!', id: 'Warisan Dunia UNESCO untuk pembagian air sawah terasering Bali secara adil dan harmonis!' } },
-  { id: 'batik', emoji: '🎨', region: 'Jawa Tengah / DIY', name: 'Batik Tulis & Rumah Joglo', desc: { en: 'Wax-resist cloth art with deep philosophy & spacious Joglo timber architecture!', id: 'Seni kain batik tulis penuh makna filosofis & arsitektur kayu Rumah Joglo!' } },
-  { id: 'honai', emoji: '🛖', region: 'Papua', name: 'Rumah Honai & Tari Sajojo', desc: { en: 'Warm dome-shaped wooden huts keeping families cozy in Papua’s misty mountain highlands!', id: 'Rumah kayu berkubah hangat di dataran tinggi pegunungan Papua yang sejuk!' } },
-  { id: 'pinisi', emoji: '⛵', region: 'Sulawesi Selatan', name: 'Kapal Pinisi & Rumah Tongkonan', desc: { en: 'Legendary wooden sailing ships built by Bugis-Makassar master mariners!', id: 'Kapal layar kayu legendaris karya pelaut ulung Bugis-Makassar yang mendunia!' } },
+  { id: 'gadang', region: 'Sumatera Barat', name: 'Rumah Gadang & Tari Piring', desc: { en: 'Minangkabau buffalo-horn curved "gonjong" roofs designed to shed heavy tropical rain!', id: 'Atap "gonjong" melengkung bagai tanduk kerbau khas Minangkabau yang kokoh menghadapi hujan tropis!' } },
+  { id: 'subak', region: 'Bali', name: 'Sistem Irigasi Subak', desc: { en: 'UNESCO World Heritage community water-sharing keeping Balinese rice terraces fertile!', id: 'Warisan Dunia UNESCO untuk pembagian air sawah terasering Bali secara adil dan harmonis!' } },
+  { id: 'batik', region: 'Jawa Tengah / DIY', name: 'Batik Tulis & Rumah Joglo', desc: { en: 'Wax-resist cloth art with deep philosophy (Kawung & Parang motifs) & spacious Joglo timber architecture!', id: 'Seni kain batik tulis penuh makna filosofis (motif Kawung & Parang) serta Rumah Joglo!' } },
+  { id: 'honai', region: 'Papua', name: 'Rumah Honai & Tari Sajojo', desc: { en: 'Warm dome-shaped wooden huts keeping families cozy in Papua’s misty mountain highlands!', id: 'Rumah kayu berkubah hangat di dataran tinggi pegunungan Papua yang sejuk!' } },
+  { id: 'pinisi', region: 'Sulawesi Selatan', name: 'Kapal Pinisi & Tongkonan', desc: { en: 'Legendary wooden sailing ships built by Bugis-Makassar master mariners recognized by UNESCO!', id: 'Kapal layar kayu legendaris karya pelaut ulung Bugis-Makassar yang diakui UNESCO!' } },
+];
+
+const SUPPLY_CHAINS = [
+  {
+    id: 'rice-chain', emoji: '🌾', product: { en: 'Paddy Rice → Nasi Uduk', id: 'Padi Sawah → Nasi Uduk' },
+    prod: { emoji: '👨‍🌾', en: 'Farmers grow & harvest golden rice paddy in villages', id: 'Petani menanam & memanen padi di sawah desa' },
+    dist: { emoji: '🚚', en: 'Rice mills & cargo trucks deliver rice sacks to markets', id: 'Penggilingan & truk menyalurkan beras ke pasar kota' },
+    cons: { emoji: '🍽️', en: 'Families cook warm rice for nutritious daily meals!', id: 'Keluarga memasak dan menyantap nasi bergizi!' },
+  },
+  {
+    id: 'fish-chain', emoji: '🐟', product: { en: 'Ocean Tuna → Grilled Fish', id: 'Ikan Tuna Laut → Ikan Bakar' },
+    prod: { emoji: '⛵', en: 'Coastal fishers catch fresh ocean tuna at dawn', id: 'Nelayan pesisir menangkap ikan tuna segar saat fajar' },
+    dist: { emoji: '🧊', en: 'Cold-box vans & fish markets distribute fresh fish inland', id: 'Mobil boks es & pedagang pasar menyalurkan ikan ke kota' },
+    cons: { emoji: '😋', en: 'Families enjoy protein-rich grilled fish at dinner!', id: 'Keluarga menikmati ikan bakar kaya protein!' },
+  },
+  {
+    id: 'batik-chain', emoji: '🎨', product: { en: 'Batik Cloth → School Uniform', id: 'Kain Batik → Seragam Sekolah' },
+    prod: { emoji: '🧵', en: 'Pekalongan artisans wax-draw & dye traditional Batik', id: 'Perajin Pekalongan membatik & mewarnai kain tradisional' },
+    dist: { emoji: '🏪', en: 'Cooperatives & online shops ship Batik across Indonesia & abroad', id: 'Koperasi & toko mengirim batik ke seluruh Indonesia & ekspor' },
+    cons: { emoji: '🎒', en: 'Students proudly wear Batik on Nusantara Culture Day!', id: 'Siswa bangga mengenakan Batik di sekolah!' },
+  },
 ];
 
 export const CultureEconomyLab: React.FC<{ lang: LangMode; onInteract?: () => void }> = ({ lang, onInteract }) => {
-  const [subTab, setSubTab] = useState<'needs' | 'heritage'>('needs');
+  const [subTab, setSubTab] = useState<'needs' | 'chain' | 'heritage'>('needs');
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [lastFeedback, setLastFeedback] = useState<{ ok: boolean; text: { en: string; id: string } } | null>(null);
   const [activeHeritage, setActiveHeritage] = useState(HERITAGE_CARDS[0]);
+  const [chainIdx, setChainIdx] = useState(0);
 
   const correctCount = BUDGET_ITEMS.filter((it) => answers[it.id] === it.type).length;
+  const activeChain = SUPPLY_CHAINS[chainIdx];
 
   return (
     <div className="scrapbook-card rounded-2xl p-5 bg-[#FFFDF7] space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="inline-block px-3 py-1 rounded-full text-xs font-fun font-bold bg-[#FFF0DB] text-[#B84710] border border-[#EE7B24]">
-            🎭 <Bi inline lang={lang} text={{ en: 'Social Studies Studio: Economy & Nusantara Heritage', id: 'Studio IPS: Ekonomi Cerdas & Warisan Budaya Nusantara' }} />
+            🎭 <Bi inline lang={lang} text={{ en: 'Social Studies Studio: Economy, Trade & Nusantara Heritage', id: 'Studio IPS: Ekonomi Cerdas, Rantai Dagang & Budaya Nusantara' }} />
           </span>
           <h3 className="text-xl font-editorial font-bold mt-1.5">
-            <Bi lang={lang} text={{ en: 'Sort Needs vs. Wants & Explore Nusantara Culture!', id: 'Kelompokkan Kebutuhan & Jelajahi Budaya Nusantara!' }} />
+            <Bi lang={lang} text={{ en: 'Sort Needs, Trace Economic Chains & Explore Nusantara!', id: 'Kelompokkan Kebutuhan, Lacak Ekonomi & Jelajahi Nusantara!' }} />
           </h3>
         </div>
-        <div className="flex gap-2">
-          <button
-            onClick={() => { setSubTab('needs'); onInteract?.(); }}
-            className={`px-3.5 py-2 rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer ${
-              subTab === 'needs' ? 'bg-[#EE7B24] text-white shadow-[3px_3px_0px_#1F2933]' : 'bg-white'
-            }`}
-          >
-            💰 Needs vs. Wants
-          </button>
-          <button
-            onClick={() => { setSubTab('heritage'); onInteract?.(); }}
-            className={`px-3.5 py-2 rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer ${
-              subTab === 'heritage' ? 'bg-[#3A7D34] text-white shadow-[3px_3px_0px_#1F2933]' : 'bg-white'
-            }`}
-          >
-            🏝️ Nusantara Culture
-          </button>
+        <div className="flex flex-wrap gap-2">
+          {[
+            { id: 'needs', label: '💰 Needs vs. Wants' },
+            { id: 'chain', label: '🚚 Supply Chain' },
+            { id: 'heritage', label: '🏝️ Nusantara Heritage' },
+          ].map((t) => (
+            <button
+              key={t.id}
+              onClick={() => { setSubTab(t.id as 'needs' | 'chain' | 'heritage'); onInteract?.(); }}
+              className={`px-3.5 py-2 min-h-[42px] rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer ${
+                subTab === t.id ? 'bg-[#EE7B24] text-white shadow-[3px_3px_0px_#1F2933]' : 'bg-white hover:bg-[#FFF0DB]'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
         </div>
       </div>
 
+      {/* TAB 1: NEEDS VS WANTS WITH EXPLANATIONS */}
       {subTab === 'needs' && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between rounded-xl bg-[#FFF8D6] border-2 border-[#1F2933] px-4 py-2.5 text-sm font-fun font-bold">
-            <span>🎯 <Bi inline lang={lang} text={{ en: 'Classify each item: Primary (Primer), Secondary (Sekunder), or Want (Tersier)!', id: 'Klasifikasikan tiap benda: Primer, Sekunder, atau Tersier!' }} /></span>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#FFF8D6] border-2 border-[#1F2933] px-4 py-2.5 text-sm font-fun font-bold">
+            <span>🎯 <Bi inline lang={lang} text={{ en: 'Sort each item into Primer, Sekunder, or Tersier — get instant feedback!', id: 'Pilih Primer, Sekunder, atau Tersier — lihat alasan langsung!' }} /></span>
             <span className="px-3 py-0.5 rounded-full bg-white border border-[#1F2933] text-[#2B6E2A]">
               {correctCount} / {BUDGET_ITEMS.length} ✓
             </span>
           </div>
+
+          {lastFeedback && (
+            <div className={`rounded-xl border-2 px-4 py-3 text-xs sm:text-sm font-bold ${
+              lastFeedback.ok ? 'bg-[#E5F6DF] border-[#3A7D34] text-[#1D5A20]' : 'bg-[#FEE2E2] border-[#DC2626] text-[#991B1B]'
+            }`}>
+              {lastFeedback.ok ? '✅ ' : '💡 '}
+              <Bi inline lang={lang} text={lastFeedback.text} />
+            </div>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {BUDGET_ITEMS.map((item) => {
               const picked = answers[item.id];
               const isRight = picked === item.type;
               return (
-                <div key={item.id} className={`rounded-2xl border-2 border-[#1F2933] p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 ${
+                <div key={item.id} className={`rounded-2xl border-2 border-[#1F2933] p-3.5 space-y-2 ${
                   picked ? (isRight ? 'bg-[#E5F6DF]' : 'bg-[#FEE2E2]') : 'bg-[#FAF5E8]'
                 }`}>
-                  <div className="font-fun font-bold text-sm">
-                    <span className="text-xl mr-2">{item.emoji}</span>
-                    {lang === 'id' ? item.name.id : item.name.en}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-fun font-bold text-sm">
+                      <span className="text-xl mr-2">{item.emoji}</span>
+                      {lang === 'id' ? item.name.id : item.name.en}
+                    </div>
+                    <div className="flex gap-1.5">
+                      {(['primary', 'secondary', 'tertiary'] as const).map((cat) => (
+                        <button
+                          key={cat}
+                          onClick={() => {
+                            setAnswers((prev) => ({ ...prev, [item.id]: cat }));
+                            setLastFeedback({ ok: cat === item.type, text: item.reason });
+                            onInteract?.();
+                          }}
+                          className={`px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-fun font-bold border border-[#1F2933] cursor-pointer ${
+                            picked === cat ? 'bg-[#224E7A] text-white' : 'bg-white hover:bg-[#FFF8D6]'
+                          }`}
+                        >
+                          {cat === 'primary' ? 'Primer' : cat === 'secondary' ? 'Sekunder' : 'Tersier'}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                  <div className="flex gap-1.5">
-                    {(['primary', 'secondary', 'tertiary'] as const).map((cat) => (
-                      <button
-                        key={cat}
-                        onClick={() => { setAnswers((prev) => ({ ...prev, [item.id]: cat })); onInteract?.(); }}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-fun font-bold border border-[#1F2933] cursor-pointer ${
-                          picked === cat ? 'bg-[#224E7A] text-white' : 'bg-white hover:bg-[#FFF8D6]'
-                        }`}
-                      >
-                        {cat === 'primary' ? 'Primer' : cat === 'secondary' ? 'Sekunder' : 'Tersier'}
-                      </button>
-                    ))}
-                  </div>
+                  {picked && (
+                    <p className="text-[11px] font-semibold opacity-90">
+                      {isRight ? '✓ ' : '✗ '}
+                      {lang === 'id' ? item.reason.id : item.reason.en}
+                    </p>
+                  )}
                 </div>
               );
             })}
@@ -99,26 +225,64 @@ export const CultureEconomyLab: React.FC<{ lang: LangMode; onInteract?: () => vo
         </div>
       )}
 
+      {/* TAB 2: ECONOMIC SUPPLY CHAIN SIMULATOR */}
+      {subTab === 'chain' && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {SUPPLY_CHAINS.map((c, idx) => (
+              <button
+                key={c.id}
+                onClick={() => { setChainIdx(idx); onInteract?.(); }}
+                className={`p-3 rounded-xl border-2 border-[#1F2933] font-fun font-bold text-xs sm:text-sm cursor-pointer ${
+                  chainIdx === idx ? 'bg-[#F7CB3D] shadow-[3px_3px_0px_#1F2933]' : 'bg-white hover:bg-[#FFF8D6]'
+                }`}
+              >
+                {c.emoji} {lang === 'id' ? c.product.id : c.product.en}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+            <div className="rounded-2xl border-2 border-[#3A7D34] bg-[#E5F6DF] p-5 space-y-2">
+              <div className="text-4xl">{activeChain.prod.emoji}</div>
+              <div className="font-fun font-bold text-xs uppercase text-[#1D5A20]">1. Production / Produksi</div>
+              <p className="text-xs sm:text-sm font-bold"><Bi lang={lang} text={activeChain.prod} idClassName="text-xs italic opacity-85 mt-1" /></p>
+            </div>
+            <div className="rounded-2xl border-2 border-[#EE7B24] bg-[#FFF0DB] p-5 space-y-2">
+              <div className="text-4xl">{activeChain.dist.emoji}</div>
+              <div className="font-fun font-bold text-xs uppercase text-[#B84710]">2. Distribution / Distribusi</div>
+              <p className="text-xs sm:text-sm font-bold"><Bi lang={lang} text={activeChain.dist} idClassName="text-xs italic opacity-85 mt-1" /></p>
+            </div>
+            <div className="rounded-2xl border-2 border-[#224E7A] bg-[#E3F1FA] p-5 space-y-2">
+              <div className="text-4xl">{activeChain.cons.emoji}</div>
+              <div className="font-fun font-bold text-xs uppercase text-[#1D476E]">3. Consumption / Konsumsi</div>
+              <p className="text-xs sm:text-sm font-bold"><Bi lang={lang} text={activeChain.cons} idClassName="text-xs italic opacity-85 mt-1" /></p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: AUTHENTIC NUSANTARA HERITAGE EMBLEMS */}
       {subTab === 'heritage' && (
         <div className="space-y-4">
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             {HERITAGE_CARDS.map((h) => (
               <button
                 key={h.id}
                 onClick={() => { setActiveHeritage(h); onInteract?.(); }}
-                className={`p-3 rounded-2xl border-2 border-[#1F2933] text-center cursor-pointer transition ${
+                className={`p-3 rounded-2xl border-2 border-[#1F2933] flex flex-col items-center cursor-pointer transition ${
                   activeHeritage.id === h.id ? 'bg-[#F7CB3D] shadow-[3px_3px_0px_#1F2933] -translate-y-0.5' : 'bg-white hover:bg-[#FFF8D6]'
                 }`}
               >
-                <div className="text-3xl">{h.emoji}</div>
-                <div className="font-fun font-bold text-xs mt-1">{h.region}</div>
+                <HeritageEmblem id={h.id} />
+                <div className="font-fun font-bold text-xs mt-1 text-center">{h.region}</div>
               </button>
             ))}
           </div>
 
           <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-5 flex flex-col sm:flex-row items-center gap-4">
-            <div className="text-6xl bg-white w-24 h-24 rounded-2xl border-2 border-[#1F2933] flex items-center justify-center shrink-0">
-              {activeHeritage.emoji}
+            <div className="bg-white w-24 h-24 rounded-2xl border-2 border-[#1F2933] flex items-center justify-center shrink-0">
+              <HeritageEmblem id={activeHeritage.id} />
             </div>
             <div>
               <span className="px-2.5 py-0.5 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34] font-fun font-bold text-xs">

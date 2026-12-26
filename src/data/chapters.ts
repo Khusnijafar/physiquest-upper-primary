@@ -2,14 +2,32 @@ import { CHAPTERS_PART_1 } from './chaptersPart1';
 import { CHAPTERS_PART_2 } from './chaptersPart2';
 import { CHAPTERS_IPAS_NEW_1 } from './chaptersIpasNew1';
 import { CHAPTERS_IPAS_NEW_2 } from './chaptersIpasNew2';
+import { ENGLISH_VIDEO_ANSWERS, INDONESIAN_CHAPTER_VIDEOS } from './indonesianVideos';
 import { Chapter, GradeLevel, IpasStrand, QuizQuestion } from '../types/curriculum';
 
-export const CHAPTERS: Chapter[] = [
+const rawChapters: Chapter[] = [
   ...CHAPTERS_IPAS_NEW_1,
   ...CHAPTERS_PART_1,
   ...CHAPTERS_IPAS_NEW_2,
   ...CHAPTERS_PART_2,
 ].sort((a, b) => a.number - b.number);
+
+// Automatically upgrade every chapter image path to optimized .webp AND attach each chapter's
+// verified Bahasa Indonesia YouTube video + self-check model answers for all 36 videos!
+export const CHAPTERS: Chapter[] = rawChapters.map((ch) => {
+  const webpImage = ch.image.replace(/\.(jpg|jpeg|png|svg)$/i, '.webp');
+  const idVideo = INDONESIAN_CHAPTER_VIDEOS[ch.id];
+  const enrichedEnVideos = ch.videos.map((v) => ({
+    ...v,
+    videoLang: 'en' as const,
+    watchAnswers: v.watchAnswers || ENGLISH_VIDEO_ANSWERS[v.id],
+  }));
+  return {
+    ...ch,
+    image: webpImage,
+    videos: idVideo ? [idVideo, ...enrichedEnVideos] : enrichedEnVideos,
+  };
+});
 
 export const ALL_QUIZ_QUESTIONS: QuizQuestion[] = CHAPTERS.flatMap((c) => c.quiz);
 

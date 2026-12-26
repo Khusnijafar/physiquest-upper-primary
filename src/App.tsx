@@ -1,12 +1,21 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { CHAPTERS } from './data/chapters';
 import { LangMode, UserProgress } from './types/curriculum';
 import { Header, NavTab } from './components/Header';
 import { HomeView } from './components/HomeView';
-import { ChapterView } from './components/ChapterView';
-import { PhysicsLabHub } from './components/labs/PhysicsLabHub';
-import { TestArenaView } from './components/TestArenaView';
-import { GlossaryBadgesView } from './components/GlossaryBadgesView';
+
+const ChapterView = lazy(() =>
+  import('./components/ChapterView').then((m) => ({ default: m.ChapterView }))
+);
+const PhysicsLabHub = lazy(() =>
+  import('./components/labs/PhysicsLabHub').then((m) => ({ default: m.PhysicsLabHub }))
+);
+const TestArenaView = lazy(() =>
+  import('./components/TestArenaView').then((m) => ({ default: m.TestArenaView }))
+);
+const GlossaryBadgesView = lazy(() =>
+  import('./components/GlossaryBadgesView').then((m) => ({ default: m.GlossaryBadgesView }))
+);
 
 const DEFAULT_PROGRESS: UserProgress = {
   xp: 20,
@@ -78,13 +87,13 @@ export default function App() {
     });
   };
 
+  // Note: Per-question XP is already added live via onInstantXp, so completion saves best scores cleanly!
   const handleChapterQuizComplete = (chapterId: string, score: number, total: number) => {
     setProgress((p) => {
       const prev = p.chapterQuizBest[chapterId];
       const best = !prev || score > prev.score ? { score, total } : prev;
       return {
         ...p,
-        xp: p.xp + score * 15,
         chapterQuizBest: { ...p.chapterQuizBest, [chapterId]: best },
       };
     });
@@ -96,7 +105,6 @@ export default function App() {
       const best = !prev || score > prev.score ? { score, total } : prev;
       return {
         ...p,
-        xp: p.xp + score * 10,
         chapterTFBest: { ...p.chapterTFBest, [chapterId]: best },
       };
     });
@@ -129,21 +137,20 @@ export default function App() {
   const handleMegaExamDone = (score: number, total: number) => {
     setProgress((p) => {
       const best = !p.megaExamBest || score > p.megaExamBest.score ? { score, total } : p.megaExamBest;
-      return { ...p, xp: p.xp + score * 15, megaExamBest: best };
+      return { ...p, megaExamBest: best };
     });
   };
 
   const handleFairTestDone = (score: number, total: number) => {
     setProgress((p) => {
       const best = !p.fairTestBest || score > p.fairTestBest.score ? { score, total } : p.fairTestBest;
-      return { ...p, xp: p.xp + score * 15, fairTestBest: best };
+      return { ...p, fairTestBest: best };
     });
   };
 
   const handleLightningDone = (score: number) => {
     setProgress((p) => ({
       ...p,
-      xp: p.xp + score * 10,
       lightningHighScore: Math.max(p.lightningHighScore, score),
     }));
   };
@@ -162,7 +169,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col pb-20 md:pb-0">
       <Header
         activeTab={activeTab}
         onNavigate={handleNavigate}
@@ -181,53 +188,62 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'chapter' && (
-          <ChapterView
-            chapter={activeChapter}
-            lang={lang}
-            progress={progress}
-            onSelectChapter={handleSelectChapter}
-            onVideoWatched={handleVideoWatched}
-            onLabTried={handleLabTried}
-            onQuizComplete={handleChapterQuizComplete}
-            onTFComplete={handleChapterTFComplete}
-            onMatchComplete={handleMatchComplete}
-            onVocabToggle={handleVocabToggle}
-            onBonusXp={addXp}
-          />
-        )}
+        <Suspense
+          fallback={
+            <div className="max-w-4xl mx-auto px-4 py-16 text-center font-fun font-bold text-lg text-[#224E7A]">
+              🌏 Loading IPASQuest studio...
+            </div>
+          }
+        >
+          {activeTab === 'chapter' && (
+            <ChapterView
+              chapter={activeChapter}
+              lang={lang}
+              progress={progress}
+              onSelectChapter={handleSelectChapter}
+              onVideoWatched={handleVideoWatched}
+              onLabTried={handleLabTried}
+              onQuizComplete={handleChapterQuizComplete}
+              onTFComplete={handleChapterTFComplete}
+              onMatchComplete={handleMatchComplete}
+              onVocabToggle={handleVocabToggle}
+              onBonusXp={addXp}
+            />
+          )}
 
-        {activeTab === 'labs' && (
-          <PhysicsLabHub
-            lang={lang}
-            labsTried={progress.labsTried}
-            onLabTried={handleLabTried}
-          />
-        )}
+          {activeTab === 'labs' && (
+            <PhysicsLabHub
+              lang={lang}
+              labsTried={progress.labsTried}
+              onLabTried={handleLabTried}
+            />
+          )}
 
-        {activeTab === 'tests' && (
-          <TestArenaView
-            lang={lang}
-            progress={progress}
-            onChapterQuizDone={handleChapterQuizComplete}
-            onMegaExamDone={handleMegaExamDone}
-            onFairTestDone={handleFairTestDone}
-            onLightningDone={handleLightningDone}
-            onMythSolved={handleMythSolved}
-          />
-        )}
+          {activeTab === 'tests' && (
+            <TestArenaView
+              lang={lang}
+              progress={progress}
+              onChapterQuizDone={handleChapterQuizComplete}
+              onMegaExamDone={handleMegaExamDone}
+              onFairTestDone={handleFairTestDone}
+              onLightningDone={handleLightningDone}
+              onMythSolved={handleMythSolved}
+              onInstantXp={addXp}
+            />
+          )}
 
-        {activeTab === 'glossary' && (
-          <GlossaryBadgesView
-            lang={lang}
-            progress={progress}
-            onResetProgress={handleResetProgress}
-          />
-        )}
+          {activeTab === 'glossary' && (
+            <GlossaryBadgesView
+              lang={lang}
+              progress={progress}
+              onResetProgress={handleResetProgress}
+            />
+          )}
+        </Suspense>
       </main>
 
       {/* Playful Scrapbook Footer */}
-      <footer className="bg-[#1F2933] text-[#FAF5E8] border-t-4 border-[#F7CB3D] py-8 mt-auto">
+      <footer className="bg-[#1F2933] text-[#FAF5E8] border-t-4 border-[#F7CB3D] py-8 mt-auto print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div>
             <div className="font-editorial font-extrabold text-xl">
@@ -239,7 +255,7 @@ export default function App() {
           </div>
           <div className="flex flex-wrap justify-center gap-2 text-xs font-fun font-bold">
             <span className="px-3 py-1 rounded-full bg-white/10">12 IPAS Chapters</span>
-            <span className="px-3 py-1 rounded-full bg-white/10">24 Kid YouTube Lessons</span>
+            <span className="px-3 py-1 rounded-full bg-white/10">36 YT Videos (ID + EN)</span>
             <span className="px-3 py-1 rounded-full bg-white/10">12 Interactive Labs</span>
             <span className="px-3 py-1 rounded-full bg-white/10">265+ Tests</span>
           </div>

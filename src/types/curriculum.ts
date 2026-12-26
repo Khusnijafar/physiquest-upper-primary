@@ -10,11 +10,13 @@ export interface BiText {
 export interface VideoLesson {
   id: string;
   youtubeId: string;
+  videoLang?: 'en' | 'id';
   title: BiText;
   channel: string;
   duration: string;
   summary: BiText;
   watchQuestions: BiText[];
+  watchAnswers?: BiText[];
 }
 
 export interface QuickCheck {

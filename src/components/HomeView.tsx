@@ -49,58 +49,58 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div className="space-y-0">
       {/* ================================================================ */}
-      {/* PANEL 1: SUN, MOUNTAINS & GREEN HILLS COLLAGE HERO               */}
+      {/* PANEL 1: SUN, MOUNTAINS & GREEN HILLS COLLAGE HERO (Above-Fold!) */}
       {/* ================================================================ */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#EDE6D3] via-[#F7EFE0] to-[#F3E4C6] pt-6 pb-20 sm:pt-10 sm:pb-28">
-        <div className="pointer-events-none absolute top-0 inset-x-0 h-28 bg-[radial-gradient(ellipse_at_top,_rgba(158,200,219,0.45),_transparent_70%)]" />
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#EDE6D3] via-[#F7EFE0] to-[#F3E4C6] pt-4 pb-16 sm:pt-6 sm:pb-22">
+        <div className="pointer-events-none absolute top-0 inset-x-0 h-24 bg-[radial-gradient(ellipse_at_top,_rgba(158,200,219,0.45),_transparent_70%)]" />
         <MountainHorizonBackdrop />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex justify-center mb-3 sm:mb-4">
-            <div className="relative flex items-center gap-3">
-              <HandDrawnSun className="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-md" />
+          <div className="flex justify-center mb-2.5 sm:mb-3">
+            <div className="relative flex items-center gap-2.5">
+              <HandDrawnSun className="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-md" />
               <div className="hidden sm:block px-4 py-1.5 rounded-full bg-[#FFFDF7] border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] font-fun font-bold text-xs text-[#1F2933]">
                 🇮🇩 Kurikulum Merdeka IPAS (Kelas 4, 5 & 6) × 🇬🇧 Cambridge Primary Science & Global Perspectives
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             {/* Left Torn-Paper Collage Note */}
             <div className="lg:col-span-6 relative">
               <WashiTape color="orange" className="absolute -top-3 left-10 -rotate-4 z-20" />
               <WashiTape color="blue" className="absolute -top-2 right-12 rotate-6 z-20" />
 
-              <div className="torn-note paper-grain px-6 py-8 sm:px-9 sm:py-10 border border-[#D8CBB0]">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9EC8DB]/45 border border-[#224E7A]/40 font-fun font-bold text-xs text-[#1D3E63] mb-3">
+              <div className="torn-note paper-grain px-5 py-6 sm:px-8 sm:py-7 border border-[#D8CBB0]">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9EC8DB]/45 border border-[#224E7A]/40 font-fun font-bold text-xs text-[#1D3E63] mb-2.5">
                   <Sparkles className="w-3.5 h-3.5 text-[#EE7B24]" />
-                  <Bi inline lang={lang} text={{ en: 'Complete Upper Primary IPAS • Grades 4, 5 & 6', id: 'IPAS SD Lengkap • Kelas 4, 5 & 6 Bilingual' }} />
+                  <Bi inline lang={lang} text={{ en: 'Bilingual IPAS • Grades 4, 5 & 6', id: 'IPAS SD Kelas 4, 5 & 6 Bilingual' }} />
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-extrabold leading-tight text-[#1F2933]">
+                <h1 className="text-2xl sm:text-4xl font-editorial font-extrabold leading-tight text-[#1F2933]">
                   <Bi
                     lang={lang}
                     text={{
                       en: 'Explore Science, Nature & Indonesia the Fun Way!',
                       id: 'Jelajahi IPA, Alam & Budaya Indonesia dengan Seru!',
                     }}
-                    idClassName="text-xl sm:text-2xl font-bold text-[#D95B24] italic mt-2 leading-snug"
+                    idClassName="text-lg sm:text-xl font-bold text-[#D95B24] italic mt-1.5 leading-snug"
                   />
                 </h1>
 
-                <p className="mt-4 text-sm sm:text-base font-semibold text-[#334155] leading-relaxed">
+                <p className="mt-3 text-sm font-semibold text-[#334155] leading-relaxed">
                   <Bi
                     lang={lang}
                     text={{
-                      en: 'Master Biology, Matter, Physics, Space, Indonesian Culture, Geography & History across Grades 4, 5 & 6 — packed with 24 YouTube lessons, 12 Virtual Labs, and 265+ interactive tests!',
-                      id: 'Kuasai Biologi, Wujud Zat, Fisika, Tata Surya, Budaya, Ekonomi, Geografi & Sejarah untuk Kelas 4, 5 & 6 — lengkap dengan 24 Video YouTube, 12 Lab Virtual, dan 265+ soal uji pemahaman!',
+                      en: 'Biology, Matter, Physics, Space, Culture, Geography & History — with 36 Bilingual YouTube lessons (ID & EN), 12 Interactive Labs, Audio Flashcards & 265+ Tests!',
+                      id: 'Biologi, Wujud Zat, Fisika, Tata Surya, Budaya, Geografi & Sejarah — lengkap 36 Video YouTube (ID & EN), 12 Lab Virtual, Audio Kosakata & 265+ Soal!',
                     }}
-                    idClassName="text-sm text-[#475569] italic mt-1.5"
+                    idClassName="text-xs sm:text-sm text-[#475569] italic mt-1"
                   />
                 </p>
 
                 {/* Quick Grade Jump Buttons */}
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-2">
                   {([4, 5, 6] as GradeLevel[]).map((g) => (
                     <button
                       key={g}
@@ -109,7 +109,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         setStrandFilter('all');
                         document.getElementById('chapter-explorer')?.scrollIntoView({ behavior: 'smooth' });
                       }}
-                      className={`px-3.5 py-2 rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] shadow-[2px_3px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer ${GRADE_META[g].bg}`}
+                      className={`px-3.5 py-2 min-h-[40px] rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] shadow-[2px_3px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer ${GRADE_META[g].bg}`}
                     >
                       {GRADE_META[g].emoji} {lang === 'id' ? GRADE_META[g].label.id : GRADE_META[g].label.en}
                     </button>
@@ -117,49 +117,49 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </div>
 
                 {/* Primary CTA Buttons */}
-                <div className="mt-4 flex flex-wrap gap-3">
+                <div className="mt-4 flex flex-wrap gap-2.5">
                   <button
                     onClick={() => onSelectChapter(CHAPTERS[0].id)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#EE7B24] hover:bg-[#D95B24] text-white font-fun font-bold text-sm sm:text-base border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-2xl bg-[#EE7B24] hover:bg-[#D95B24] text-white font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     <Bi inline lang={lang} text={{ en: 'Start Learning', id: 'Mulai Belajar' }} />
                   </button>
                   <button
                     onClick={() => onNavigate('tests')}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#F7CB3D] hover:bg-[#F5B82E] text-[#1F2933] font-fun font-bold text-sm sm:text-base border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-2xl bg-[#F7CB3D] hover:bg-[#F5B82E] text-[#1F2933] font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer"
                   >
                     <Trophy className="w-4 h-4" />
-                    <Bi inline lang={lang} text={{ en: 'Test Arena (265+ Qs)', id: 'Arena Uji Pemahaman' }} />
+                    <Bi inline lang={lang} text={{ en: 'Test Arena', id: 'Arena Tes' }} />
                   </button>
                   <button
                     onClick={() => onNavigate('labs')}
-                    className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#3A7D34] hover:bg-[#2B6229] text-white font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-2xl bg-[#3A7D34] hover:bg-[#2B6229] text-white font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer"
                   >
                     <FlaskConical className="w-4 h-4" />
-                    <Bi inline lang={lang} text={{ en: '12 Virtual Labs', id: '12 Lab Virtual' }} />
+                    <Bi inline lang={lang} text={{ en: '12 Labs', id: '12 Lab' }} />
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Right Framed IPAS Hero Collage Illustration */}
+            {/* Right Framed IPAS Hero Collage Illustration (WebP!) */}
             <div className="lg:col-span-6 relative">
               <WashiTape color="yellow" className="absolute -top-3 left-1/2 -translate-x-1/2 rotate-2 z-20 w-32" />
               <div className="relative rounded-3xl overflow-hidden sticker-frame rotate-1 hover:rotate-0 transition duration-300 bg-[#FFFDF7]">
                 <img
-                  src="/images/hero-ipas.jpg"
+                  src="/images/hero-ipas.webp"
                   alt="Upper Primary kids exploring leaves, Indonesian archipelago globe, circuits, magnets and rainbows in a colorful paper-cut collage"
                   className="w-full h-auto object-cover block"
                 />
-                <div className="bg-[#FFFDF7] border-t-2 border-[#1F2933] px-4 py-3 grid grid-cols-4 gap-2 text-center">
+                <div className="bg-[#FFFDF7] border-t-2 border-[#1F2933] px-4 py-2.5 grid grid-cols-4 gap-2 text-center">
                   <div>
                     <div className="font-fun font-bold text-base sm:text-lg text-[#D95B24]">12</div>
                     <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Bab IPAS' : 'Chapters'}</div>
                   </div>
                   <div>
-                    <div className="font-fun font-bold text-base sm:text-lg text-[#224E7A]">24</div>
-                    <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Video YT' : 'YT Videos'}</div>
+                    <div className="font-fun font-bold text-base sm:text-lg text-[#224E7A]">36</div>
+                    <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Video ID+EN' : 'YT (ID+EN)'}</div>
                   </div>
                   <div>
                     <div className="font-fun font-bold text-base sm:text-lg text-[#3A7D34]">12</div>
@@ -198,7 +198,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
               <button
                 onClick={() => onNavigate('tests')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#E5F6DF] hover:bg-[#D2F0C9] text-[#1D5A20] font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-[#E5F6DF] hover:bg-[#D2F0C9] text-[#1D5A20] font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
               >
                 📋 <Bi inline lang={lang} text={{ en: 'Try 12 Enquiry Detective Cases', id: 'Coba 12 Kasus Detektif Ilmiah' }} />
               </button>
@@ -248,7 +248,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </h2>
           </div>
 
-          {/* Progress Summary */}
           <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FFFDF7] border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933]">
             <div className="text-2xl">🌟</div>
             <div className="text-xs sm:text-sm font-fun font-bold">
@@ -263,7 +262,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
 
-        {/* GRADE TABS (Kelas 4, 5, 6) */}
+        {/* GRADE & STRAND FILTERS (>= 40px comfortable tap targets!) */}
         <div className="scrapbook-card rounded-3xl p-4 sm:p-5 bg-[#FFFDF7] mb-8 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-fun font-bold uppercase text-[#475569] mr-1">
@@ -273,7 +272,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <button
                 key={String(g)}
                 onClick={() => setGradeFilter(g)}
-                className={`px-4 py-2 rounded-2xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer transition ${
+                className={`px-4 py-2 min-h-[42px] rounded-2xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer transition ${
                   gradeFilter === g
                     ? 'bg-[#EE7B24] text-white shadow-[3px_3px_0px_#1F2933]'
                     : 'bg-[#FAF5E8] hover:bg-[#FFF5D6]'
@@ -292,7 +291,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </span>
             <button
               onClick={() => setStrandFilter('all')}
-              className={`px-3 py-1.5 rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer ${
+              className={`px-3.5 py-2 min-h-[38px] rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer ${
                 strandFilter === 'all' ? 'bg-[#224E7A] text-white' : 'bg-white hover:bg-[#E3F1FA]'
               }`}
             >
@@ -302,7 +301,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <button
                 key={st}
                 onClick={() => setStrandFilter(st)}
-                className={`px-3 py-1.5 rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+                className={`px-3.5 py-2 min-h-[38px] rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
                   strandFilter === st ? 'bg-[#224E7A] text-white' : 'bg-white hover:bg-[#FFF8D6]'
                 }`}
               >
@@ -321,7 +320,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </p>
             <button
               onClick={() => { setGradeFilter('all'); setStrandFilter('all'); }}
-              className="mt-3 px-4 py-2 rounded-xl bg-[#EE7B24] text-white font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
+              className="mt-3 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#EE7B24] text-white font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
             >
               Reset Filter
             </button>
@@ -351,6 +350,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     <img
                       src={ch.image}
                       alt={ch.title.en}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     />
                     <div className="absolute top-3 left-3 flex items-center gap-1.5">
@@ -389,7 +390,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     <div className="space-y-3">
                       <div className="flex flex-wrap gap-1.5 text-[11px] font-fun font-bold">
                         <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#FEE2E2] text-[#991B1B]">
-                          <Video className="w-3 h-3" /> 2 YT Videos
+                          <Video className="w-3 h-3" /> {ch.videos.length} YT (ID+EN)
                         </span>
                         <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#E5F6DF] text-[#1D5A20]">
                           <FlaskConical className="w-3 h-3" /> 1 Live Lab
@@ -440,14 +441,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </h2>
                 <p className="mt-3 text-sm sm:text-base font-semibold text-[#334155]">
                   <Bi lang={lang} text={{
-                    en: 'Take Grade 4, Grade 5, or Grade 6 IPAS exams, solve 12 Cambridge Enquiry Detective cases, smash 16 science & geography myths, and print your Official IPAS Mastery Certificate!',
-                    id: 'Ikuti Ujian IPAS khusus Kelas 4, Kelas 5, Kelas 6, atau gabungan! Pecahkan 12 kasus Detektif Ilmiah, bongkar 16 Mitos IPAS, dan cetak Sertifikat Penguasaan IPAS resmimu!',
+                    en: 'Take Grade 4, Grade 5, or Grade 6 IPAS exams with instant Answer Review & Domain Analysis, solve 12 Enquiry Detective cases, smash 16 myths, and print your Official Certificate!',
+                    id: 'Ikuti Ujian IPAS khusus Kelas 4, Kelas 5, atau Kelas 6 lengkap dengan Review Jawaban & Analisis Bidang, 12 Kasus Detektif, 16 Mitos IPAS, dan Sertifikat Resmi!',
                   }} idClassName="text-sm text-[#475569] italic mt-1" />
                 </p>
 
                 <button
                   onClick={() => onNavigate('tests')}
-                  className="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#224E7A] hover:bg-[#193B5E] text-white font-fun font-bold text-base border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] cursor-pointer"
+                  className="mt-6 inline-flex items-center gap-2 px-6 py-3.5 min-h-[48px] rounded-2xl bg-[#224E7A] hover:bg-[#193B5E] text-white font-fun font-bold text-base border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] cursor-pointer"
                 >
                   <Trophy className="w-5 h-5 text-[#F7CB3D]" />
                   <Bi inline lang={lang} text={{ en: 'Enter the IPAS Test Arena!', id: 'Masuk ke Arena Uji IPAS!' }} />
@@ -457,7 +458,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
                   { emoji: '📝', title: { en: '12 Chapter Quizzes', id: '12 Kuis Per Bab' }, sub: '96 MCQs + 72 T/F + 72 Match' },
-                  { emoji: '🏅', title: { en: 'Grade 4/5/6 Exams', id: 'Ujian Kelas 4, 5, 6' }, sub: 'With Printable Certificate!' },
+                  { emoji: '🏅', title: { en: 'Grade 4/5/6 Exams', id: 'Ujian Kelas 4, 5, 6' }, sub: 'With Review & Certificate!' },
                   { emoji: '🕵️', title: { en: 'Enquiry Detective', id: 'Detektif Ilmiah' }, sub: '12 Biology/Physics/IPS Cases' },
                   { emoji: '⚡', title: { en: '60s Arcade & Myths', id: 'Kuis Kilat & Mitos' }, sub: 'Speed Run + 16 IPAS Myths!' },
                 ].map((box, i) => (

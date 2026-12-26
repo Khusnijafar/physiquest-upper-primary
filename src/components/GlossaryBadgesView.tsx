@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { CHAPTERS, GRADE_META } from '../data/chapters';
+import { CHAPTERS, GRADE_META, STRAND_META } from '../data/chapters';
 import { ACHIEVEMENT_BADGES } from '../data/assessments';
-import { GradeLevel, LangMode, UserProgress } from '../types/curriculum';
+import { GradeLevel, IpasStrand, LangMode, UserProgress } from '../types/curriculum';
 import { Bi, WashiTape } from './CollageDecor';
-import { Search, Trophy, RotateCcw } from 'lucide-react';
+import { speakText } from '../utils/speech';
+import { Search, Trophy, RotateCcw, Volume2, Printer } from 'lucide-react';
 
 interface GlossaryBadgesViewProps {
   lang: LangMode;
@@ -75,8 +76,88 @@ export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
     return matchGrade && matchChapter && matchText;
   });
 
+  // Mini Rapor statistics by Grade & Domain
+  const getGradeStats = (g: GradeLevel) => {
+    const chs = CHAPTERS.filter((c) => c.grade === g);
+    const done = chs.filter((c) => {
+      const b = progress.chapterQuizBest[c.id];
+      return b && b.total > 0 && b.score / b.total >= 0.75;
+    }).length;
+    return { done, total: chs.length };
+  };
+
+  const getDomainStats = (st: IpasStrand) => {
+    const chs = CHAPTERS.filter((c) => c.strand === st);
+    const scores = chs
+      .map((c) => progress.chapterQuizBest[c.id])
+      .filter((b): b is { score: number; total: number } => !!b && b.total > 0);
+    const avg = scores.length
+      ? Math.round((scores.reduce((acc, s) => acc + s.score / s.total, 0) / scores.length) * 100)
+      : 0;
+    return { attempted: scores.length, total: chs.length, avg };
+  };
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+      {/* MINI RAPOR BELAJAR IPAS (Printable Report for Teachers & Parents!) */}
+      <section className="scrapbook-card rounded-3xl p-6 sm:p-8 bg-[#FFFDF7] space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="inline-block px-3 py-1 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34] font-fun font-bold text-xs">
+              📋 <Bi inline lang={lang} text={{ en: 'Student Progress Report (Teacher & Parent View)', id: 'Rapor Mini Kemajuan Belajar IPAS (Guru & Orang Tua)' }} />
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-editorial font-extrabold mt-2">
+              <Bi lang={lang} text={{ en: 'IPAS Mastery Snapshot — Grades 4, 5 & 6', id: 'Ringkasan Penguasaan IPAS — Kelas 4, 5 & 6' }} idClassName="text-base text-[#224E7A] italic mt-0.5" />
+            </h2>
+          </div>
+          <button
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#224E7A] hover:bg-[#193B5E] text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer print:hidden"
+          >
+            <Printer className="w-4 h-4" />
+            <Bi inline lang={lang} text={{ en: 'Print Report Card', id: 'Cetak Rapor IPAS' }} />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          {([4, 5, 6] as GradeLevel[]).map((g) => {
+            const st = getGradeStats(g);
+            const pct = Math.round((st.done / st.total) * 100);
+            return (
+              <div key={g} className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-2">
+                <div className="flex items-center justify-between font-fun font-bold text-sm">
+                  <span>{GRADE_META[g].emoji} {lang === 'id' ? GRADE_META[g].label.id : GRADE_META[g].label.en}</span>
+                  <span className="text-[#D95B24]">{st.done}/{st.total} Bab</span>
+                </div>
+                <div className="w-full h-2.5 rounded-full bg-[#E8DFC8] overflow-hidden border border-[#1F2933]/20">
+                  <div className="h-full bg-[#3A7D34]" style={{ width: `${Math.max(5, pct)}%` }} />
+                </div>
+                <div className="text-[11px] font-semibold opacity-80">{GRADE_META[g].phase.id}</div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {(['biology', 'matter-earth', 'physics', 'social'] as IpasStrand[]).map((strand) => {
+            const d = getDomainStats(strand);
+            return (
+              <div key={strand} className="rounded-xl border border-[#1F2933]/30 bg-[#FFF8D6]/50 p-3">
+                <div className="font-fun font-bold text-xs">
+                  {STRAND_META[strand].emoji} {lang === 'id' ? STRAND_META[strand].label.id : STRAND_META[strand].label.en}
+                </div>
+                <div className="font-fun font-bold text-xl text-[#224E7A] mt-1">
+                  {d.attempted > 0 ? `${d.avg}%` : '—'}
+                </div>
+                <div className="text-[11px] font-semibold opacity-75">
+                  {d.attempted}/{d.total} {lang === 'id' ? 'bab diuji' : 'chapters tested'}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* TROPHY & STICKER COLLECTOR BOARD */}
       <section className="relative rounded-3xl border-[3px] border-[#1F2933] crumpled-blue paper-grain p-6 sm:p-8 text-white shadow-[6px_7px_0px_#1F2933]">
         <WashiTape color="yellow" className="absolute -top-3 left-10 -rotate-2" />
@@ -97,7 +178,7 @@ export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
             <button
               onClick={onResetProgress}
               title="Reset saved progress"
-              className="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/40 cursor-pointer"
+              className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white/15 hover:bg-white/25 border border-white/40 cursor-pointer print:hidden"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -136,12 +217,12 @@ export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
         </div>
       </section>
 
-      {/* SEARCHABLE BILINGUAL DICTIONARY */}
+      {/* SEARCHABLE AUDIO BILINGUAL DICTIONARY */}
       <section className="scrapbook-card rounded-3xl p-6 sm:p-8 bg-[#FFFDF7] space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="inline-block px-3 py-1 rounded-full bg-[#FFF0DB] text-[#B84710] border border-[#EE7B24] font-fun font-bold text-xs">
-              📖 {allVocab.length} Essential IPAS Terms • English ↔ Bahasa Indonesia
+              📖 {allVocab.length} Essential IPAS Terms • Audio Pronunciation EN ↔ ID
             </span>
             <h2 className="text-2xl sm:text-3xl font-editorial font-extrabold mt-2">
               <Bi lang={lang} text={{ en: 'Bilingual Upper Primary IPAS Dictionary', id: 'Kamus IPAS SD Kelas 4, 5 & 6 (EN–ID)' }} idClassName="text-base text-[#224E7A] italic mt-0.5" />
@@ -155,7 +236,7 @@ export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={lang === 'id' ? 'Cari istilah IPAS (EN / ID)...' : 'Search IPAS term (EN / ID)...'}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-[#1F2933] bg-[#FAF5E8] font-semibold text-sm"
+              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] rounded-xl border-2 border-[#1F2933] bg-[#FAF5E8] font-semibold text-sm"
             />
           </div>
         </div>
@@ -166,7 +247,7 @@ export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
             <button
               key={String(g)}
               onClick={() => { setFilterGrade(g); setFilterChapter('all'); }}
-              className={`px-3.5 py-1.5 rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer ${
+              className={`px-3.5 py-2 min-h-[38px] rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer ${
                 filterGrade === g ? 'bg-[#224E7A] text-white' : 'bg-[#FAF5E8]'
               }`}
             >
@@ -179,7 +260,7 @@ export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
         <div className="flex flex-wrap gap-1.5">
           <button
             onClick={() => setFilterChapter('all')}
-            className={`px-3 py-1 rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer ${
+            className={`px-3 py-1.5 min-h-[36px] rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer ${
               filterChapter === 'all' ? 'bg-[#EE7B24] text-white' : 'bg-white'
             }`}
           >
@@ -189,7 +270,7 @@ export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
             <button
               key={ch.id}
               onClick={() => setFilterChapter(ch.id)}
-              className={`px-3 py-1 rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer ${
+              className={`px-3 py-1.5 min-h-[36px] rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer ${
                 filterChapter === ch.id ? 'bg-[#EE7B24] text-white' : 'bg-white hover:bg-[#FFF5D6]'
               }`}
             >
@@ -198,7 +279,7 @@ export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
           ))}
         </div>
 
-        {/* Terms Grid */}
+        {/* Terms Grid with Audio Buttons */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredVocab.map((v) => (
             <div key={`${v.chapterId}-${v.termEn}`} className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-2">
@@ -209,9 +290,25 @@ export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
                   </div>
                   <div className="font-fun font-bold text-sm text-[#D95B24]">{v.termId}</div>
                 </div>
-                <span className="text-[11px] font-fun font-bold px-2 py-0.5 rounded-full bg-white border border-[#1F2933]/30 shrink-0">
+                <span className="text-[10px] font-fun font-bold px-2 py-0.5 rounded-full bg-white border border-[#1F2933]/30 shrink-0">
                   Kls {v.chapterGrade} • Ch {v.chapterNum}
                 </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => speakText(v.termEn, 'en-US')}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E3F1FA] hover:bg-[#CBE2EE] border border-[#224E7A] text-[11px] font-fun font-bold text-[#1D476E] cursor-pointer"
+                >
+                  <Volume2 className="w-3 h-3" /> EN Audio
+                </button>
+                <button
+                  type="button"
+                  onClick={() => speakText(v.termId, 'id-ID')}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFF0DB] hover:bg-[#FDE2B8] border border-[#EE7B24] text-[11px] font-fun font-bold text-[#B84710] cursor-pointer"
+                >
+                  <Volume2 className="w-3 h-3" /> ID Audio
+                </button>
               </div>
               <p className="text-xs font-semibold text-[#334155]">
                 <Bi lang={lang} text={v.definition} idClassName="text-[11px] italic opacity-80 mt-0.5" />

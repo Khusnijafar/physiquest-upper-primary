@@ -4,6 +4,7 @@ import { Chapter, GradeLevel, LangMode, UserProgress } from '../types/curriculum
 import { Bi, WashiTape } from './CollageDecor';
 import { ChapterLabRenderer } from './labs/PhysicsLabHub';
 import { MatchGame, MultipleChoiceQuiz, TrueFalseQuiz } from './QuizEngine';
+import { speakText } from '../utils/speech';
 import {
   BookOpen,
   Video,
@@ -17,6 +18,9 @@ import {
   Scale,
   ArrowLeft,
   ArrowRight,
+  Volume2,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 
 type ChapterTab = 'concepts' | 'videos' | 'lab' | 'vocab' | 'tests';
@@ -51,6 +55,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
 }) => {
   const [tab, setTab] = useState<ChapterTab>('concepts');
   const [videoIdx, setVideoIdx] = useState(0);
+  const [revealedVideoAnswers, setRevealedVideoAnswers] = useState<Record<string, boolean>>({});
   const [testMode, setTestMode] = useState<TestSubMode>('mcq');
   const [quickChecks, setQuickChecks] = useState<Record<string, number>>({});
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
@@ -68,12 +73,13 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
     if (target) setNavGrade(target.grade);
     onSelectChapter(id);
     setVideoIdx(0);
+    setRevealedVideoAnswers({});
     setTab('concepts');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
       {/* Grade-Grouped Chapter Quick Navigator */}
       <div className="scrapbook-card rounded-2xl p-3.5 bg-[#FFFDF7] space-y-2.5">
         <div className="flex flex-wrap items-center gap-2">
@@ -81,7 +87,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
             <button
               key={g}
               onClick={() => setNavGrade(g)}
-              className={`px-3 py-1 rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+              className={`px-3.5 py-1.5 min-h-[38px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
                 navGrade === g ? 'bg-[#224E7A] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-[#FAF5E8] hover:bg-[#FFF5D6]'
               }`}
             >
@@ -89,14 +95,14 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
           {CHAPTERS.filter((c) => c.grade === navGrade).map((c) => {
             const active = c.id === chapter.id;
             return (
               <button
                 key={c.id}
                 onClick={() => switchChapter(c.id)}
-                className={`shrink-0 px-3.5 py-1.5 rounded-full font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer transition ${
+                className={`shrink-0 px-3.5 py-2 min-h-[38px] rounded-full font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer transition ${
                   active
                     ? 'bg-[#EE7B24] text-white shadow-[2px_3px_0px_#1F2933]'
                     : 'bg-white hover:bg-[#FFF5D6]'
@@ -168,21 +174,23 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         </div>
       </div>
 
-      {/* 5 Interactive Chapter Tabs */}
+      {/* 5 Interactive Chapter Tabs (5th tab spans full 2 cols on mobile — no orphan!) */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
         {([
           { id: 'concepts', icon: <BookOpen className="w-4 h-4" />, en: '1. Concepts', idL: '1. Materi' },
-          { id: 'videos', icon: <Video className="w-4 h-4" />, en: '2. YT Videos (2)', idL: '2. Video YT (2)' },
+          { id: 'videos', icon: <Video className="w-4 h-4" />, en: `2. Videos (${chapter.videos.length})`, idL: `2. Video YT (${chapter.videos.length})` },
           { id: 'lab', icon: <FlaskConical className="w-4 h-4" />, en: '3. Virtual Lab', idL: '3. Lab Seru' },
           { id: 'vocab', icon: <Layers className="w-4 h-4" />, en: '4. Flashcards', idL: '4. Kosakata' },
           { id: 'tests', icon: <Trophy className="w-4 h-4" />, en: '5. Chapter Tests', idL: '5. Uji Paham' },
-        ] as const).map((t) => {
+        ] as const).map((t, idx) => {
           const active = tab === t.id;
           return (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer transition ${
+              className={`flex items-center justify-center gap-1.5 py-3 px-3 min-h-[46px] rounded-2xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer transition ${
+                idx === 4 ? 'col-span-2 sm:col-span-1' : ''
+              } ${
                 active
                   ? 'bg-[#224E7A] text-white shadow-[3px_4px_0px_#1F2933] -translate-y-0.5'
                   : 'bg-[#FFFDF7] hover:bg-[#FFF5D6]'
@@ -264,7 +272,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                                 setQuickChecks((prev) => ({ ...prev, [concept.id]: oIdx }));
                                 if (isCorrect) onBonusXp(10);
                               }}
-                              className={`p-3 rounded-xl border-2 text-left text-xs sm:text-sm font-semibold cursor-pointer transition ${
+                              className={`p-3 min-h-[48px] rounded-xl border-2 text-left text-xs sm:text-sm font-semibold cursor-pointer transition ${
                                 !answered
                                   ? 'bg-white border-[#1F2933] hover:bg-[#FFF8D6]'
                                   : isCorrect
@@ -302,7 +310,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 </span>
                 <button
                   onClick={() => setTab('lab')}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#EE7B24] text-white font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer"
+                  className="px-3.5 py-2 min-h-[40px] rounded-xl bg-[#EE7B24] text-white font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer"
                 >
                   🧪 Try Virtual Lab →
                 </button>
@@ -353,35 +361,43 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         </div>
       )}
 
-      {/* TAB 2: YOUTUBE VIDEO THEATER */}
+      {/* TAB 2: YOUTUBE VIDEO THEATER (🇮🇩 Bahasa Indonesia + 🇬🇧 English + Reveal Answers!) */}
       {tab === 'videos' && (
         <div className="space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {chapter.videos.map((v, idx) => {
               const watched = progress.watchedVideos.includes(v.id);
+              const isIndo = v.videoLang === 'id';
               return (
                 <button
                   key={v.id}
                   onClick={() => setVideoIdx(idx)}
-                  className={`p-4 rounded-2xl border-2 border-[#1F2933] text-left cursor-pointer transition flex items-start justify-between gap-3 ${
+                  className={`p-3.5 rounded-2xl border-2 border-[#1F2933] text-left cursor-pointer transition flex flex-col justify-between gap-2 ${
                     videoIdx === idx
                       ? 'bg-[#F7CB3D] shadow-[4px_4px_0px_#1F2933]'
                       : 'bg-[#FFFDF7] hover:bg-[#FFF8D6]'
                   }`}
                 >
                   <div>
-                    <div className="text-xs font-fun font-bold text-[#224E7A]">
-                      🎬 Video {idx + 1} • {v.channel} • {v.duration}
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-fun font-bold border border-[#1F2933]/30 ${
+                        isIndo ? 'bg-[#FEE2E2] text-[#991B1B]' : 'bg-[#E3F1FA] text-[#1D476E]'
+                      }`}>
+                        {isIndo ? '🇮🇩 Bahasa Indonesia' : '🇬🇧 English Kids'}
+                      </span>
+                      {watched && (
+                        <span className="px-2 py-0.5 rounded-full bg-[#3A7D34] text-white font-fun font-bold text-[10px]">
+                          ✓ Watched
+                        </span>
+                      )}
                     </div>
-                    <div className="font-editorial font-bold text-base mt-1">
+                    <div className="font-editorial font-bold text-sm sm:text-base mt-1.5 leading-snug">
                       <Bi lang={lang} text={v.title} idClassName="text-xs italic opacity-85 mt-0.5" />
                     </div>
                   </div>
-                  {watched && (
-                    <span className="shrink-0 px-2 py-0.5 rounded-full bg-[#3A7D34] text-white font-fun font-bold text-xs">
-                      ✓ Watched
-                    </span>
-                  )}
+                  <div className="text-[11px] font-fun font-bold text-[#224E7A]">
+                    🎬 {v.channel} • {v.duration}
+                  </div>
                 </button>
               );
             })}
@@ -416,7 +432,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
 
                   <button
                     onClick={() => onVideoWatched(activeVideo.id)}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer transition ${
+                    className={`inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] cursor-pointer transition ${
                       progress.watchedVideos.includes(activeVideo.id)
                         ? 'bg-[#E5F6DF] text-[#1D5A20]'
                         : 'bg-[#3A7D34] hover:bg-[#2B6229] text-white shadow-[3px_3px_0px_#1F2933]'
@@ -430,6 +446,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 </div>
               </div>
 
+              {/* Bilingual Video Study Guide with Interactive Reveal Answers! */}
               <div className="lg:col-span-4 rounded-2xl bg-[#FAF5E8] border-2 border-[#1F2933] p-4 space-y-3">
                 <div className="font-fun font-bold text-xs uppercase text-[#D95B24]">
                   📝 <Bi inline lang={lang} text={{ en: 'Bilingual Video Study Guide', id: 'Panduan Belajar Video' }} />
@@ -437,16 +454,42 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 <p className="text-xs sm:text-sm font-semibold text-[#334155]">
                   <Bi lang={lang} text={activeVideo.summary} idClassName="text-xs italic opacity-85 mt-1" />
                 </p>
-                <div className="pt-2 border-t border-[#1F2933]/15 space-y-2">
+                <div className="pt-2 border-t border-[#1F2933]/15 space-y-2.5">
                   <div className="font-fun font-bold text-xs text-[#224E7A]">
-                    👀 <Bi inline lang={lang} text={{ en: 'Think While Watching:', id: 'Pikirkan Saat Menonton:' }} />
+                    👀 <Bi inline lang={lang} text={{ en: 'Think While Watching (Tap to Check Answer!):', id: 'Pikirkan Saat Menonton (Ketuk untuk Cek Jawaban!):' }} />
                   </div>
-                  {activeVideo.watchQuestions.map((wq, i) => (
-                    <div key={i} className="rounded-xl bg-white p-2.5 border border-[#1F2933]/20 text-xs font-semibold">
-                      <span className="font-fun font-bold text-[#EE7B24] mr-1">{i + 1}.</span>
-                      <Bi inline lang={lang} text={wq} />
-                    </div>
-                  ))}
+                  {activeVideo.watchQuestions.map((wq, i) => {
+                    const key = `${activeVideo.id}-${i}`;
+                    const open = !!revealedVideoAnswers[key];
+                    const ans = activeVideo.watchAnswers?.[i];
+                    return (
+                      <div key={key} className="rounded-xl bg-white p-2.5 border border-[#1F2933]/20 text-xs font-semibold space-y-2">
+                        <div>
+                          <span className="font-fun font-bold text-[#EE7B24] mr-1">{i + 1}.</span>
+                          <Bi inline lang={lang} text={wq} />
+                        </div>
+                        {ans && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => setRevealedVideoAnswers((prev) => ({ ...prev, [key]: !prev[key] }))}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E3F1FA] hover:bg-[#CBE2EE] text-[#1D476E] font-fun font-bold text-[11px] cursor-pointer"
+                            >
+                              {open ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                              {open
+                                ? lang === 'id' ? 'Sembunyikan Jawaban' : 'Hide Answer'
+                                : lang === 'id' ? 'Lihat Pembahasan' : 'Reveal Answer'}
+                            </button>
+                            {open && (
+                              <div className="rounded-lg bg-[#E5F6DF] border border-[#3A7D34]/40 p-2 text-[11px] font-bold text-[#1D5A20]">
+                                💡 <Bi inline lang={lang} text={ans} />
+                              </div>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -463,13 +506,18 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         />
       )}
 
-      {/* TAB 4: FLASHCARDS */}
+      {/* TAB 4: FLASHCARDS WITH AUDIO PRONUNCIATION */}
       {tab === 'vocab' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-2xl font-editorial font-extrabold">
-              🃏 <Bi inline lang={lang} text={{ en: 'Bilingual IPAS Flashcards (Tap to Flip!)', id: 'Kartu Kosakata IPAS EN–ID (Ketuk untuk Balik!)' }} />
-            </h2>
+            <div>
+              <h2 className="text-2xl font-editorial font-extrabold">
+                🃏 <Bi inline lang={lang} text={{ en: 'Audio Bilingual IPAS Flashcards (Tap to Flip!)', id: 'Kartu Kosakata IPAS + Audio Pelafalan!' }} />
+              </h2>
+              <p className="text-xs font-semibold text-[#475569] mt-0.5">
+                🔊 <Bi inline lang={lang} text={{ en: 'Press the speaker icons to hear English & Indonesian pronunciation!', id: 'Tekan ikon speaker untuk mendengar cara baca Inggris & Indonesia!' }} />
+              </p>
+            </div>
             <span className="px-3 py-1 rounded-full bg-[#FFF8D6] border-2 border-[#1F2933] font-fun font-bold text-xs">
               {chapter.vocab.filter((v) => progress.masteredVocab.includes(v.termEn)).length} / {chapter.vocab.length} Mastered
             </span>
@@ -484,23 +532,41 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 <div
                   key={v.termEn}
                   onClick={() => setFlippedCards((prev) => ({ ...prev, [v.termEn]: !prev[v.termEn] }))}
-                  className={`scrapbook-card rounded-2xl p-4 cursor-pointer min-h-[210px] flex flex-col justify-between transition ${
+                  className={`scrapbook-card rounded-2xl p-4 cursor-pointer min-h-[225px] flex flex-col justify-between transition ${
                     flipped ? 'bg-[#E3F1FA]' : 'bg-[#FFFDF7] hover:bg-[#FFF8D6]'
                   }`}
                 >
                   {!flipped ? (
                     <>
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-1">
                         <span className="text-3xl">{v.emoji}</span>
-                        {mastered && <span className="text-xs px-2 py-0.5 rounded-full bg-[#3A7D34] text-white font-fun font-bold">✓ Got it</span>}
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={(e) => { e.stopPropagation(); speakText(v.termEn, 'en-US'); }}
+                            className="px-2 py-1 rounded-lg bg-[#E3F1FA] hover:bg-[#CBE2EE] border border-[#224E7A] text-[10px] font-fun font-bold text-[#1D476E] flex items-center gap-0.5 cursor-pointer"
+                            title="Listen in English"
+                          >
+                            <Volume2 className="w-3 h-3" /> EN
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => { e.stopPropagation(); speakText(v.termId, 'id-ID'); }}
+                            className="px-2 py-1 rounded-lg bg-[#FFF0DB] hover:bg-[#FDE2B8] border border-[#EE7B24] text-[10px] font-fun font-bold text-[#B84710] flex items-center gap-0.5 cursor-pointer"
+                            title="Dengarkan Bahasa Indonesia"
+                          >
+                            <Volume2 className="w-3 h-3" /> ID
+                          </button>
+                        </div>
                       </div>
-                      <div className="my-3 text-center">
+                      <div className="my-2 text-center">
                         <div className="font-editorial font-extrabold text-xl text-[#1F2933]">{v.termEn}</div>
                         <div className="text-xs font-mono text-[#64748B] mt-0.5">{v.pronunciation}</div>
-                        <div className="font-fun font-bold text-base text-[#D95B24] mt-1.5">{v.termId}</div>
+                        <div className="font-fun font-bold text-base text-[#D95B24] mt-1">{v.termId}</div>
+                        {mastered && <span className="inline-block mt-1 text-[10px] px-2 py-0.5 rounded-full bg-[#3A7D34] text-white font-fun font-bold">✓ Mastered</span>}
                       </div>
                       <div className="text-center text-[11px] font-fun font-bold text-[#224E7A]">
-                        👆 Tap for meaning & example
+                        👆 Tap card for meaning & example
                       </div>
                     </>
                   ) : (
@@ -519,7 +585,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                           e.stopPropagation();
                           onVocabToggle(v.termEn);
                         }}
-                        className={`mt-2 w-full py-1.5 rounded-xl font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                        className={`mt-2 w-full py-2 min-h-[38px] rounded-xl font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
                           mastered ? 'bg-[#3A7D34] text-white' : 'bg-[#F7CB3D] text-[#1F2933]'
                         }`}
                       >
@@ -534,22 +600,22 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         </div>
       )}
 
-      {/* TAB 5: CHAPTER TESTS */}
+      {/* TAB 5: CHAPTER TESTS (with Real-Time XP & Review!) */}
       {tab === 'tests' && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button
               onClick={() => setTestMode('mcq')}
-              className={`p-4 rounded-2xl border-2 border-[#1F2933] text-left cursor-pointer transition ${
+              className={`p-4 min-h-[56px] rounded-2xl border-2 border-[#1F2933] text-left cursor-pointer transition ${
                 testMode === 'mcq' ? 'bg-[#EE7B24] text-white shadow-[4px_4px_0px_#1F2933]' : 'bg-[#FFFDF7] hover:bg-[#FFF0DB]'
               }`}
             >
               <div className="font-fun font-bold text-sm">📝 A. Concept & Inquiry Quiz</div>
-              <div className="text-xs opacity-90 mt-0.5">{chapter.quiz.length} Questions • Cambridge & Merdeka</div>
+              <div className="text-xs opacity-90 mt-0.5">{chapter.quiz.length} Questions • Hint + Review</div>
             </button>
             <button
               onClick={() => setTestMode('tf')}
-              className={`p-4 rounded-2xl border-2 border-[#1F2933] text-left cursor-pointer transition ${
+              className={`p-4 min-h-[56px] rounded-2xl border-2 border-[#1F2933] text-left cursor-pointer transition ${
                 testMode === 'tf' ? 'bg-[#224E7A] text-white shadow-[4px_4px_0px_#1F2933]' : 'bg-[#FFFDF7] hover:bg-[#E3F1FA]'
               }`}
             >
@@ -558,7 +624,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
             </button>
             <button
               onClick={() => setTestMode('match')}
-              className={`p-4 rounded-2xl border-2 border-[#1F2933] text-left cursor-pointer transition ${
+              className={`p-4 min-h-[56px] rounded-2xl border-2 border-[#1F2933] text-left cursor-pointer transition ${
                 testMode === 'match' ? 'bg-[#3A7D34] text-white shadow-[4px_4px_0px_#1F2933]' : 'bg-[#FFFDF7] hover:bg-[#E5F6DF]'
               }`}
             >
@@ -576,6 +642,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 en: `Chapter ${chapter.number} Mastery Quiz: ${chapter.title.en}`,
                 id: `Kuis Pemahaman Bab ${chapter.number}: ${chapter.title.id}`,
               }}
+              onInstantXp={onBonusXp}
               onComplete={(score, total) => onQuizComplete(chapter.id, score, total)}
             />
           )}
@@ -585,6 +652,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
               key={`tf-${chapter.id}`}
               items={chapter.trueFalse}
               lang={lang}
+              onInstantXp={onBonusXp}
               onComplete={(score, total) => onTFComplete(chapter.id, score, total)}
             />
           )}
@@ -605,7 +673,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         {prevChapter ? (
           <button
             onClick={() => switchChapter(prevChapter.id)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFFDF7] hover:bg-[#FFF5D6] font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#FFFDF7] hover:bg-[#FFF5D6] font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" /> {prevChapter.emoji} {lang === 'id' ? prevChapter.title.id : prevChapter.title.en}
           </button>
@@ -613,7 +681,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         {nextChapter && (
           <button
             onClick={() => switchChapter(nextChapter.id)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F7CB3D] hover:bg-[#F5B82E] font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#F7CB3D] hover:bg-[#F5B82E] font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer"
           >
             {nextChapter.emoji} {lang === 'id' ? nextChapter.title.id : nextChapter.title.en} <ArrowRight className="w-4 h-4" />
           </button>

@@ -5,7 +5,7 @@ import { FAIR_TEST_CHALLENGES, MYTH_BUSTERS } from '../data/assessments';
 import { GradeLevel, LangMode, QuizQuestion, UserProgress } from '../types/curriculum';
 import { Bi, WashiTape } from './CollageDecor';
 import { MultipleChoiceQuiz } from './QuizEngine';
-import { Trophy, Zap, SearchCheck, ShieldAlert, BookCheck, Timer, RotateCcw, Award } from 'lucide-react';
+import { Trophy, Zap, SearchCheck, ShieldAlert, BookCheck, Timer, RotateCcw, Award, Lightbulb } from 'lucide-react';
 
 type ArenaMode = 'menu' | 'mega-exam' | 'fair-test' | 'lightning' | 'myth-buster' | 'chapter-quick';
 
@@ -17,6 +17,7 @@ interface TestArenaViewProps {
   onFairTestDone: (score: number, total: number) => void;
   onLightningDone: (score: number) => void;
   onMythSolved: (mythId: string) => void;
+  onInstantXp: (amount: number) => void;
 }
 
 export const TestArenaView: React.FC<TestArenaViewProps> = ({
@@ -27,6 +28,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
   onFairTestDone,
   onLightningDone,
   onMythSolved,
+  onInstantXp,
 }) => {
   const [mode, setMode] = useState<ArenaMode>('menu');
   const [quickChapterId, setQuickChapterId] = useState(CHAPTERS[0].id);
@@ -50,9 +52,10 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
   const [studentName, setStudentName] = useState('');
   const [lastMegaResult, setLastMegaResult] = useState<{ score: number; total: number } | null>(null);
 
-  // Fair Test Detective state
+  // Fair Test Detective state (+ 50:50 Scientist Hint!)
   const [ftIndex, setFtIndex] = useState(0);
   const [ftChoice, setFtChoice] = useState<number | null>(null);
+  const [ftHiddenOpts, setFtHiddenOpts] = useState<number[]>([]);
   const [ftScore, setFtScore] = useState(0);
   const [ftDone, setFtDone] = useState(false);
 
@@ -104,7 +107,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-10 space-y-6">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-10 space-y-6">
       {/* Arena Hero Banner */}
       <div className="relative rounded-3xl border-[3px] border-[#1F2933] crumpled-yellow paper-grain p-6 sm:p-8 shadow-[6px_7px_0px_#224E7A]">
         <WashiTape color="blue" className="absolute -top-3 left-10 -rotate-2" />
@@ -121,7 +124,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
           {mode !== 'menu' && (
             <button
               onClick={() => { setMode('menu'); setLightningActive(false); }}
-              className="px-4 py-2.5 rounded-xl bg-[#FFFDF7] hover:bg-[#FAF5E8] font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer"
+              className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#FFFDF7] hover:bg-[#FAF5E8] font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer"
             >
               ← {lang === 'id' ? 'Kembali ke Menu Tes' : 'Back to Test Modes'}
             </button>
@@ -151,8 +154,8 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                 </h2>
                 <p className="text-sm font-semibold text-[#475569] mt-2">
                   <Bi lang={lang} text={{
-                    en: 'Take a Grade 4, Grade 5, Grade 6, or Combined Upper Primary IPAS exam and unlock your printable Certificate!',
-                    id: 'Pilih ujian khusus Kelas 4, Kelas 5, Kelas 6, atau Gabungan seluruh IPAS SD dan raih Sertifikat Penguasaan IPAS!',
+                    en: 'Take a Grade 4, Grade 5, Grade 6, or Combined IPAS exam — now with 50:50 Hint, Answer Review, Domain Analysis & Certificate!',
+                    id: 'Pilih ujian Kelas 4, Kelas 5, Kelas 6, atau Gabungan — lengkap Petunjuk 50:50, Review Jawaban, Analisis Bidang & Sertifikat!',
                   }} idClassName="text-xs italic opacity-85 mt-1" />
                 </p>
               </div>
@@ -162,7 +165,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                     <button
                       key={g}
                       onClick={() => launchExam(g)}
-                      className="py-2 rounded-xl bg-[#FAF5E8] hover:bg-[#FFF0DB] font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer"
+                      className="py-2.5 min-h-[42px] rounded-xl bg-[#FAF5E8] hover:bg-[#FFF0DB] font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer"
                     >
                       {GRADE_META[g].emoji} {lang === 'id' ? `Ujian Kls ${g}` : `Grade ${g}`}
                     </button>
@@ -170,7 +173,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                 </div>
                 <button
                   onClick={() => launchExam('all')}
-                  className="w-full py-3 rounded-2xl bg-[#EE7B24] hover:bg-[#D95B24] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-3 min-h-[48px] rounded-2xl bg-[#EE7B24] hover:bg-[#D95B24] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
                 >
                   <Trophy className="w-4 h-4" />
                   <Bi inline lang={lang} text={{ en: 'Start Combined 20-Q IPAS Exam', id: 'Mulai Ujian Gabungan 20 Soal' }} />
@@ -196,14 +199,14 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                 </h2>
                 <p className="text-sm font-semibold text-[#475569] mt-2">
                   <Bi lang={lang} text={{
-                    en: 'Solve real-world Biology, Matter, Physics, Ecology & Social-Economic investigation mysteries like a Cambridge scientist!',
-                    id: 'Pecahkan kasus investigasi Biologi, Zat, Fisika, Ekosistem, hingga Ekonomi & ASEAN seperti ilmuwan Cambridge!',
+                    en: 'Solve real-world Biology, Matter, Physics, Ecology & Social-Economic investigation mysteries with Scientist Hints!',
+                    id: 'Pecahkan kasus investigasi Biologi, Zat, Fisika, Ekosistem, hingga Ekonomi & ASEAN lengkap dengan Petunjuk Ilmuwan!',
                   }} idClassName="text-xs italic opacity-85 mt-1" />
                 </p>
               </div>
               <button
-                onClick={() => { setFtIndex(0); setFtChoice(null); setFtScore(0); setFtDone(false); setMode('fair-test'); }}
-                className="w-full py-3 rounded-2xl bg-[#3A7D34] hover:bg-[#2B6229] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
+                onClick={() => { setFtIndex(0); setFtChoice(null); setFtHiddenOpts([]); setFtScore(0); setFtDone(false); setMode('fair-test'); }}
+                className="w-full py-3 min-h-[48px] rounded-2xl bg-[#3A7D34] hover:bg-[#2B6229] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
               >
                 <SearchCheck className="w-4 h-4" />
                 <Bi inline lang={lang} text={{ en: `Solve ${FAIR_TEST_CHALLENGES.length} IPAS Mysteries`, id: `Pecahkan ${FAIR_TEST_CHALLENGES.length} Kasus IPAS` }} />
@@ -233,7 +236,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
               </div>
               <button
                 onClick={startLightning}
-                className="w-full py-3 rounded-2xl bg-[#224E7A] hover:bg-[#193B5E] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3 min-h-[48px] rounded-2xl bg-[#224E7A] hover:bg-[#193B5E] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
               >
                 <Zap className="w-4 h-4 text-[#F7CB3D]" />
                 <Bi inline lang={lang} text={{ en: 'Launch 60s Arcade!', id: 'Mulai Kuis Kilat 60 Detik!' }} />
@@ -263,7 +266,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
               </div>
               <button
                 onClick={() => { setMythIdx(0); setMythPick(null); setMode('myth-buster'); }}
-                className="w-full py-3 rounded-2xl bg-[#F7CB3D] hover:bg-[#F5B82E] text-[#1F2933] font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3 min-h-[48px] rounded-2xl bg-[#F7CB3D] hover:bg-[#F5B82E] text-[#1F2933] font-fun font-bold border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer flex items-center justify-center gap-2"
               >
                 <ShieldAlert className="w-4 h-4" />
                 <Bi inline lang={lang} text={{ en: 'Bust IPAS Myths!', id: 'Bongkar Mitos IPAS!' }} />
@@ -271,7 +274,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
             </div>
           </div>
 
-          {/* Mode 5: Chapter-by-Chapter Practice Quizzes (Filterable by Grade 4/5/6) */}
+          {/* Mode 5: Chapter-by-Chapter Practice Quizzes */}
           <div className="scrapbook-card rounded-3xl p-6 bg-[#FFFDF7] space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
@@ -285,7 +288,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                   <button
                     key={String(g)}
                     onClick={() => setChapterListGrade(g)}
-                    className={`px-3 py-1 rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer ${
+                    className={`px-3.5 py-1.5 min-h-[38px] rounded-full font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer ${
                       chapterListGrade === g ? 'bg-[#224E7A] text-white' : 'bg-[#FAF5E8]'
                     }`}
                   >
@@ -326,7 +329,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                     </div>
                     <button
                       onClick={() => { setQuickChapterId(ch.id); setMode('chapter-quick'); }}
-                      className="w-full py-2 rounded-xl bg-white hover:bg-[#F7CB3D] font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition"
+                      className="w-full py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-[#F7CB3D] font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition"
                     >
                       📝 {lang === 'id' ? 'Kerjakan Kuis Bab Ini' : 'Take Chapter Quiz'}
                     </button>
@@ -351,7 +354,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                 value={studentName}
                 onChange={(e) => setStudentName(e.target.value)}
                 placeholder={lang === 'id' ? 'Ketik namamu di sini...' : 'Type your name here...'}
-                className="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border-2 border-[#1F2933] bg-white font-semibold text-sm"
+                className="flex-1 min-w-[200px] px-3.5 py-2.5 rounded-xl border-2 border-[#1F2933] bg-white font-semibold text-sm"
               />
             </div>
           )}
@@ -364,6 +367,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
               en: examGrade === 'all' ? 'Mega Upper Primary IPAS Exam (Grades 4–6)' : `Grade ${examGrade} IPAS Mastery Exam`,
               id: examGrade === 'all' ? 'Ujian Akhir IPAS SD Gabungan (Kelas 4–6)' : `Ujian Penguasaan IPAS Kelas ${examGrade} SD`,
             }}
+            onInstantXp={onInstantXp}
             onComplete={(score, total) => {
               setLastMegaResult({ score, total });
               onMegaExamDone(score, total);
@@ -395,7 +399,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
               </p>
               <button
                 onClick={() => window.print()}
-                className="mt-4 px-5 py-2.5 rounded-xl bg-[#224E7A] text-white font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
+                className="mt-4 px-5 py-2.5 min-h-[44px] rounded-xl bg-[#224E7A] text-white font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
               >
                 🖨️ {lang === 'id' ? 'Cetak Sertifikat' : 'Print Certificate'}
               </button>
@@ -404,7 +408,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
         </div>
       )}
 
-      {/* ACTIVE MODE: FAIR TEST / ENQUIRY DETECTIVE */}
+      {/* ACTIVE MODE: FAIR TEST / ENQUIRY DETECTIVE (with 50:50 Hint + Live XP!) */}
       {mode === 'fair-test' && (
         <div className="scrapbook-card rounded-3xl p-6 sm:p-8 bg-[#FFFDF7] space-y-5">
           {ftDone ? (
@@ -414,8 +418,8 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                 Enquiry Score: {ftScore} / {FAIR_TEST_CHALLENGES.length}
               </h3>
               <button
-                onClick={() => { setFtIndex(0); setFtChoice(null); setFtScore(0); setFtDone(false); }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#3A7D34] text-white font-fun font-bold border-2 border-[#1F2933] cursor-pointer"
+                onClick={() => { setFtIndex(0); setFtChoice(null); setFtHiddenOpts([]); setFtScore(0); setFtDone(false); }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-[#3A7D34] text-white font-fun font-bold border-2 border-[#1F2933] cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" /> Investigate Again
               </button>
@@ -428,7 +432,21 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                   <span className="px-3 py-1 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34] font-fun font-bold text-xs">
                     🕵️ Case {ftIndex + 1} / {FAIR_TEST_CHALLENGES.length} • {lang === 'id' ? c.enquirySkill.id : c.enquirySkill.en}
                   </span>
-                  <span className="font-fun font-bold text-sm">⭐ {ftScore} Solved</span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={ftChoice !== null || ftHiddenOpts.length > 0}
+                      onClick={() => {
+                        const wrongs = c.options.map((_, i) => i).filter((i) => i !== c.correctIndex);
+                        setFtHiddenOpts(wrongs.slice(0, 2));
+                      }}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[38px] rounded-xl bg-[#FFF8D6] hover:bg-[#F7CB3D] disabled:opacity-45 font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer"
+                    >
+                      <Lightbulb className="w-3.5 h-3.5 text-[#D95B24]" />
+                      {lang === 'id' ? 'Petunjuk 50:50' : '50:50 Hint'}
+                    </button>
+                    <span className="font-fun font-bold text-sm">⭐ {ftScore} Solved</span>
+                  </div>
                 </div>
 
                 <h3 className="text-2xl font-editorial font-extrabold">
@@ -445,19 +463,25 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
 
                 <div className="grid grid-cols-1 gap-2.5">
                   {c.options.map((opt, idx) => {
+                    const hidden = ftHiddenOpts.includes(idx);
                     const answered = ftChoice !== null;
                     const right = idx === c.correctIndex;
                     return (
                       <button
                         key={idx}
-                        disabled={answered}
+                        disabled={answered || hidden}
                         onClick={() => {
                           setFtChoice(idx);
-                          if (right) setFtScore((s) => s + 1);
+                          if (right) {
+                            setFtScore((s) => s + 1);
+                            onInstantXp(15);
+                          }
                         }}
-                        className={`p-4 rounded-2xl border-2 text-left text-sm font-semibold cursor-pointer transition ${
+                        className={`p-4 min-h-[52px] rounded-2xl border-2 text-left text-sm font-semibold cursor-pointer transition ${
                           !answered
-                            ? 'bg-white border-[#1F2933] hover:bg-[#FFF8D6]'
+                            ? hidden
+                              ? 'bg-gray-100 border-dashed border-[#1F2933]/20 opacity-35 line-through'
+                              : 'bg-white border-[#1F2933] hover:bg-[#FFF8D6]'
                             : right
                               ? 'bg-[#E5F6DF] border-[#2B6E2A] font-bold'
                               : ftChoice === idx
@@ -481,13 +505,14 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                         if (ftIndex + 1 < FAIR_TEST_CHALLENGES.length) {
                           setFtIndex((i) => i + 1);
                           setFtChoice(null);
+                          setFtHiddenOpts([]);
                         } else {
                           setFtDone(true);
                           onFairTestDone(ftScore, FAIR_TEST_CHALLENGES.length);
                           if (ftScore >= 8) confetti({ particleCount: 70, spread: 70 });
                         }
                       }}
-                      className="shrink-0 px-5 py-2.5 rounded-xl bg-[#224E7A] text-white font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
+                      className="shrink-0 px-5 py-2.5 min-h-[44px] rounded-xl bg-[#224E7A] text-white font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
                     >
                       {ftIndex + 1 < FAIR_TEST_CHALLENGES.length ? 'Next Case →' : 'See Final Score!'}
                     </button>
@@ -520,7 +545,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
               <h3 className="text-3xl font-editorial font-extrabold">Time’s Up! Final Score: {lightningScore}</h3>
               <button
                 onClick={startLightning}
-                className="px-6 py-3 rounded-2xl bg-[#EE7B24] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] cursor-pointer"
+                className="px-6 py-3 min-h-[48px] rounded-2xl bg-[#EE7B24] text-white font-fun font-bold border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] cursor-pointer"
               >
                 ⚡ Play 60s Round Again!
               </button>
@@ -543,6 +568,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                           setLightningScore((s) => s + 1);
                           setLightningStreak((st) => st + 1);
                           setLightningFlash('correct');
+                          onInstantXp(10);
                         } else {
                           setLightningStreak(0);
                           setLightningFlash('wrong');
@@ -550,7 +576,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                         setTimeout(() => setLightningFlash(null), 260);
                         setLightningIdx((i) => i + 1);
                       }}
-                      className="p-4 rounded-2xl border-2 border-[#1F2933] bg-white hover:bg-[#FFF8D6] text-left font-semibold text-sm cursor-pointer shadow-[3px_3px_0px_#1F2933] active:translate-y-0.5"
+                      className="p-4 min-h-[52px] rounded-2xl border-2 border-[#1F2933] bg-white hover:bg-[#FFF8D6] text-left font-semibold text-sm cursor-pointer shadow-[3px_3px_0px_#1F2933] active:translate-y-0.5"
                     >
                       <Bi lang={lang} text={opt} idClassName="text-xs italic opacity-80 mt-0.5" />
                     </button>
@@ -590,7 +616,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                   setMythPick(true);
                   if (m.isFact) onMythSolved(m.id);
                 }}
-                className={`py-4 rounded-2xl font-fun font-bold text-lg border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] cursor-pointer ${
+                className={`py-4 min-h-[54px] rounded-2xl font-fun font-bold text-base sm:text-lg border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] cursor-pointer ${
                   mythPick === null ? 'bg-[#E5F6DF] hover:bg-[#C6EBB9] text-[#1D5A20]' : m.isFact ? 'bg-[#3A7D34] text-white' : 'bg-gray-100 opacity-50'
                 }`}
               >
@@ -602,7 +628,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                   setMythPick(false);
                   if (!m.isFact) onMythSolved(m.id);
                 }}
-                className={`py-4 rounded-2xl font-fun font-bold text-lg border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] cursor-pointer ${
+                className={`py-4 min-h-[54px] rounded-2xl font-fun font-bold text-base sm:text-lg border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] cursor-pointer ${
                   mythPick === null ? 'bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B]' : !m.isFact ? 'bg-[#D95B24] text-white' : 'bg-gray-100 opacity-50'
                 }`}
               >
@@ -625,7 +651,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                     setMythIdx((i) => (i + 1) % MYTH_BUSTERS.length);
                     setMythPick(null);
                   }}
-                  className="shrink-0 px-5 py-2.5 rounded-xl bg-[#224E7A] text-white font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
+                  className="shrink-0 px-5 py-2.5 min-h-[44px] rounded-xl bg-[#224E7A] text-white font-fun font-bold text-sm border-2 border-[#1F2933] cursor-pointer"
                 >
                   Next Card →
                 </button>
@@ -645,6 +671,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
             en: `Grade ${quickChapter.grade} • Chapter ${quickChapter.number}: ${quickChapter.title.en}`,
             id: `Kelas ${quickChapter.grade} • Bab ${quickChapter.number}: ${quickChapter.title.id}`,
           }}
+          onInstantXp={onInstantXp}
           onComplete={(score, total) => onChapterQuizDone(quickChapter.id, score, total)}
         />
       )}
