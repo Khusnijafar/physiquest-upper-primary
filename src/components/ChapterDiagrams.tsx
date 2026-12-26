@@ -2384,6 +2384,597 @@ const EconomySupplyChain3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => 
   );
 };
 
+// =========================================================================
+// 14. CHAPTER 5 — INTERACTIVE 3D MIRRORS & 45° SUBMARINE PERISCOPE EXPLORER
+// =========================================================================
+const LightMirrorsPeriscope3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type MirrorTab = 'periscope' | 'mirrors';
+  const [tab, setTab] = useState<MirrorTab>('periscope');
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🪞 <Bi inline lang={lang} text={{ en: '3D Reflection Explorer: 45° Periscope vs. 3 Mirror Types!', id: 'Penjelajah Pemantulan 3D: Periskop 45° vs. 3 Jenis Cermin!' }} />
+        </span>
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => setTab('periscope')}
+            className={`px-3 py-1.5 min-h-[36px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+              tab === 'periscope' ? 'bg-[#224E7A] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-white hover:bg-[#E3F1FA]'
+            }`}
+          >
+            🔭 {lang === 'id' ? '1. Periskop 45° Cutaway' : '1. 45° Periscope Cutaway'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('mirrors')}
+            className={`px-3 py-1.5 min-h-[36px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+              tab === 'mirrors' ? 'bg-[#EE7B24] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-white hover:bg-[#FFF0DB]'
+            }`}
+          >
+            🪞 {lang === 'id' ? '2. 3 Jenis Cermin' : '2. 3 Mirror Types'}
+          </button>
+        </div>
+      </div>
+
+      {tab === 'periscope' && (
+        <svg viewBox="0 0 780 300" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-gradient-to-b from-[#DBEAFE] via-[#E0F2FE] to-[#1E3A5F] select-none">
+          <defs>
+            <linearGradient id="periTube3d" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#334155" />
+              <stop offset="30%" stopColor="#64748B" />
+              <stop offset="70%" stopColor="#475569" />
+              <stop offset="100%" stopColor="#1E293B" />
+            </linearGradient>
+            <linearGradient id="periMirror3d" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="50%" stopColor="#BAE6FD" />
+              <stop offset="100%" stopColor="#38BDF8" />
+            </linearGradient>
+          </defs>
+
+          {/* Sky + Ocean Surface Line */}
+          <rect x="0" y="128" width="780" height="172" fill="#0C4A6E" opacity="0.82" />
+          <path d="M0,128 Q60,118 120,128 T240,128 T360,128 T480,128 T600,128 T720,128 T780,128" fill="none" stroke="#BAE6FD" strokeWidth="4" />
+
+          {/* Cargo Ship above ocean on LEFT */}
+          <g transform="translate(80, 62)">
+            <rect x="26" y="16" width="50" height="24" rx="4" fill="#FFFDF7" stroke="#1F2933" strokeWidth="2" />
+            <rect x="38" y="4" width="14" height="14" fill="#DC2626" stroke="#1F2933" strokeWidth="2" />
+            <path d="M6,40 L108,40 L94,64 L18,64 Z" fill="#EA580C" stroke="#1F2933" strokeWidth="2.5" />
+            <text x="56" y="-6" textAnchor="middle" fill="#1D476E" fontSize="12" fontWeight="900">
+              🚢 {lang === 'id' ? 'Kapal di Atas Laut' : 'Ship Above Waves'}
+            </text>
+          </g>
+
+          {/* 3D Cutaway Z-Shaped Periscope Tube */}
+          <path
+            d="M320,56 L422,56 L422,256 L532,256 L532,202 L462,202 L462,108 L320,108 Z"
+            fill="url(#periTube3d)"
+            stroke="#0F172A"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          {/* Cutaway Inner Hollow Wall */}
+          <path
+            d="M324,64 L414,64 L414,248 L528,248 L528,210 L454,210 L454,100 L324,100 Z"
+            fill="#1E293B"
+          />
+
+          {/* TOP 45° PLANE MIRROR */}
+          <line x1="398" y1="62" x2="454" y2="112" stroke="url(#periMirror3d)" strokeWidth="9" strokeLinecap="round" />
+          <rect x="466" y="44" width="182" height="44" rx="12" fill="#FFFDF7" stroke="#1D476E" strokeWidth="2.2" />
+          <text x="557" y="64" textAnchor="middle" fill="#1D476E" fontSize="11.5" fontWeight="900">
+            🪞 {lang === 'id' ? 'Cermin Datar #1 (45°)' : 'Plane Mirror #1 (45°)'}
+          </text>
+          <text x="557" y="80" textAnchor="middle" fill="#0284C7" fontSize="10.5" fontWeight="800">
+            {lang === 'id' ? 'Pantul 90° ke bawah!' : 'Reflects 90° straight down!'}
+          </text>
+
+          {/* BOTTOM 45° PLANE MIRROR */}
+          <line x1="406" y1="196" x2="462" y2="246" stroke="url(#periMirror3d)" strokeWidth="9" strokeLinecap="round" />
+          <rect x="190" y="204" width="194" height="44" rx="12" fill="#FFFDF7" stroke="#1D476E" strokeWidth="2.2" />
+          <text x="287" y="224" textAnchor="middle" fill="#1D476E" fontSize="11.5" fontWeight="900">
+            🪞 {lang === 'id' ? 'Cermin Datar #2 (45°)' : 'Plane Mirror #2 (45°)'}
+          </text>
+          <text x="287" y="240" textAnchor="middle" fill="#0284C7" fontSize="10.5" fontWeight="800">
+            {lang === 'id' ? 'Pantul 90° lurus ke mata!' : 'Reflects 90° into eye!'}
+          </text>
+
+          {/* STRAIGHT GOLDEN LIGHT RAY PATH WITH ARROWS */}
+          <polyline
+            points="196,84 432,84 432,226 570,226"
+            fill="none"
+            stroke="#FDE047"
+            strokeWidth="5.5"
+            strokeDasharray="10 6"
+            className="animate-dash-flow"
+          />
+          <polygon points="310,84 294,76 294,92" fill="#FDE047" />
+          <polygon points="432,168 424,152 440,152" fill="#FDE047" />
+          <polygon points="562,226 546,218 546,234" fill="#FDE047" />
+
+          {/* Sailor Eye Underwater on RIGHT */}
+          <g transform="translate(626, 224)">
+            <path d="M-34,0 Q0,-26 34,0 Q0,26 -34,0 Z" fill="#FFFFFF" stroke="#1F2933" strokeWidth="3" />
+            <circle cx="-6" cy="0" r="13" fill="#2563EB" />
+            <circle cx="-8" cy="0" r="6" fill="#0F172A" />
+            <circle cx="-11" cy="-4" r="3" fill="#FFFFFF" />
+            <text x="0" y="-34" textAnchor="middle" fill="#FEF08A" fontSize="12.5" fontWeight="900">
+              👁️ {lang === 'id' ? 'Mata Pelaut' : 'Sailor’s Eye'}
+            </text>
+          </g>
+
+          {/* Bottom Rule Ribbon */}
+          <rect x="130" y="264" width="520" height="28" rx="14" fill="#0F172A" fillOpacity="0.88" />
+          <text x="390" y="282" textAnchor="middle" fill="#FEF08A" fontSize="11.5" fontWeight="800">
+            {lang === 'id'
+              ? 'Cahaya TETAP merambat lurus — dua cermin miring 45° memantulkannya 2×90°!'
+              : 'Light STILL travels strictly straight — two 45° mirrors bounce it twice by 90°!'}
+          </text>
+        </svg>
+      )}
+
+      {tab === 'mirrors' && (
+        <svg viewBox="0 0 780 275" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-gradient-to-b from-[#0F1B2B] to-[#1E293B] select-none">
+          {/* PANEL 1: PLANE MIRROR */}
+          <g transform="translate(18, 16)">
+            <rect x="0" y="0" width="234" height="242" rx="18" fill="#1E293B" stroke="#38BDF8" strokeWidth="2.5" />
+            <text x="117" y="28" textAnchor="middle" fill="#7DD3FC" fontSize="14" fontWeight="900">
+              1. {lang === 'id' ? 'Cermin Datar' : 'Plane Mirror'}
+            </text>
+            {/* Flat mirror bar */}
+            <rect x="172" y="54" width="12" height="122" rx="3" fill="#BAE6FD" stroke="#FFFFFF" strokeWidth="2" />
+            {/* Parallel incoming & reflected rays */}
+            <line x1="36" y1="78" x2="170" y2="96" stroke="#FACC15" strokeWidth="3.5" />
+            <line x1="170" y1="96" x2="36" y2="114" stroke="#38BDF8" strokeWidth="3.5" />
+            <line x1="36" y1="126" x2="170" y2="144" stroke="#FACC15" strokeWidth="3.5" />
+            <line x1="170" y1="144" x2="36" y2="162" stroke="#38BDF8" strokeWidth="3.5" />
+            <text x="117" y="204" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontWeight="800">
+              {lang === 'id' ? 'Tegak • Sama Besar' : 'Upright • Same Size'}
+            </text>
+            <text x="117" y="224" textAnchor="middle" fill="#94A3B8" fontSize="10.5" fontWeight="700">
+              {lang === 'id' ? 'Cermin rias & Periskop' : 'Bathroom & Periscope'}
+            </text>
+          </g>
+
+          {/* PANEL 2: CONVEX MIRROR (SPREADING WIDE VIEW) */}
+          <g transform="translate(273, 16)">
+            <rect x="0" y="0" width="234" height="242" rx="18" fill="#1E293B" stroke="#F59E0B" strokeWidth="2.5" />
+            <text x="117" y="28" textAnchor="middle" fill="#FDE047" fontSize="14" fontWeight="900">
+              2. {lang === 'id' ? 'Cermin Cembung' : 'Convex Mirror'}
+            </text>
+            {/* Outward bulging mirror */}
+            <path d="M182,54 Q152,115 182,176" fill="none" stroke="#BAE6FD" strokeWidth="10" strokeLinecap="round" />
+            {/* Parallel incoming rays diverge outward */}
+            <line x1="36" y1="84" x2="166" y2="84" stroke="#FACC15" strokeWidth="3.5" />
+            <line x1="166" y1="84" x2="54" y2="52" stroke="#38BDF8" strokeWidth="3.5" />
+            <line x1="36" y1="115" x2="161" y2="115" stroke="#FACC15" strokeWidth="3.5" />
+            <line x1="36" y1="146" x2="166" y2="146" stroke="#FACC15" strokeWidth="3.5" />
+            <line x1="166" y1="146" x2="54" y2="178" stroke="#38BDF8" strokeWidth="3.5" />
+            <text x="117" y="204" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontWeight="800">
+              {lang === 'id' ? 'Diperkecil • Sudut Luas!' : 'Smaller • Wide Road View!'}
+            </text>
+            <text x="117" y="224" textAnchor="middle" fill="#FDE68A" fontSize="10.5" fontWeight="700">
+              {lang === 'id' ? 'Spion mobil & tikungan' : 'Side mirrors & corners'}
+            </text>
+          </g>
+
+          {/* PANEL 3: CONCAVE MIRROR (FOCUSING / MAGNIFYING) */}
+          <g transform="translate(528, 16)">
+            <rect x="0" y="0" width="234" height="242" rx="18" fill="#1E293B" stroke="#22C55E" strokeWidth="2.5" />
+            <text x="117" y="28" textAnchor="middle" fill="#86EFAC" fontSize="14" fontWeight="900">
+              3. {lang === 'id' ? 'Cermin Cekung' : 'Concave Mirror'}
+            </text>
+            {/* Inward curved mirror */}
+            <path d="M162,54 Q192,115 162,176" fill="none" stroke="#BAE6FD" strokeWidth="10" strokeLinecap="round" />
+            {/* Parallel rays converge to bright focal point */}
+            <line x1="36" y1="78" x2="170" y2="78" stroke="#FACC15" strokeWidth="3.5" />
+            <line x1="170" y1="78" x2="88" y2="115" stroke="#4ADE80" strokeWidth="3.5" />
+            <line x1="36" y1="115" x2="176" y2="115" stroke="#FACC15" strokeWidth="3.5" />
+            <line x1="36" y1="152" x2="170" y2="152" stroke="#FACC15" strokeWidth="3.5" />
+            <line x1="170" y1="152" x2="88" y2="115" stroke="#4ADE80" strokeWidth="3.5" />
+            <circle cx="88" cy="115" r="7" fill="#FDE047" stroke="#FFFFFF" strokeWidth="2" />
+            <text x="117" y="204" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontWeight="800">
+              {lang === 'id' ? 'Fokus / Diperbesar Dekat' : 'Focuses / Magnifies Close'}
+            </text>
+            <text x="117" y="224" textAnchor="middle" fill="#BBF7D0" fontSize="10.5" fontWeight="700">
+              {lang === 'id' ? 'Dokter gigi & reflektor senter' : 'Dentist & torch reflector'}
+            </text>
+          </g>
+        </svg>
+      )}
+    </div>
+  );
+};
+
+// =========================================================================
+// 15. CHAPTER 5 — 3D OPTICAL LAB: REFRACTION IN WATER VS. PRISM DISPERSION
+// =========================================================================
+const LightRefractionPrism3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type OptPin = 'air' | 'bend' | 'white' | 'rainbow';
+  const [pin, setPin] = useState<OptPin>('bend');
+
+  const PINS: Record<OptPin, { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }> = {
+    air: {
+      emoji: '💨',
+      title: { en: 'Fast Light in Air (Medium Renggang)', id: 'Cahaya Cepat di Udara' },
+      desc: {
+        en: 'Above the water line, light zips super fast through air straight from the yellow pencil to your eye — showing its true position!',
+        id: 'Di atas permukaan air, cahaya melaju sangat cepat melewati udara lurus dari pensil menuju matamu — menampilkan posisi aslinya!',
+      },
+    },
+    bend: {
+      emoji: '💧',
+      title: { en: 'Refraction Bend at Water Line (Pembiasan)', id: 'Pembelokan Cahaya di Batas Air (Refraksi)' },
+      desc: {
+        en: 'Water is denser than air! Light rays leaving the underwater pencil speed up and BEND when entering air, making the straight pencil look shifted & thicker!',
+        id: 'Air lebih rapat daripada udara! Sinar dari bagian pensil di dalam air melaju lebih cepat dan MEMBELOK saat keluar ke udara sehingga pensil tampak patah & lebih besar!',
+      },
+    },
+    white: {
+      emoji: '🔦',
+      title: { en: 'White Light = Hidden Mix of 7 Colors!', id: 'Cahaya Putih = Gabungan 7 Warna!' },
+      desc: {
+        en: 'This crisp white beam entering the glass prism already carries Red, Orange, Yellow, Green, Blue, Indigo, and Violet blended tightly together!',
+        id: 'Berkas cahaya putih yang masuk ke prisma ini sebenarnya sudah mengandung Merah, Jingga, Kuning, Hijau, Biru, Nila, dan Ungu yang menyatu!',
+      },
+    },
+    rainbow: {
+      emoji: '🌈',
+      title: { en: 'Prism Dispersion: ROYGBIV / Me-Ji-Ku-Hi-Bi-Ni-U', id: 'Dispersi Prisma: Me-Ji-Ku-Hi-Bi-Ni-U' },
+      desc: {
+        en: 'Inside glass, Red bends the least (top band) while Violet bends the most (bottom band) — fanning white light cleanly into the 7 rainbow colors!',
+        id: 'Di dalam kaca, Merah paling sedikit dibiaskan (paling atas) dan Ungu paling banyak dibiaskan (paling bawah) — menguraikan cahaya putih jadi pelangi!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🌈 <Bi inline lang={lang} text={{ en: '3D Optical Lab: Refraction vs. Prism Dispersion — Tap Pins 1–4!', id: 'Lab Optik 3D: Pembiasan vs. Dispersi Prisma — Ketuk Pin 1–4!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#FFF8D6] text-[#9A6500] border border-[#E5A910]/60">
+          Cambridge 6Pl.02
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#0F172A] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <image
+            href="/images/diagrams/ch5-refraction-prism-3d.webp"
+            x="0"
+            y="0"
+            width="1000"
+            height="562"
+            preserveAspectRatio="xMidYMid slice"
+          />
+
+          {/* Top Bilingual Title Pills */}
+          <g onClick={() => setPin('bend')} className="cursor-pointer">
+            <rect x="24" y="12" width="448" height="40" rx="20" fill="#FFFDF7" fillOpacity="0.96" stroke="#0284C7" strokeWidth="3" />
+            <text x="248" y="38" textAnchor="middle" fill="#0C4A6E" fontSize="17" fontWeight="900">
+              {lang === 'id' ? '🥤 PEMBIASAN (Refraksi di Air)' : '🥤 REFRACTION (Bending in Water)'}
+            </text>
+          </g>
+
+          <g onClick={() => setPin('rainbow')} className="cursor-pointer">
+            <rect x="528" y="12" width="448" height="40" rx="20" fill="#1E293B" fillOpacity="0.94" stroke="#F7CB3D" strokeWidth="3" />
+            <text x="752" y="38" textAnchor="middle" fill="#FEF08A" fontSize="17" fontWeight="900">
+              {lang === 'id' ? '🌈 PENGURAIAN (Dispersi Prisma)' : '🌈 DISPERSION (Prism Rainbow)'}
+            </text>
+          </g>
+
+          {/* 4 INTERACTIVE HOTSPOT PINS */}
+          <g onClick={() => setPin('air')} className="cursor-pointer">
+            <circle cx="348" cy="148" r="23" fill="#38BDF8" fillOpacity="0.4" />
+            <circle cx="348" cy="148" r="16" fill={pin === 'air' ? '#EE7B24' : '#0284C7'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="348" y="154" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">1</text>
+          </g>
+
+          <g onClick={() => setPin('bend')} className="cursor-pointer">
+            <circle cx="268" cy="272" r="24" fill="#F7CB3D" fillOpacity="0.45" />
+            <circle cx="268" cy="272" r="16" fill={pin === 'bend' ? '#EE7B24' : '#1D476E'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="268" y="278" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">2</text>
+          </g>
+
+          <g onClick={() => setPin('white')} className="cursor-pointer">
+            <circle cx="596" cy="196" r="23" fill="#FFFFFF" fillOpacity="0.4" />
+            <circle cx="596" cy="196" r="16" fill={pin === 'white' ? '#EE7B24' : '#334155'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="596" y="202" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">3</text>
+          </g>
+
+          <g onClick={() => setPin('rainbow')} className="cursor-pointer">
+            <circle cx="894" cy="296" r="24" fill="#F7CB3D" fillOpacity="0.45" />
+            <circle cx="894" cy="296" r="16" fill={pin === 'rainbow' ? '#EE7B24' : '#7C3AED'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="894" y="302" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">4</text>
+          </g>
+
+          {/* Clean Bottom Comparison Ribbons */}
+          <rect x="26" y="510" width="444" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="248" y="534" textAnchor="middle" fill="#BAE6FD" fontSize="14.5" fontWeight="800">
+            {lang === 'id' ? 'Udara ↔ Air: Kecepatan Berubah → Pensil Tampak Patah!' : 'Air ↔ Water: Light Changes Speed → Looks Bent!'}
+          </text>
+
+          <rect x="530" y="510" width="444" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="752" y="534" textAnchor="middle" fill="#FEF08A" fontSize="14.5" fontWeight="800">
+            {lang === 'id' ? 'Cahaya Putih → Me-Ji-Ku-Hi-Bi-Ni-U (7 Warna!)' : 'White Light → R-O-Y-G-B-I-V (7 Colors!)'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['air', 'bend', 'white', 'rainbow'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 16. CHAPTER 5 — 3D CUTAWAY HUMAN EYE ANATOMY (6 INTERACTIVE CALLOUTS!)
+// =========================================================================
+const LightEyeCutaway3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type EyePart = 'cornea' | 'iris' | 'pupil' | 'lens' | 'retina' | 'nerve';
+  const [part, setPart] = useState<EyePart>('cornea');
+
+  const PARTS: Record<EyePart, { num: number; emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }> = {
+    cornea: {
+      num: 1,
+      emoji: '🛡️',
+      title: { en: '1. Cornea (Kornea)', id: '1. Kornea (Selaput Bening)' },
+      desc: {
+        en: 'Clear curved protective glass-like window at the front of the eye — lets light pass through and begins bending (focusing) rays inward!',
+        id: 'Selaput bening melengkung pelindung bagian depan mata — meneruskan cahaya sekaligus mulai memfokuskan sinar masuk!',
+      },
+    },
+    iris: {
+      num: 2,
+      emoji: '🎨',
+      title: { en: '2. Iris (Selaput Pelangi)', id: '2. Iris (Selaput Pelangi)' },
+      desc: {
+        en: 'The colorful muscular ring (brown, black, or blue) that automatically opens or closes the pupil depending on room brightness!',
+        id: 'Cincin otot pemberi warna mata yang otomatis melebarkan atau mengecilkan ukuran pupil sesuai terang-gelapnya cahaya!',
+      },
+    },
+    pupil: {
+      num: 3,
+      emoji: '⚫',
+      title: { en: '3. Pupil (Anak Mata)', id: '3. Pupil (Anak Mata)' },
+      desc: {
+        en: 'The dark central opening controlling light entry: SHRINKS in bright midday sun to protect the retina, and WIDENS in dim rooms so you see better!',
+        id: 'Celah hitam pengatur banyak cahaya masuk: MENGECIL di tempat terang agar tak silau, dan MELEBAR di tempat gelap!',
+      },
+    },
+    lens: {
+      num: 4,
+      emoji: '🔍',
+      title: { en: '4. Eye Lens (Lensa Mata)', id: '4. Lensa Mata (Daya Akomodasi)' },
+      desc: {
+        en: 'Crystal-clear flexible biconvex lens that thickens for nearby books and flattens for distant trees so images focus razor-sharp onto the retina!',
+        id: 'Lensa bening lentur yang bisa mencembung untuk benda dekat dan memipih untuk benda jauh agar bayangan jatuh tepat tajam di retina!',
+      },
+    },
+    retina: {
+      num: 5,
+      emoji: '🖼️',
+      title: { en: '5. Retina (Selaput Jala)', id: '5. Retina (Selaput Jala)' },
+      desc: {
+        en: 'Light-sensitive golden-coral screen lining the back wall of the eyeball — captures sharp upside-down images using millions of light-detecting cells!',
+        id: 'Layar peka cahaya di dinding belakang bola mata — menangkap bayangan tajam (terbalik) lewat jutaan sel penerima cahaya!',
+      },
+    },
+    nerve: {
+      num: 6,
+      emoji: '🧠',
+      title: { en: '6. Optic Nerve (Saraf Optik)', id: '6. Saraf Optik (Ke Otak)' },
+      desc: {
+        en: 'Super-fast nerve cable sending electrical signals from the retina straight to your brain — which instantly flips the image upright so you see clearly!',
+        id: 'Kabel saraf cepat pengirim sinyal bayangan dari retina menuju otak — otak langsung membalik bayangan jadi tegak dan bermakna!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          👁️ <Bi inline lang={lang} text={{ en: '3D Cutaway Human Eye Model — Tap Any Part 1–6 to Inspect!', id: 'Model 3D Cutaway Mata Manusia — Ketuk Bagian 1–6 untuk Detail!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1FA] text-[#1D476E] border border-[#224E7A]/40">
+          Merdeka IPAS Kls 5 Bab 1 Topik B
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#F1F3F5] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <image
+            href="/images/diagrams/ch5-eye-cutaway-3d.webp"
+            x="0"
+            y="0"
+            width="1000"
+            height="562"
+            preserveAspectRatio="xMidYMid slice"
+          />
+
+          {/* Top Title Pill */}
+          <rect x="275" y="10" width="450" height="36" rx="18" fill="#FFFDF7" fillOpacity="0.95" stroke="#1D476E" strokeWidth="2.8" />
+          <text x="500" y="34" textAnchor="middle" fill="#1D476E" fontSize="16.5" fontWeight="900">
+            {lang === 'id' ? '👁️ POTONGAN 3D MATA MANUSIA' : '👁️ 3D CUTAWAY HUMAN EYE'}
+          </text>
+
+          {/* Subtle Golden Light-Ray Path Focusing onto Retina */}
+          <polyline
+            points="214,262 326,272 378,272 672,282"
+            fill="none"
+            stroke="#F59E0B"
+            strokeWidth="3.5"
+            strokeDasharray="8 6"
+            opacity="0.72"
+            className="animate-dash-flow"
+          />
+          <polyline
+            points="214,302 326,292 378,292 672,282"
+            fill="none"
+            stroke="#F59E0B"
+            strokeWidth="3.5"
+            strokeDasharray="8 6"
+            opacity="0.72"
+            className="animate-dash-flow"
+          />
+
+          {/* LEFT SIDE CALLOUTS (1, 2, 3, 4 — strictly non-crossing!) */}
+          {/* 1. CORNEA */}
+          <g onClick={() => setPart('cornea')} className="cursor-pointer">
+            <line x1="208" y1="92" x2="274" y2="196" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+            <line x1="208" y1="92" x2="274" y2="196" stroke="#0284C7" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="274" cy="196" r="13" fill={part === 'cornea' ? '#EE7B24' : '#0284C7'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="274" y="201" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">1</text>
+            <rect x="16" y="66" width="194" height="52" rx="14" fill={part === 'cornea' ? '#FFF0DB' : '#FFFDF7'} stroke={part === 'cornea' ? '#EE7B24' : '#0284C7'} strokeWidth="2.8" />
+            <text x="113" y="89" textAnchor="middle" fill="#0C4A6E" fontSize="14.5" fontWeight="900">
+              1. {lang === 'id' ? 'Kornea' : 'Cornea'}
+            </text>
+            <text x="113" y="108" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700">
+              {lang === 'id' ? 'Kubah bening depan' : 'Clear front window'}
+            </text>
+          </g>
+
+          {/* 2. IRIS */}
+          <g onClick={() => setPart('iris')} className="cursor-pointer">
+            <line x1="208" y1="206" x2="318" y2="226" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+            <line x1="208" y1="206" x2="318" y2="226" stroke="#2563EB" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="318" cy="226" r="13" fill={part === 'iris' ? '#EE7B24' : '#2563EB'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="318" y="231" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">2</text>
+            <rect x="16" y="180" width="194" height="52" rx="14" fill={part === 'iris' ? '#FFF0DB' : '#FFFDF7'} stroke={part === 'iris' ? '#EE7B24' : '#2563EB'} strokeWidth="2.8" />
+            <text x="113" y="203" textAnchor="middle" fill="#1E3A8A" fontSize="14.5" fontWeight="900">
+              2. Iris
+            </text>
+            <text x="113" y="222" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700">
+              {lang === 'id' ? 'Pengatur lebar pupil' : 'Colored aperture ring'}
+            </text>
+          </g>
+
+          {/* 3. PUPIL */}
+          <g onClick={() => setPart('pupil')} className="cursor-pointer">
+            <line x1="208" y1="322" x2="326" y2="282" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+            <line x1="208" y1="322" x2="326" y2="282" stroke="#1F2933" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="326" cy="282" r="13" fill={part === 'pupil' ? '#EE7B24' : '#1F2933'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="326" y="287" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">3</text>
+            <rect x="16" y="296" width="194" height="52" rx="14" fill={part === 'pupil' ? '#FFF0DB' : '#FFFDF7'} stroke={part === 'pupil' ? '#EE7B24' : '#1F2933'} strokeWidth="2.8" />
+            <text x="113" y="319" textAnchor="middle" fill="#1F2933" fontSize="14.5" fontWeight="900">
+              3. Pupil
+            </text>
+            <text x="113" y="338" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700">
+              {lang === 'id' ? 'Celah masuk cahaya' : 'Light entry opening'}
+            </text>
+          </g>
+
+          {/* 4. EYE LENS */}
+          <g onClick={() => setPart('lens')} className="cursor-pointer">
+            <line x1="208" y1="438" x2="376" y2="338" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+            <line x1="208" y1="438" x2="376" y2="338" stroke="#0D9488" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="376" cy="338" r="13" fill={part === 'lens' ? '#EE7B24' : '#0D9488'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="376" y="343" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">4</text>
+            <rect x="16" y="412" width="194" height="52" rx="14" fill={part === 'lens' ? '#FFF0DB' : '#FFFDF7'} stroke={part === 'lens' ? '#EE7B24' : '#0D9488'} strokeWidth="2.8" />
+            <text x="113" y="435" textAnchor="middle" fill="#115E59" fontSize="14.5" fontWeight="900">
+              4. {lang === 'id' ? 'Lensa Mata' : 'Eye Lens'}
+            </text>
+            <text x="113" y="454" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700">
+              {lang === 'id' ? 'Memfokuskan cahaya' : 'Focuses near & far'}
+            </text>
+          </g>
+
+          {/* RIGHT SIDE CALLOUTS (5, 6) */}
+          {/* 5. RETINA */}
+          <g onClick={() => setPart('retina')} className="cursor-pointer">
+            <line x1="760" y1="126" x2="644" y2="188" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+            <line x1="760" y1="126" x2="644" y2="188" stroke="#EA580C" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="644" cy="188" r="13" fill={part === 'retina' ? '#EE7B24' : '#EA580C'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="644" y="193" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">5</text>
+            <rect x="760" y="96" width="222" height="58" rx="14" fill={part === 'retina' ? '#FFF0DB' : '#FFFDF7'} stroke={part === 'retina' ? '#EE7B24' : '#EA580C'} strokeWidth="2.8" />
+            <text x="871" y="121" textAnchor="middle" fill="#9A3412" fontSize="15" fontWeight="900">
+              5. Retina
+            </text>
+            <text x="871" y="142" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700">
+              {lang === 'id' ? 'Layar penangkap bayangan' : 'Light-sensitive screen'}
+            </text>
+          </g>
+
+          {/* 6. OPTIC NERVE */}
+          <g onClick={() => setPart('nerve')} className="cursor-pointer">
+            <line x1="812" y1="380" x2="806" y2="296" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+            <line x1="812" y1="380" x2="806" y2="296" stroke="#7C3AED" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="806" cy="296" r="13" fill={part === 'nerve' ? '#EE7B24' : '#7C3AED'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="806" y="301" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">6</text>
+            <rect x="760" y="380" width="222" height="58" rx="14" fill={part === 'nerve' ? '#FFF0DB' : '#FFFDF7'} stroke={part === 'nerve' ? '#EE7B24' : '#7C3AED'} strokeWidth="2.8" />
+            <text x="871" y="405" textAnchor="middle" fill="#5B21B6" fontSize="15" fontWeight="900">
+              6. {lang === 'id' ? 'Saraf Optik' : 'Optic Nerve'}
+            </text>
+            <text x="871" y="426" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700">
+              {lang === 'id' ? 'Kirim sinyal ke otak!' : 'Sends signals to brain!'}
+            </text>
+          </g>
+
+          {/* Bottom Light Journey Ribbon */}
+          <rect x="115" y="512" width="770" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="15" fontWeight="800">
+            {lang === 'id'
+              ? '☀️ Jalur Cahaya: Kornea → Pupil → Lensa Mata → Retina → Saraf Optik → Otak!'
+              : '☀️ Light Journey: Cornea → Pupil → Lens → Retina → Optic Nerve → Brain!'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PARTS[part].emoji} {lang === 'id' ? PARTS[part].title.id : PARTS[part].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PARTS[part].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['cornea', 'iris', 'pupil', 'lens', 'retina', 'nerve'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPart(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                part === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              #{idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
   switch (diagramId) {
     case 'plant-organs-types':
@@ -2412,6 +3003,12 @@ export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
       return <EconomyNeedsPyramid3DDiagram lang={lang} />;
     case 'economy-supply-chain-3d':
       return <EconomySupplyChain3DDiagram lang={lang} />;
+    case 'light-mirrors-periscope-3d':
+      return <LightMirrorsPeriscope3DDiagram lang={lang} />;
+    case 'light-refraction-prism-3d':
+      return <LightRefractionPrism3DDiagram lang={lang} />;
+    case 'light-eye-cutaway-3d':
+      return <LightEyeCutaway3DDiagram lang={lang} />;
     default:
       return null;
   }
