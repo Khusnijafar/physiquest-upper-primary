@@ -6516,6 +6516,736 @@ const ElecSeriesParallel3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => 
   );
 };
 
+// =========================================================================
+// 32. CHAPTER 11 — 3D CUTAWAY HEAT TRANSFERS & VACUUM THERMOS FLASK
+// =========================================================================
+const SpaceHeatThermos3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type HeatPin = 'stopper' | 'vacuum' | 'mirror' | 'pot';
+  const [pin, setPin] = useState<HeatPin>('vacuum');
+
+  const PINS: Record<
+    HeatPin,
+    { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }
+  > = {
+    stopper: {
+      emoji: '🧢',
+      title: { en: '1. Plastic/Cork Insulator Stopper', id: '1. Tutup Plastik/Gabus (Isolator)' },
+      desc: {
+        en: 'Plastic and cork are top thermal insulators! Sealing the lid tightly prevents hot steam from escaping upward by Convection and slows Conduction out the top!',
+        id: 'Plastik dan gabus adalah isolator panas hebat! Tutup rapat mencegah uap panas keluar ke atas secara Konveksi dan menghambat Konduksi!',
+      },
+    },
+    vacuum: {
+      emoji: '🌌',
+      title: { en: '2. Airless Double-Wall Vacuum Gap', id: '2. Ruang Hampa (Vakum) Dinding Ganda' },
+      desc: {
+        en: 'Because Conduction and Convection BOTH require matter particles, pumping all air out between the double glass walls stops heat escape cold!',
+        id: 'Karena Konduksi dan Konveksi wajib memakai partikel zat, menyedot habis udara di antara dinding kaca ganda langsung menghentikan keduanya!',
+      },
+    },
+    mirror: {
+      emoji: '🪞',
+      title: { en: '3. Shiny Silvered Mirror Inner Lining', id: '3. Lapisan Kaca Perak Mengilap (Cermin)' },
+      desc: {
+        en: 'Even in a vacuum, infrared Radiation waves can escape — so the mirror-like silver coating reflects heat Radiation straight back into the hot cocoa!',
+        id: 'Meski di ruang hampa, gelombang Radiasi tetap bisa memancar — makanya lapisan perak mengilap memantulkan Radiasi panas kembali ke dalam minuman!',
+      },
+    },
+    pot: {
+      emoji: '🍲',
+      title: { en: '4. All 3 Heat Transfers on One Campfire', id: '4. Ketiga Perpindahan Kalor Sekaligus' },
+      desc: {
+        en: 'Conduction travels along the solid metal handle, Convection circulates boiling soup up & down, and Radiation warms nearby hands sideways through air!',
+        id: 'Konduksi merambat di gagang logam padat, Konveksi memutar air mendidih naik-turun, dan Radiasi menghangatkan tangan di samping api!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#9A3412]">
+          🔥 <Bi inline lang={lang} text={{ en: '3D Cutaway Heat Transfers vs. Vacuum Thermos — Tap Pins 1–4!', id: 'Potongan 3D Perpindahan Kalor vs. Termos Vakum — Ketuk Pin 1–4!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0DB] text-[#9A3412] border border-[#EA580C]/40">
+          Cambridge 6Cp.02 • Merdeka Kalor
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#0F172A] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <defs>
+            <linearGradient id="cocoaHot3d" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#D97706" />
+              <stop offset="100%" stopColor="#78350F" />
+            </linearGradient>
+            <linearGradient id="thermosSteel3d" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#94A3B8" />
+              <stop offset="50%" stopColor="#E2E8F0" />
+              <stop offset="100%" stopColor="#475569" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="1000" height="562" fill="#0F172A" />
+
+          {/* Top Title Pill */}
+          <rect x="172" y="10" width="656" height="36" rx="18" fill="#FFFDF7" stroke="#F59E0B" strokeWidth="2.8" />
+          <text x="500" y="34" textAnchor="middle" fill="#9A3412" fontSize="15.5" fontWeight="900">
+            {lang === 'id' ? '🔥 3 PERPINDAHAN KALOR VS. POTONGAN 3D TERMOS VAKUM' : '🔥 3 HEAT TRANSFERS VS. 3D CUTAWAY VACUUM THERMOS'}
+          </text>
+
+          {/* ================= LEFT: 3 HEAT TRANSFERS IN ACTION ================= */}
+          <rect x="28" y="62" width="456" height="428" rx="24" fill="#1E293B" stroke="#F59E0B" strokeWidth="2.8" />
+          <rect x="82" y="76" width="348" height="32" rx="16" fill="#7C2D12" stroke="#FB923C" strokeWidth="2" />
+          <text x="256" y="97" textAnchor="middle" fill="#FED7AA" fontSize="13.5" fontWeight="900">
+            🍲 {lang === 'id' ? 'KONDUKSI, KONVEKSI & RADIASI' : 'CONDUCTION, CONVECTION & RADIATION'}
+          </text>
+
+          {/* Campfire Flame */}
+          <path d="M188,438 Q216,356 244,412 Q266,336 292,410 Q320,360 342,438 Z" fill="#EA580C" />
+          <path d="M216,438 Q242,378 264,418 Q286,374 314,438 Z" fill="#FACC15" />
+
+          {/* Boiling Metal Pot */}
+          <rect x="174" y="218" width="176" height="134" rx="14" fill="#64748B" stroke="#E2E8F0" strokeWidth="3" />
+          <rect x="184" y="242" width="156" height="100" rx="8" fill="#0EA5E9" fillOpacity="0.72" />
+          {/* Convection Current Arrows Inside Water */}
+          <line x1="262" y1="334" x2="262" y2="254" stroke="#EF4444" strokeWidth="5" strokeDasharray="7 5" className="animate-dash-flow" />
+          <polygon points="262,248 254,262 270,262" fill="#EF4444" />
+          <line x1="212" y1="256" x2="212" y2="332" stroke="#BAE6FD" strokeWidth="4.5" strokeDasharray="7 5" className="animate-dash-flow" />
+          <line x1="312" y1="256" x2="312" y2="332" stroke="#BAE6FD" strokeWidth="4.5" strokeDasharray="7 5" className="animate-dash-flow" />
+          <rect x="150" y="160" width="224" height="36" rx="14" fill="#0C4A6E" stroke="#38BDF8" strokeWidth="2" />
+          <text x="262" y="183" textAnchor="middle" fill="#BAE6FD" fontSize="12.5" fontWeight="900">
+            🍲 {lang === 'id' ? 'KONVEKSI: Cairan Berputar!' : 'CONVECTION: Fluid Loops!'}
+          </text>
+
+          {/* Hot Metal Handle (Conduction!) */}
+          <rect x="350" y="254" width="114" height="22" rx="8" fill="#EF4444" stroke="#FEF08A" strokeWidth="2.5" />
+          <line x1="358" y1="265" x2="454" y2="265" stroke="#FEF08A" strokeWidth="4" strokeDasharray="7 6" className="animate-dash-flow" />
+          <rect x="342" y="294" width="132" height="44" rx="12" fill="#7F1D1D" stroke="#F87171" strokeWidth="2" />
+          <text x="408" y="313" textAnchor="middle" fill="#FEE2E2" fontSize="11.5" fontWeight="900">
+            🥄 {lang === 'id' ? 'KONDUKSI' : 'CONDUCTION'}
+          </text>
+          <text x="408" y="330" textAnchor="middle" fill="#FEF08A" fontSize="10.5" fontWeight="800">
+            {lang === 'id' ? 'Lewat Logam Padat!' : 'Through Solid Metal!'}
+          </text>
+
+          {/* Radiation Waves Toward Hand */}
+          <path d="M180,382 Q132,366 94,382" fill="none" stroke="#FACC15" strokeWidth="4.5" strokeDasharray="8 6" className="animate-dash-flow" />
+          <path d="M180,408 Q132,424 94,408" fill="none" stroke="#FB923C" strokeWidth="4.5" strokeDasharray="8 6" className="animate-dash-flow" />
+          <text x="64" y="404" textAnchor="middle" fontSize="34">✋</text>
+          <rect x="44" y="314" width="122" height="42" rx="12" fill="#78350F" stroke="#FACC15" strokeWidth="2" />
+          <text x="105" y="332" textAnchor="middle" fill="#FEF08A" fontSize="11.5" fontWeight="900">
+            ☀️ {lang === 'id' ? 'RADIASI' : 'RADIATION'}
+          </text>
+          <text x="105" y="348" textAnchor="middle" fill="#FED7AA" fontSize="10.5" fontWeight="800">
+            {lang === 'id' ? 'Gelombang Panas!' : 'Heat Waves!'}
+          </text>
+
+          {/* ================= RIGHT: 3D CUTAWAY VACUUM THERMOS FLASK ================= */}
+          <rect x="516" y="62" width="456" height="428" rx="24" fill="#1E293B" stroke="#38BDF8" strokeWidth="2.8" />
+          <rect x="564" y="76" width="360" height="32" rx="16" fill="#0C4A6E" stroke="#38BDF8" strokeWidth="2" />
+          <text x="744" y="97" textAnchor="middle" fill="#BAE6FD" fontSize="13.5" fontWeight="900">
+            🧊 {lang === 'id' ? 'POTONGAN 3D TERMOS (TAHAN SEMUA KALOR!)' : '3D CUTAWAY THERMOS (BLOCKS ALL 3!)'}
+          </text>
+
+          {/* Sculpted 3D Cutaway Thermos Body */}
+          {/* Plastic/Cork Insulator Stopper */}
+          <rect x="612" y="132" width="96" height="46" rx="10" fill="#D97706" stroke="#FEF08A" strokeWidth="2.8" />
+          {/* Outer Stainless Body */}
+          <rect x="566" y="176" width="188" height="284" rx="28" fill="url(#thermosSteel3d)" stroke="#FFFFFF" strokeWidth="3" />
+          {/* Dark Empty VACUUM Gap Layer */}
+          <rect x="582" y="190" width="156" height="256" rx="20" fill="#090F1D" stroke="#38BDF8" strokeWidth="2.2" strokeDasharray="6 4" />
+          {/* Shiny Silvered Mirror Inner Glass Wall */}
+          <rect x="602" y="206" width="116" height="224" rx="16" fill="#E2E8F0" stroke="#FFFFFF" strokeWidth="3.5" />
+          {/* Steaming Hot 85°C Cocoa Core */}
+          <rect x="610" y="250" width="100" height="172" rx="12" fill="url(#cocoaHot3d)" />
+          <text x="660" y="328" textAnchor="middle" fill="#FEF08A" fontSize="22" fontWeight="900">85°C</text>
+          <text x="660" y="352" textAnchor="middle" fill="#FED7AA" fontSize="12" fontWeight="800">
+            {lang === 'id' ? 'Tetap Panas!' : 'Stays Hot!'}
+          </text>
+          {/* Mirror Radiation Bounce Arrows Inside */}
+          <path d="M626,282 L614,274 L628,266" fill="none" stroke="#FACC15" strokeWidth="3" strokeLinecap="round" />
+          <path d="M694,282 L706,274 L692,266" fill="none" stroke="#FACC15" strokeWidth="3" strokeLinecap="round" />
+
+          {/* Clean Right-Side Callout Badges */}
+          <g onClick={() => setPin('stopper')} className="cursor-pointer">
+            <line x1="710" y1="154" x2="778" y2="154" stroke="#FACC15" strokeWidth="2.8" />
+            <rect x="778" y="132" width="178" height="46" rx="12" fill={pin === 'stopper' ? '#FEF3C7' : '#FFFDF7'} stroke={pin === 'stopper' ? '#EE7B24' : '#D97706'} strokeWidth="2.5" />
+            <text x="867" y="152" textAnchor="middle" fill="#92400E" fontSize="12.5" fontWeight="900">
+              1. {lang === 'id' ? 'Tutup Isolator' : 'Insulator Lid'}
+            </text>
+            <text x="867" y="169" textAnchor="middle" fill="#475569" fontSize="10.8" fontWeight="700">
+              {lang === 'id' ? 'Cegah konveksi uap' : 'Stops steam rising'}
+            </text>
+          </g>
+
+          <g onClick={() => setPin('vacuum')} className="cursor-pointer">
+            <line x1="738" y1="252" x2="778" y2="252" stroke="#38BDF8" strokeWidth="2.8" />
+            <rect x="778" y="228" width="178" height="50" rx="12" fill={pin === 'vacuum' ? '#E0F2FE' : '#FFFDF7'} stroke={pin === 'vacuum' ? '#EE7B24' : '#0284C7'} strokeWidth="2.5" />
+            <text x="867" y="249" textAnchor="middle" fill="#0C4A6E" fontSize="12.5" fontWeight="900">
+              2. {lang === 'id' ? 'Ruang Vakum' : 'Vacuum Gap'}
+            </text>
+            <text x="867" y="267" textAnchor="middle" fill="#475569" fontSize="10.8" fontWeight="700">
+              {lang === 'id' ? '0 Udara → 0 Konduksi' : 'No air → No conduction'}
+            </text>
+          </g>
+
+          <g onClick={() => setPin('mirror')} className="cursor-pointer">
+            <line x1="718" y1="354" x2="778" y2="354" stroke="#E2E8F0" strokeWidth="2.8" />
+            <rect x="778" y="330" width="178" height="50" rx="12" fill={pin === 'mirror' ? '#FEF3C7' : '#FFFDF7'} stroke={pin === 'mirror' ? '#EE7B24' : '#64748B'} strokeWidth="2.5" />
+            <text x="867" y="351" textAnchor="middle" fill="#1E293B" fontSize="12.5" fontWeight="900">
+              3. {lang === 'id' ? 'Dinding Cermin' : 'Silver Mirror'}
+            </text>
+            <text x="867" y="369" textAnchor="middle" fill="#475569" fontSize="10.8" fontWeight="700">
+              {lang === 'id' ? 'Pantulkan Radiasi!' : 'Reflects Radiation!'}
+            </text>
+          </g>
+
+          {/* 4 INTERACTIVE NUMBERED PINS */}
+          {[
+            { k: 'stopper' as HeatPin, x: 660, y: 154, n: '1', c: '#D97706' },
+            { k: 'vacuum' as HeatPin, x: 592, y: 274, n: '2', c: '#0284C7' },
+            { k: 'mirror' as HeatPin, x: 716, y: 382, n: '3', c: '#475569' },
+            { k: 'pot' as HeatPin, x: 262, y: 386, n: '4', c: '#DC2626' },
+          ].map((p) => (
+            <g key={p.k} onClick={() => setPin(p.k)} className="cursor-pointer">
+              <circle cx={p.x} cy={p.y} r="19" fill="#FFFFFF" fillOpacity="0.4" />
+              <circle cx={p.x} cy={p.y} r="13" fill={pin === p.k ? '#EE7B24' : p.c} stroke="#FFFFFF" strokeWidth="2.8" />
+              <text x={p.x} y={p.y + 5} textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">{p.n}</text>
+            </g>
+          ))}
+
+          {/* Bottom Summary Ribbon */}
+          <rect x="24" y="512" width="952" height="38" rx="19" fill="#1E293B" stroke="#F59E0B" strokeWidth="1.8" />
+          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
+            {lang === 'id'
+              ? '🔥 Aturan Emas Kalor: Panas SELALU mengalir dari Suhu Tinggi → Suhu Rendah (Konduksi, Konveksi, Radiasi)!'
+              : '🔥 Golden Heat Rule: Thermal energy ALWAYS flows from Hotter → Cooler (via Conduction, Convection & Radiation)!'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['stopper', 'vacuum', 'mirror', 'pot'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 33. CHAPTER 11 — INTERACTIVE 3D SOLAR SYSTEM EXPLORER (SUN + 8 PLANETS!)
+// =========================================================================
+const SpaceSolarSystem3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type BodyKey = 'sun' | 'mercury' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune';
+  const [selected, setSelected] = useState<BodyKey>('earth');
+
+  const BODIES: Record<
+    BodyKey,
+    {
+      name: { en: string; id: string };
+      x: number;
+      y: number;
+      r: number;
+      color1: string;
+      color2: string;
+      tag: { en: string; id: string };
+      fact: { en: string; id: string };
+    }
+  > = {
+    sun: {
+      name: { en: 'Sun', id: 'Matahari' },
+      x: 52,
+      y: 280,
+      r: 86,
+      color1: '#FEF08A',
+      color2: '#EA580C',
+      tag: { en: 'Central Star • 99.8% Mass', id: 'Bintang Pusat • 99,8% Massa' },
+      fact: {
+        en: 'Our blazing star! Its immense Gravity holds all 8 planets in curved orbits while radiating light & warmth across space!',
+        id: 'Bintang pusat Tata Surya! Gravitasinya yang luar biasa menahan ke-8 planet tetap di orbit sambil memancarkan cahaya & kalor!',
+      },
+    },
+    mercury: {
+      name: { en: 'Mercury', id: 'Merkurius' },
+      x: 184,
+      y: 280,
+      r: 14,
+      color1: '#CBD5E1',
+      color2: '#64748B',
+      tag: { en: '1st • Rocky Inner • Smallest', id: 'Ke-1 • Planet Dalam • Terkecil' },
+      fact: {
+        en: 'Smallest planet & fastest year (only 88 Earth days!) — covered in craters with scorching days & freezing nights!',
+        id: 'Planet terkecil dengan orbit tercepat (hanya 88 hari Bumi!) — berkawah penuh, super panas siang dan membeku malam!',
+      },
+    },
+    venus: {
+      name: { en: 'Venus', id: 'Venus' },
+      x: 244,
+      y: 280,
+      r: 20,
+      color1: '#FDE68A',
+      color2: '#D97706',
+      tag: { en: '2nd • Rocky Inner • HOTTEST!', id: 'Ke-2 • Planet Dalam • TERPANAS!' },
+      fact: {
+        en: 'HOTTEST planet (~465°C!) — hotter than Mercury because its super-thick CO₂ clouds trap runaway greenhouse heat!',
+        id: 'Planet TERPANAS (~465°C!) — lebih panas dari Merkurius akibat awan CO₂ tebal yang memerangkap efek rumah kaca!',
+      },
+    },
+    earth: {
+      name: { en: 'Earth', id: 'Bumi' },
+      x: 312,
+      y: 280,
+      r: 23,
+      color1: '#38BDF8',
+      color2: '#15803D',
+      tag: { en: '3rd • Rocky Inner • Our Home!', id: 'Ke-3 • Planet Dalam • Rumah Kita!' },
+      fact: {
+        en: 'The only known planet with liquid oceans, oxygen-rich air, a geomagnetic shield, and thriving life — 1 year = 365¼ days!',
+        id: 'Satu-satunya planet dengan lautan cair, udara beroksigen, perisai magnet, dan kehidupan — 1 revolusi = 365¼ hari!',
+      },
+    },
+    mars: {
+      name: { en: 'Mars', id: 'Mars' },
+      x: 382,
+      y: 280,
+      r: 18,
+      color1: '#FB923C',
+      color2: '#B91C1C',
+      tag: { en: '4th • Rocky Inner • Red Planet', id: 'Ke-4 • Planet Dalam • Planet Merah' },
+      fact: {
+        en: 'Called the Red Planet from rusty iron-oxide dust — home to Olympus Mons, the tallest volcano in the Solar System!',
+        id: 'Dijuluki Planet Merah karena debu oksida besi — memiliki gunung api tertinggi di Tata Surya (Olympus Mons)!',
+      },
+    },
+    jupiter: {
+      name: { en: 'Jupiter', id: 'Jupiter' },
+      x: 536,
+      y: 280,
+      r: 52,
+      color1: '#FED7AA',
+      color2: '#C2410C',
+      tag: { en: '5th • Gas Giant • LARGEST!', id: 'Ke-5 • Raksasa Gas • TERBESAR!' },
+      fact: {
+        en: 'King of Planets! Over 1,300 Earths could fit inside Jupiter — famous for its centuries-old Great Red Spot storm!',
+        id: 'Planet TERBESAR! Lebih dari 1.300 Bumi muat di dalamnya — terkenal dengan badai raksasa Bintik Merah Besar!',
+      },
+    },
+    saturn: {
+      name: { en: 'Saturn', id: 'Saturnus' },
+      x: 682,
+      y: 280,
+      r: 42,
+      color1: '#FEF08A',
+      color2: '#B45309',
+      tag: { en: '6th • Gas Giant • Icy Rings!', id: 'Ke-6 • Raksasa Gas • Cincin Es!' },
+      fact: {
+        en: 'Adorned with breathtaking rings of ice & rock! Less dense than liquid water — Saturn would actually float in a giant tub!',
+        id: 'Memiliki cincin megah dari es & batuan! Massa jenisnya lebih kecil dari air sehingga secara teori bisa mengapung!',
+      },
+    },
+    uranus: {
+      name: { en: 'Uranus', id: 'Uranus' },
+      x: 812,
+      y: 280,
+      r: 28,
+      color1: '#A5F3FC',
+      color2: '#0284C7',
+      tag: { en: '7th • Ice Giant • Tilted 98°', id: 'Ke-7 • Raksasa Es • Miring 98°' },
+      fact: {
+        en: 'Freezing cyan Ice Giant tilted sideways at 98° — rolling around the Sun like a cosmic barrel with faint vertical rings!',
+        id: 'Raksasa Es biru muda yang miring rebah 98° — menggelinding mengelilingi Matahari dengan cincin vertikal tipis!',
+      },
+    },
+    neptune: {
+      name: { en: 'Neptune', id: 'Neptunus' },
+      x: 916,
+      y: 280,
+      r: 27,
+      color1: '#60A5FA',
+      color2: '#1D4ED8',
+      tag: { en: '8th • Ice Giant • Farthest!', id: 'Ke-8 • Raksasa Es • Terjauh!' },
+      fact: {
+        en: 'Farthest major planet from the Sun — whipped by supersonic 2,100 km/h blue winds and taking 165 Earth years per orbit!',
+        id: 'Planet terjauh dari Matahari — diterjang angin supersonik 2.100 km/jam dan butuh 165 tahun Bumi untuk 1 kali revolusi!',
+      },
+    },
+  };
+
+  const order: BodyKey[] = ['sun', 'mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
+  const cur = BODIES[selected];
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🪐 <Bi inline lang={lang} text={{ en: 'Interactive 3D Solar System Explorer — Tap Any Planet!', id: 'Penjelajah 3D Tata Surya Interaktif — Ketuk Planet Mana Saja!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E3ECFA] text-[#1D3E63] border border-[#224E7A]/40">
+          Cambridge 6ESs.01 • Merdeka Bab 5
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#070D1D] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <defs>
+            <radialGradient id="ssSpaceBg" cx="12%" cy="50%" r="85%">
+              <stop offset="0%" stopColor="#1E293B" />
+              <stop offset="55%" stopColor="#0D1830" />
+              <stop offset="100%" stopColor="#050914" />
+            </radialGradient>
+            {order.map((k) => (
+              <radialGradient key={k} id={`grad-${k}`} cx="32%" cy="32%" r="70%">
+                <stop offset="0%" stopColor={BODIES[k].color1} />
+                <stop offset="100%" stopColor={BODIES[k].color2} />
+              </radialGradient>
+            ))}
+          </defs>
+
+          <rect x="0" y="0" width="1000" height="562" fill="url(#ssSpaceBg)" />
+
+          {/* Crisp Starfield */}
+          {[
+            [140, 88], [218, 152], [352, 114], [472, 138], [608, 102], [752, 126], [892, 92], [954, 184],
+            [176, 444], [296, 464], [412, 432], [588, 456], [734, 442], [866, 468], [948, 398],
+          ].map(([sx, sy], i) => (
+            <circle key={i} cx={sx} cy={sy} r={i % 2 === 0 ? 2 : 1.3} fill="#E0F2FE" opacity="0.72" />
+          ))}
+
+          {/* Top Title Pill */}
+          <rect x="186" y="10" width="628" height="36" rx="18" fill="#FFFDF7" stroke="#FACC15" strokeWidth="2.8" />
+          <text x="500" y="34" textAnchor="middle" fill="#1D3E63" fontSize="15.5" fontWeight="900">
+            {lang === 'id' ? '🪐 PETA 3D TATA SURYA: 4 PLANET DALAM VS. 4 PLANET LUAR' : '🪐 3D SOLAR SYSTEM MAP: 4 ROCKY INNER VS. 4 OUTER GIANTS'}
+          </text>
+
+          {/* Group Banners */}
+          <rect x="156" y="64" width="256" height="32" rx="16" fill="#78350F" fillOpacity="0.85" stroke="#F59E0B" strokeWidth="1.8" />
+          <text x="284" y="85" textAnchor="middle" fill="#FEF08A" fontSize="12.5" fontWeight="900">
+            🪨 {lang === 'id' ? '4 PLANET DALAM (BERBATU)' : '4 ROCKY INNER PLANETS'}
+          </text>
+
+          <rect x="492" y="64" width="462" height="32" rx="16" fill="#1E3A8A" fillOpacity="0.85" stroke="#38BDF8" strokeWidth="1.8" />
+          <text x="723" y="85" textAnchor="middle" fill="#BAE6FD" fontSize="12.5" fontWeight="900">
+            🪐 {lang === 'id' ? '4 PLANET LUAR (RAKSASA GAS & ES)' : '4 OUTER GIANTS (GAS & ICE GIANTS)'}
+          </text>
+
+          {/* Subtle Orbital Elliptical Guide Lines */}
+          {order.slice(1).map((k) => {
+            const b = BODIES[k];
+            const isSel = selected === k;
+            return (
+              <ellipse
+                key={`orb-${k}`}
+                cx="30"
+                cy="280"
+                rx={b.x - 30}
+                ry={Math.min(200, (b.x - 30) * 0.42)}
+                fill="none"
+                stroke={isSel ? '#FACC15' : '#38BDF8'}
+                strokeWidth={isSel ? 2.6 : 1.1}
+                strokeDasharray={isSel ? 'none' : '5 6'}
+                opacity={isSel ? 0.9 : 0.25}
+              />
+            );
+          })}
+
+          {/* ROCKY ASTEROID BELT BETWEEN MARS & JUPITER (x=428..460) */}
+          <g>
+            {[156, 182, 206, 232, 258, 286, 314, 342, 368, 396].map((ay, idx) => (
+              <circle key={idx} cx={434 + (idx % 3) * 8} cy={ay} r={idx % 2 === 0 ? 3.5 : 2.3} fill="#94A3B8" opacity="0.82" />
+            ))}
+            <rect x="394" y="424" width="110" height="24" rx="12" fill="#1E293B" stroke="#94A3B8" strokeWidth="1.5" />
+            <text x="449" y="440" textAnchor="middle" fill="#CBD5E1" fontSize="10.5" fontWeight="900">
+              ☄️ {lang === 'id' ? 'Sabuk Asteroid' : 'Asteroid Belt'}
+            </text>
+          </g>
+
+          {/* ALL 9 CLICKABLE CELESTIAL BODIES (SUN + 8 PLANETS!) */}
+          {order.map((k) => {
+            const b = BODIES[k];
+            const isSel = selected === k;
+            return (
+              <g key={k} onClick={() => setSelected(k)} className="cursor-pointer">
+                {/* Selection Glow Halo */}
+                {isSel && (
+                  <circle cx={b.x} cy={b.y} r={b.r + 12} fill="none" stroke="#FACC15" strokeWidth="3.5" strokeDasharray="6 4" />
+                )}
+
+                {/* Saturn Back Ring Half */}
+                {k === 'saturn' && (
+                  <ellipse
+                    cx={b.x}
+                    cy={b.y}
+                    rx="74"
+                    ry="17"
+                    transform={`rotate(-18 ${b.x} ${b.y})`}
+                    fill="none"
+                    stroke="#FDE68A"
+                    strokeWidth="9"
+                    opacity="0.82"
+                  />
+                )}
+
+                {/* Uranus Vertical Faint Ring */}
+                {k === 'uranus' && (
+                  <ellipse cx={b.x} cy={b.y} rx="10" ry="44" fill="none" stroke="#BAE6FD" strokeWidth="3.5" opacity="0.72" />
+                )}
+
+                {/* Planet / Sun Sphere */}
+                <circle cx={b.x} cy={b.y} r={b.r} fill={`url(#grad-${k})`} stroke={isSel ? '#FFFFFF' : '#FFFFFF33'} strokeWidth={isSel ? 3 : 1.2} />
+
+                {/* Jupiter Great Red Spot + Bands */}
+                {k === 'jupiter' && (
+                  <g opacity="0.72">
+                    <line x1={b.x - 46} y1={b.y - 16} x2={b.x + 46} y2={b.y - 16} stroke="#9A3412" strokeWidth="5" strokeLinecap="round" />
+                    <line x1={b.x - 48} y1={b.y + 8} x2={b.x + 48} y2={b.y + 8} stroke="#B45309" strokeWidth="6" strokeLinecap="round" />
+                    <ellipse cx={b.x + 14} cy={b.y + 18} rx="12" ry="7" fill="#DC2626" />
+                  </g>
+                )}
+
+                {/* Earth Green Continent Patch */}
+                {k === 'earth' && (
+                  <ellipse cx={b.x - 4} cy={b.y - 4} rx="9" ry="7" fill="#4ADE80" opacity="0.85" />
+                )}
+
+                {/* Clean Planet Name Below */}
+                <text
+                  x={b.x}
+                  y={k === 'sun' ? 394 : k === 'jupiter' || k === 'saturn' ? 364 : 344}
+                  textAnchor="middle"
+                  fill={isSel ? '#FACC15' : '#E2E8F0'}
+                  fontSize={isSel ? '13.5' : '12'}
+                  fontWeight="900"
+                >
+                  {lang === 'id' ? b.name.id : b.name.en}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Bottom Summary Ribbon */}
+          <rect x="24" y="512" width="952" height="38" rx="19" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.8" />
+          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
+            {lang === 'id'
+              ? '🪐 Urutan Planet: Me-Ve-Bu-Ma (Dalam Berbatu) • Sabuk Asteroid • Ju-Sa-U-Nep (Luar Raksasa) — Dijaga Gravitasi Matahari!'
+              : '🪐 Planet Order: Mercury-Venus-Earth-Mars (Rocky) • Asteroid Belt • Jupiter-Saturn-Uranus-Neptune (Giants) — Held by Sun’s Gravity!'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Planet Data Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+            <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+              🪐 {lang === 'id' ? cur.name.id : cur.name.en} ({lang === 'id' ? cur.tag.id : cur.tag.en}):
+            </span>
+            <Bi inline lang={lang} text={cur.fact} />
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {order.map((k) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setSelected(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                selected === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              {lang === 'id' ? BODIES[k].name.id : BODIES[k].name.en}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 34. CHAPTER 11 — 3D SOLAR VS LUNAR ECLIPSE & UMBRA/PENUMBRA SIMULATOR
+// =========================================================================
+const SpaceEclipses3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  const [eclipse, setEclipse] = useState<'solar' | 'lunar'>('solar');
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D3E63]">
+          🌑 <Bi inline lang={lang} text={{ en: '3D Eclipse Ray & Umbra/Penumbra Simulator — Switch Mode!', id: 'Simulator 3D Sinar Gerhana & Umbra/Penumbra — Pilih Jenisnya!' }} />
+        </span>
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => setEclipse('solar')}
+            className={`px-3 py-1.5 min-h-[36px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+              eclipse === 'solar' ? 'bg-[#EE7B24] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-white hover:bg-[#FFF0DB]'
+            }`}
+          >
+            🌑 {lang === 'id' ? '1. Gerhana Matahari (M–B–Bu)' : '1. Solar Eclipse (S–M–E)'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setEclipse('lunar')}
+            className={`px-3 py-1.5 min-h-[36px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+              eclipse === 'lunar' ? 'bg-[#991B1B] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-white hover:bg-[#FEE2E2]'
+            }`}
+          >
+            🌕 {lang === 'id' ? '2. Gerhana Bulan (M–Bu–B)' : '2. Lunar Eclipse (S–E–M)'}
+          </button>
+        </div>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#070D1D] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <defs>
+            <radialGradient id="eclSun3d" cx="45%" cy="45%" r="55%">
+              <stop offset="0%" stopColor="#FEF9C3" />
+              <stop offset="60%" stopColor="#FACC15" />
+              <stop offset="100%" stopColor="#EA580C" />
+            </radialGradient>
+            <radialGradient id="eclEarth3d" cx="35%" cy="35%" r="68%">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="60%" stopColor="#0284C7" />
+              <stop offset="100%" stopColor="#0C4A6E" />
+            </radialGradient>
+          </defs>
+
+          <rect x="0" y="0" width="1000" height="562" fill="#070D1D" />
+
+          {/* Top Title Pill */}
+          <rect x="176" y="10" width="648" height="36" rx="18" fill="#FFFDF7" stroke={eclipse === 'solar' ? '#F59E0B' : '#EF4444'} strokeWidth="2.8" />
+          <text x="500" y="34" textAnchor="middle" fill={eclipse === 'solar' ? '#9A3412' : '#991B1B'} fontSize="15.5" fontWeight="900">
+            {eclipse === 'solar'
+              ? lang === 'id' ? '🌑 GERHANA MATAHARI: MATAHARI — BULAN — BUMI (SIANG)' : '🌑 SOLAR ECLIPSE: SUN — MOON — EARTH (DAYTIME)'
+              : lang === 'id' ? '🌕 GERHANA BULAN: MATAHARI — BUMI — BULAN (MALAM)' : '🌕 LUNAR ECLIPSE: SUN — EARTH — MOON (NIGHTTIME)'}
+          </text>
+
+          {/* BLAZING SUN ON FAR LEFT */}
+          <circle cx="136" cy="282" r="96" fill="url(#eclSun3d)" stroke="#FEF08A" strokeWidth="4" />
+          <text x="136" y="290" textAnchor="middle" fill="#7C2D12" fontSize="22" fontWeight="900">☀️ SUN</text>
+
+          {eclipse === 'solar' ? (
+            <g>
+              {/* Outer PENUMBRA Light-Shadow Cone */}
+              <polygon points="136,186 500,248 804,132 804,432 500,316 136,378" fill="#64748B" fillOpacity="0.22" />
+              {/* Inner Pitch-Black UMBRA Cone Reaching Earth */}
+              <polygon points="500,248 756,274 756,290 500,316" fill="#020617" fillOpacity="0.92" stroke="#F87171" strokeWidth="2" />
+              {/* Crisp Straight Golden Sunlight Ray Lines */}
+              <line x1="136" y1="186" x2="778" y2="282" stroke="#FACC15" strokeWidth="2.5" strokeDasharray="8 6" opacity="0.82" />
+              <line x1="136" y1="378" x2="778" y2="282" stroke="#FACC15" strokeWidth="2.5" strokeDasharray="8 6" opacity="0.82" />
+
+              {/* MOON IN THE MIDDLE (NEW MOON) */}
+              <circle cx="500" cy="282" r="34" fill="#94A3B8" stroke="#E2E8F0" strokeWidth="2.5" />
+              <path d="M500,248 A34,34 0 0,1 500,316 Z" fill="#1E293B" />
+
+              {/* PLANET EARTH ON RIGHT */}
+              <circle cx="818" cy="282" r="92" fill="url(#eclEarth3d)" stroke="#7DD3FC" strokeWidth="3" />
+              <ellipse cx="798" cy="242" rx="34" ry="22" fill="#22C55E" opacity="0.82" />
+              <ellipse cx="836" cy="316" rx="28" ry="20" fill="#16A34A" opacity="0.8" />
+              {/* Tiny Dark Total-Eclipse Umbra Spot on Earth! */}
+              <circle cx="732" cy="282" r="14" fill="#020617" stroke="#EF4444" strokeWidth="2.5" />
+
+              {/* Clean Non-Overlapping Labels */}
+              <rect x="348" y="164" width="212" height="36" rx="14" fill="#1E293B" stroke="#CBD5E1" strokeWidth="2" />
+              <text x="454" y="187" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="900">
+                🌑 {lang === 'id' ? 'Bulan (Fase Bulan Baru)' : 'Moon (New Moon)'}
+              </text>
+
+              <rect x="516" y="352" width="204" height="44" rx="12" fill="#7F1D1D" stroke="#F87171" strokeWidth="2" />
+              <text x="618" y="371" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="900">
+                UMBRA ({lang === 'id' ? 'Total!' : 'Total!'})
+              </text>
+              <text x="618" y="388" textAnchor="middle" fill="#FCA5A5" fontSize="11" fontWeight="700">
+                {lang === 'id' ? 'Bayangan inti paling gelap' : 'Darkest central shadow'}
+              </text>
+
+              <rect x="618" y="102" width="204" height="42" rx="12" fill="#1E293B" stroke="#94A3B8" strokeWidth="2" />
+              <text x="720" y="120" textAnchor="middle" fill="#E2E8F0" fontSize="12.5" fontWeight="900">
+                PENUMBRA ({lang === 'id' ? 'Sebagian' : 'Partial'})
+              </text>
+              <text x="720" y="136" textAnchor="middle" fill="#94A3B8" fontSize="10.8" fontWeight="700">
+                {lang === 'id' ? 'Bayangan kabur luar' : 'Outer lighter shadow'}
+              </text>
+
+              <rect x="708" y="408" width="234" height="40" rx="14" fill="#78350F" stroke="#FACC15" strokeWidth="2" />
+              <text x="825" y="433" textAnchor="middle" fill="#FEF08A" fontSize="12.5" fontWeight="900">
+                ⚠️ {lang === 'id' ? 'Wajib Kacamata Gerhana!' : 'Use ISO Eclipse Glasses!'}
+              </text>
+            </g>
+          ) : (
+            <g>
+              {/* Outer PENUMBRA Cone Behind Earth */}
+              <polygon points="136,186 492,196 894,94 894,470 492,368 136,378" fill="#64748B" fillOpacity="0.22" />
+              {/* Huge Dark UMBRA Cone Cast By Earth Across the Moon */}
+              <polygon points="492,196 896,244 896,320 492,368" fill="#020617" fillOpacity="0.92" stroke="#F87171" strokeWidth="2" />
+              {/* Straight Golden Rays Passing Earth */}
+              <line x1="136" y1="186" x2="896" y2="244" stroke="#FACC15" strokeWidth="2.5" strokeDasharray="8 6" opacity="0.82" />
+              <line x1="136" y1="378" x2="896" y2="320" stroke="#FACC15" strokeWidth="2.5" strokeDasharray="8 6" opacity="0.82" />
+
+              {/* PLANET EARTH IN THE MIDDLE */}
+              <circle cx="492" cy="282" r="86" fill="url(#eclEarth3d)" stroke="#7DD3FC" strokeWidth="3" />
+              <ellipse cx="472" cy="246" rx="30" ry="20" fill="#22C55E" opacity="0.85" />
+              <path d="M492,196 A86,86 0 0,1 492,368 Z" fill="#0F172A" fillOpacity="0.62" />
+
+              {/* COPPER-RED FULL “BLOOD MOON” INSIDE EARTH'S UMBRA! */}
+              <circle cx="806" cy="282" r="38" fill="#B91C1C" stroke="#FCA5A5" strokeWidth="3.5" />
+              <circle cx="796" cy="272" r="10" fill="#991B1B" opacity="0.7" />
+              <circle cx="820" cy="296" r="8" fill="#7F1D1D" opacity="0.7" />
+
+              {/* Clean Non-Overlapping Labels */}
+              <rect x="378" y="114" width="228" height="36" rx="14" fill="#0C4A6E" stroke="#38BDF8" strokeWidth="2" />
+              <text x="492" y="137" textAnchor="middle" fill="#BAE6FD" fontSize="13.5" fontWeight="900">
+                🌍 {lang === 'id' ? 'Bumi di Tengah (Penghalang)' : 'Earth Blocks Sunlight'}
+              </text>
+
+              <rect x="692" y="140" width="234" height="44" rx="12" fill="#7F1D1D" stroke="#FCA5A5" strokeWidth="2" />
+              <text x="809" y="159" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="900">
+                🌕 {lang === 'id' ? 'Bulan Merah (Purnama)' : 'Red “Blood Moon” (Full)'}
+              </text>
+              <text x="809" y="176" textAnchor="middle" fill="#FECACA" fontSize="11" fontWeight="700">
+                {lang === 'id' ? 'Masuk Umbra Bumi!' : 'Inside Earth’s Umbra!'}
+              </text>
+
+              <rect x="678" y="408" width="256" height="40" rx="14" fill="#14532D" stroke="#4ADE80" strokeWidth="2" />
+              <text x="806" y="433" textAnchor="middle" fill="#BBF7D0" fontSize="12.5" fontWeight="900">
+                ✅ {lang === 'id' ? '100% Aman Dilihat Langsung!' : '100% Safe With Naked Eyes!'}
+              </text>
+            </g>
+          )}
+
+          {/* Bottom Summary Ribbon */}
+          <rect x="24" y="512" width="952" height="38" rx="19" fill="#1E293B" stroke="#FACC15" strokeWidth="1.8" />
+          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
+            {lang === 'id'
+              ? '🌑 Ingat Rumusnya: Gerhana Matahari = M–B–Bu (Siang) • Gerhana Bulan = M–Bu–B (Malam Purnama)!'
+              : '🌑 Easy Formula: Solar Eclipse = Sun–Moon–Earth (Day) • Lunar Eclipse = Sun–Earth–Moon (Full Moon Night)!'}
+          </text>
+        </svg>
+      </div>
+    </div>
+  );
+};
+
 export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
   switch (diagramId) {
     case 'plant-organs-types':
@@ -6580,6 +7310,12 @@ export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
       return <ElecSymbols3DDiagram lang={lang} />;
     case 'elec-series-parallel-3d':
       return <ElecSeriesParallel3DDiagram lang={lang} />;
+    case 'space-heat-thermos-3d':
+      return <SpaceHeatThermos3DDiagram lang={lang} />;
+    case 'space-solar-system-3d':
+      return <SpaceSolarSystem3DDiagram lang={lang} />;
+    case 'space-eclipses-3d':
+      return <SpaceEclipses3DDiagram lang={lang} />;
     default:
       return null;
   }
