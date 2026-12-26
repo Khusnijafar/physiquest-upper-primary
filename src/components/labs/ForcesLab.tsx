@@ -12,10 +12,10 @@ interface ForcesLabProps {
 }
 
 const SURFACES = [
-  { id: 'ice', label: { en: 'Smooth Ice', id: 'Es Licin' }, frictionCoeff: 4, color: '#9FD9F3', pattern: '❄️', desc: { en: 'Very low friction!', id: 'Gesekan sangat kecil!' } },
-  { id: 'wood', label: { en: 'Polished Wood', id: 'Kayu Halus' }, frictionCoeff: 12, color: '#D9A76A', pattern: '🪵', desc: { en: 'Medium-low friction', id: 'Gesekan sedang-rendah' } },
-  { id: 'grass', label: { en: 'Meadow Grass', id: 'Rumput Taman' }, frictionCoeff: 24, color: '#5D9B3D', pattern: '🌿', desc: { en: 'Medium-high friction', id: 'Gesekan sedang-tinggi' } },
-  { id: 'sandpaper', label: { en: 'Rough Sandpaper', id: 'Amplas Kasar' }, frictionCoeff: 38, color: '#C66C3A', pattern: '🪨', desc: { en: 'Very high friction!', id: 'Gesekan sangat besar!' } },
+  { id: 'ice', label: { en: 'Smooth Ice', id: 'Es Licin' }, frictionCoeff: 4, topColor: '#BAE6FD', sideColor: '#38BDF8', pattern: '❄️', desc: { en: 'Very low friction!', id: 'Gesekan sangat kecil!' } },
+  { id: 'wood', label: { en: 'Polished Wood', id: 'Kayu Halus' }, frictionCoeff: 12, topColor: '#E5BA80', sideColor: '#B37A3E', pattern: '🪵', desc: { en: 'Medium-low friction', id: 'Gesekan sedang-rendah' } },
+  { id: 'grass', label: { en: 'Meadow Grass', id: 'Rumput Taman' }, frictionCoeff: 24, topColor: '#6BB344', sideColor: '#3B7426', pattern: '🌿', desc: { en: 'Medium-high friction', id: 'Gesekan sedang-tinggi' } },
+  { id: 'sandpaper', label: { en: 'Rough Sandpaper', id: 'Amplas Kasar' }, frictionCoeff: 38, topColor: '#D97B48', sideColor: '#8E411B', pattern: '🪨', desc: { en: 'Very high friction!', id: 'Gesekan sangat besar!' } },
 ];
 
 export const ForcesLab: React.FC<ForcesLabProps> = ({ lang, onInteract, completedQuests, onQuestComplete }) => {
@@ -54,7 +54,7 @@ export const ForcesLab: React.FC<ForcesLabProps> = ({ lang, onInteract, complete
 
   const runTrial = () => {
     onInteract?.();
-    const travelPct = netForce <= 0 ? 14 : Math.min(84, 14 + Math.round((netForce / 75) * 70));
+    const travelPct = netForce <= 0 ? 14 : Math.min(72, 14 + Math.round((netForce / 75) * 58));
     setCartPos(14);
     setTimeout(() => setCartPos(travelPct), 60);
     const distCm = netForce <= 0 ? 0 : Math.round((netForce * 4.5) / (1 + massKg * 0.15));
@@ -70,10 +70,10 @@ export const ForcesLab: React.FC<ForcesLabProps> = ({ lang, onInteract, complete
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <span className="inline-block px-3 py-1 rounded-full text-xs font-fun font-bold bg-[#FFF0DB] text-[#B84710] border border-[#EE7B24]">
-              🚀 <Bi inline lang={lang} text={{ en: 'Interactive Force & Friction Simulator', id: 'Simulator Gaya & Gesekan Interaktif' }} />
+              🚀 <Bi inline lang={lang} text={{ en: '3D Cutaway Force & Friction Rover Track', id: 'Lintasan 3D Simulator Gaya & Gesekan Rover' }} />
             </span>
             <h3 className="text-xl font-editorial font-bold mt-1.5">
-              <Bi lang={lang} text={{ en: 'Push the Explorer Cart & Watch the Force Arrows!', id: 'Dorong Kereta Penjelajah & Amati Panah Gayanya!' }} />
+              <Bi lang={lang} text={{ en: 'Push the 3D Explorer Rover & Watch Live Force Arrows!', id: 'Dorong Rover 3D & Amati Panah Gaya Secara Langsung!' }} />
             </h3>
           </div>
           <button
@@ -94,60 +94,132 @@ export const ForcesLab: React.FC<ForcesLabProps> = ({ lang, onInteract, complete
           />
         </div>
 
-        {/* Interactive Stage SVG */}
-        <div className="relative rounded-2xl border-2 border-[#2A343D] overflow-hidden bg-gradient-to-b from-[#D7EEF7] via-[#EEF7FA] to-[#FAF3E0] p-4">
-          <svg viewBox="0 0 720 230" className="w-full h-auto select-none">
-            {/* Background paper hills */}
-            <path d="M0,165 L120,105 L260,150 L420,90 L570,145 L720,102 L720,175 L0,175 Z" fill="#EC8334" opacity="0.32" />
-            {/* Surface Track */}
-            <rect x="0" y="170" width="720" height="60" fill={surface.color} stroke="#2A343D" strokeWidth="2.5" />
-            {/* Ruler markers */}
+        {/* Volumetric 3D Perspective Stage SVG */}
+        <div className="relative rounded-2xl border-2 border-[#2A343D] overflow-hidden bg-gradient-to-b from-[#CBE8F8] via-[#E8F5FC] to-[#FAF3E0] p-3">
+          <svg viewBox="0 0 760 275" className="w-full h-auto select-none rounded-xl">
+            <defs>
+              <linearGradient id="roverBody3d" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#FFE066" />
+                <stop offset="50%" stopColor="#F5B82E" />
+                <stop offset="100%" stopColor="#D97706" />
+              </linearGradient>
+              <linearGradient id="roverCabin3d" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#E0F2FE" />
+                <stop offset="60%" stopColor="#38BDF8" />
+                <stop offset="100%" stopColor="#0369A1" />
+              </linearGradient>
+              <radialGradient id="wheel3d" cx="38%" cy="35%" r="65%">
+                <stop offset="0%" stopColor="#64748B" />
+                <stop offset="60%" stopColor="#1E293B" />
+                <stop offset="100%" stopColor="#0F172A" />
+              </radialGradient>
+              <filter id="roverShadow3d" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="6" stdDeviation="4" floodColor="#1E293B" floodOpacity="0.25" />
+              </filter>
+            </defs>
+
+            {/* Layered Distant Collage Hills + Soft Clouds */}
+            <ellipse cx="145" cy="40" rx="45" ry="14" fill="#FFFFFF" opacity="0.78" />
+            <ellipse cx="585" cy="46" rx="54" ry="15" fill="#FFFFFF" opacity="0.72" />
+            <path d="M0,185 L125,112 L275,164 L445,96 L605,156 L760,108 L760,192 L0,192 Z" fill="#EC8334" opacity="0.25" />
+            <path d="M0,192 L180,140 L370,182 L550,132 L760,174 L760,196 L0,196 Z" fill="#3A7D34" opacity="0.22" />
+
+            {/* 3D Perspective Track Cutaway Block */}
+            <polygon points="18,188 742,188 758,214 2,214" fill={surface.topColor} stroke="#1F2933" strokeWidth="2.2" />
+            <rect x="2" y="214" width="756" height="54" rx="4" fill={surface.sideColor} stroke="#1F2933" strokeWidth="2.2" />
+
+            {/* Surface-specific 3D Texture Detail */}
+            {surfaceId === 'ice' && (
+              <g stroke="#FFFFFF" strokeWidth="2.5" opacity="0.65">
+                <line x1="75" y1="196" x2="175" y2="196" />
+                <line x1="295" y1="204" x2="430" y2="204" />
+                <line x1="540" y1="195" x2="660" y2="195" />
+              </g>
+            )}
+            {surfaceId === 'wood' && (
+              <g stroke="#9A5B25" strokeWidth="1.6" opacity="0.45">
+                <line x1="30" y1="196" x2="730" y2="196" />
+                <line x1="20" y1="206" x2="740" y2="206" />
+              </g>
+            )}
+            {surfaceId === 'grass' && (
+              <g stroke="#2D6A23" strokeWidth="2.2" fill="none">
+                {Array.from({ length: 24 }).map((_, i) => (
+                  <path key={i} d={`M${32 + i * 30},208 L${28 + i * 30},196 M${36 + i * 30},208 L${40 + i * 30},195`} />
+                ))}
+              </g>
+            )}
+            {surfaceId === 'sandpaper' && (
+              <g fill="#5C260B" opacity="0.55">
+                {Array.from({ length: 42 }).map((_, i) => (
+                  <circle key={i} cx={24 + (i * 17.5)} cy={193 + (i % 3) * 7} r="2.2" />
+                ))}
+              </g>
+            )}
+
+            {/* Ruler Markers along Cutaway Side */}
             {[0, 50, 100, 150, 200, 250].map((cm, idx) => (
-              <g key={cm} transform={`translate(${90 + idx * 112}, 172)`}>
-                <line x1="0" y1="0" x2="0" y2="12" stroke="#1F2933" strokeWidth="2" />
-                <text x="0" y="28" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1F2933">{cm} cm</text>
+              <g key={cm} transform={`translate(${92 + idx * 116}, 214)`}>
+                <line x1="0" y1="0" x2="0" y2="14" stroke="#FFFDF7" strokeWidth="2.5" />
+                <text x="0" y="34" textAnchor="middle" fontSize="13" fontWeight="900" fill="#FFFDF7">{cm} cm</text>
               </g>
             ))}
 
-            {/* Animated Cart Group */}
-            <g style={{ transform: `translateX(${(cartPos - 14) * 6.5}px)`, transition: 'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)' }}>
-              {/* Gravity downward arrow */}
-              <line x1="120" y1="138" x2="120" y2={138 + Math.min(48, weightN * 1.0)} stroke="#7E3AF2" strokeWidth="4" />
-              <polygon points={`113,${135 + Math.min(48, weightN * 1.0)} 127,${135 + Math.min(48, weightN * 1.0)} 120,${148 + Math.min(48, weightN * 1.0)}`} fill="#7E3AF2" />
-              <text x="128" y="162" fontSize="11" fontWeight="800" fill="#5B21B6">Gravity {weightN}N</text>
+            {/* Animated 3D Explorer Rover + Live Force Arrows (Force pills layered ON TOP) */}
+            <g style={{ transform: `translateX(${(cartPos - 14) * 6.0}px)`, transition: 'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)' }}>
+              {/* Ground Shadow under Rover */}
+              <ellipse cx="122" cy="204" rx="58" ry="8" fill="#1F2933" opacity="0.24" />
 
-              {/* Normal upward arrow */}
-              <line x1="120" y1="98" x2="120" y2={98 - Math.min(44, weightN * 0.95)} stroke="#0D9488" strokeWidth="4" />
-              <polygon points={`113,${101 - Math.min(44, weightN * 0.95)} 127,${101 - Math.min(44, weightN * 0.95)} 120,${88 - Math.min(44, weightN * 0.95)}`} fill="#0D9488" />
-              <text x="128" y="72" fontSize="11" fontWeight="800" fill="#0F766E">Upward {weightN}N</text>
+              {/* 3D Shaded Science Explorer Rover Chassis (Painted BEFORE force arrows) */}
+              <g filter="url(#roverShadow3d)">
+                {/* Glass Dome Cockpit */}
+                <path d="M90,124 Q122,94 156,124 Z" fill="url(#roverCabin3d)" stroke="#1F2933" strokeWidth="2.5" />
+                <path d="M102,118 Q118,105 134,112" fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" opacity="0.7" />
+                {/* Main Sculpted Chassis */}
+                <path d="M68,128 Q68,120 78,120 L166,120 Q178,120 180,134 L182,168 Q182,178 170,178 L76,178 Q66,178 66,168 Z" fill="url(#roverBody3d)" stroke="#1F2933" strokeWidth="3" />
+                {/* Mass Cargo Display Panel */}
+                <rect x="88" y="134" width="68" height="28" rx="8" fill="#FFFDF7" stroke="#1F2933" strokeWidth="2" />
+                <text x="122" y="153" textAnchor="middle" fontSize="14" fontWeight="900" fill="#1F2933">{massKg} kg</text>
+                {/* Headlight */}
+                <circle cx="176" cy="146" r="5" fill="#FEF08A" stroke="#1F2933" strokeWidth="1.5" />
+                {/* 3D Wheels with Metallic Hubs */}
+                <circle cx="94" cy="184" r="16" fill="url(#wheel3d)" stroke="#0F172A" strokeWidth="2.5" />
+                <circle cx="94" cy="184" r="7" fill="#E2E8F0" stroke="#475569" strokeWidth="1.5" />
+                <circle cx="152" cy="184" r="16" fill="url(#wheel3d)" stroke="#0F172A" strokeWidth="2.5" />
+                <circle cx="152" cy="184" r="7" fill="#E2E8F0" stroke="#475569" strokeWidth="1.5" />
+              </g>
 
-              {/* Push Force Arrow (Right) */}
+              {/* Normal Upward Support Arrow (Teal) */}
+              <line x1="122" y1="104" x2="122" y2={104 - Math.min(44, weightN * 0.9)} stroke="#0D9488" strokeWidth="5" strokeLinecap="round" />
+              <polygon points={`114,${107 - Math.min(44, weightN * 0.9)} 130,${107 - Math.min(44, weightN * 0.9)} 122,${93 - Math.min(44, weightN * 0.9)}`} fill="#0D9488" />
+              <rect x="136" y={Math.max(20, 86 - Math.min(44, weightN * 0.9))} width="88" height="22" rx="11" fill="#CCFBF1" stroke="#0D9488" strokeWidth="1.8" />
+              <text x="180" y={Math.max(20, 86 - Math.min(44, weightN * 0.9)) + 15} textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#0F766E">Normal {weightN}N</text>
+
+              {/* Gravity Downward Arrow (Violet — pill cleanly below wheels) */}
+              <line x1="122" y1="178" x2="122" y2={178 + Math.min(50, weightN * 1.05)} stroke="#7E3AF2" strokeWidth="5" strokeLinecap="round" />
+              <polygon points={`114,${175 + Math.min(50, weightN * 1.05)} 130,${175 + Math.min(50, weightN * 1.05)} 122,${189 + Math.min(50, weightN * 1.05)}`} fill="#7E3AF2" />
+              <rect x="134" y="212" width="88" height="22" rx="11" fill="#F5F3FF" stroke="#7E3AF2" strokeWidth="1.8" />
+              <text x="178" y="227" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#5B21B6">Weight {weightN}N</text>
+
+              {/* Push Force Arrow Right (Orange — clamped cleanly inside stage) */}
               {pushForce > 0 && (
                 <g>
-                  <line x1="168" y1="120" x2={168 + pushForce * 1.7} y2="120" stroke="#EA580C" strokeWidth="6" strokeLinecap="round" />
-                  <polygon points={`${164 + pushForce * 1.7},111 ${164 + pushForce * 1.7},129 ${180 + pushForce * 1.7},120`} fill="#EA580C" />
-                  <text x={174 + pushForce * 0.7} y="106" textAnchor="middle" fontSize="12" fontWeight="800" fill="#C2410C">Push {pushForce}N</text>
+                  <line x1="184" y1="146" x2={184 + Math.min(130, pushForce * 1.55)} y2="146" stroke="#EA580C" strokeWidth="7" strokeLinecap="round" />
+                  <polygon points={`${180 + Math.min(130, pushForce * 1.55)},136 ${180 + Math.min(130, pushForce * 1.55)},156 ${198 + Math.min(130, pushForce * 1.55)},146`} fill="#EA580C" />
+                  <rect x="192" y="114" width="84" height="22" rx="11" fill="#FFF0DB" stroke="#EA580C" strokeWidth="1.8" />
+                  <text x="234" y="129" textAnchor="middle" fontSize="11" fontWeight="900" fill="#C2410C">Push {pushForce}N</text>
                 </g>
               )}
 
-              {/* Friction Force Arrow (Left) */}
+              {/* Friction Force Arrow Left (Red — pill cleanly below-left, zero overlap with wheels or Weight pill) */}
               {activeFriction > 0 && (
                 <g>
-                  <line x1="72" y1="156" x2={Math.max(12, 72 - activeFriction * 1.4)} y2="156" stroke="#DC2626" strokeWidth="5" strokeLinecap="round" />
-                  <polygon points={`${Math.max(12, 72 - activeFriction * 1.4) + 5},149 ${Math.max(12, 72 - activeFriction * 1.4) + 5},163 ${Math.max(4, 72 - activeFriction * 1.4 - 7)},156`} fill="#DC2626" />
-                  <text x="44" y="142" textAnchor="middle" fontSize="11" fontWeight="800" fill="#B91C1C">Friction {activeFriction}N</text>
+                  <line x1="76" y1="194" x2={Math.max(12, 76 - activeFriction * 1.2)} y2="194" stroke="#DC2626" strokeWidth="6" strokeLinecap="round" />
+                  <polygon points={`${Math.max(12, 76 - activeFriction * 1.2) + 6},186 ${Math.max(12, 76 - activeFriction * 1.2) + 6},202 ${Math.max(4, 76 - activeFriction * 1.2 - 8)},194`} fill="#DC2626" />
+                  <rect x="6" y="212" width="96" height="22" rx="11" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.8" />
+                  <text x="54" y="227" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#991B1B">Friction {activeFriction}N</text>
                 </g>
               )}
-
-              {/* Cart Body */}
-              <rect x="74" y="98" width="92" height="52" rx="12" fill="#F7CB3D" stroke="#1F2933" strokeWidth="3" />
-              <rect x="86" y="108" width="68" height="22" rx="6" fill="#FFFDF7" stroke="#1F2933" strokeWidth="2" />
-              <text x="120" y="124" textAnchor="middle" fontSize="13" fontWeight="800" fill="#1F2933">{massKg} kg</text>
-              {/* Wheels */}
-              <circle cx="95" cy="156" r="13" fill="#2A343D" />
-              <circle cx="95" cy="156" r="5" fill="#F3EAD6" />
-              <circle cx="145" cy="156" r="13" fill="#2A343D" />
-              <circle cx="145" cy="156" r="5" fill="#F3EAD6" />
             </g>
           </svg>
 
@@ -157,22 +229,22 @@ export const ForcesLab: React.FC<ForcesLabProps> = ({ lang, onInteract, complete
               {netForce > 0 ? (
                 <span className="text-[#2B6E2A]">
                   ✅ <Bi inline lang={lang} text={{
-                    en: `UNBALANCED! Net Force = ${netForce} N right → Cart accelerates!`,
-                    id: `TIDAK SEIMBANG! Resultan Gaya = ${netForce} N ke kanan → Kereta melaju!`,
+                    en: `UNBALANCED! Net Force = ${netForce} N right → Rover accelerates!`,
+                    id: `TIDAK SEIMBANG! Resultan Gaya = ${netForce} N ke kanan → Rover melaju!`,
                   }} />
                 </span>
               ) : (
                 <span className="text-[#B84710]">
                   ⚖️ <Bi inline lang={lang} text={{
-                    en: `BALANCED! Push (${pushForce} N) ≤ Max Friction (${maxFriction} N) → Cart stays still!`,
-                    id: `SEIMBANG! Dorongan (${pushForce} N) ≤ Gesekan Maks (${maxFriction} N) → Kereta tetap diam!`,
+                    en: `BALANCED! Push (${pushForce} N) ≤ Max Friction (${maxFriction} N) → Rover stays still!`,
+                    id: `SEIMBANG! Dorongan (${pushForce} N) ≤ Gesekan Maks (${maxFriction} N) → Rover tetap diam!`,
                   }} />
                 </span>
               )}
             </div>
             <button
               onClick={runTrial}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#EE7B24] hover:bg-[#D95B24] text-white font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] active:translate-y-0.5 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 min-h-[42px] rounded-xl bg-[#EE7B24] hover:bg-[#D95B24] text-white font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] active:translate-y-0.5 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
               <Bi inline lang={lang} text={{ en: 'Launch & Record!', id: 'Luncurkan & Catat!' }} />
@@ -204,14 +276,14 @@ export const ForcesLab: React.FC<ForcesLabProps> = ({ lang, onInteract, complete
           {/* Mass Selector */}
           <div className="rounded-xl bg-[#EEF6FA] border-2 border-[#2A343D] p-4">
             <label className="block font-fun font-bold text-sm mb-2">
-              ⚖️ <Bi inline lang={lang} text={{ en: `Cart Mass: ${massKg} kg (Weight: ${weightN} N)`, id: `Massa: ${massKg} kg (Berat: ${weightN} N)` }} />
+              ⚖️ <Bi inline lang={lang} text={{ en: `Rover Mass: ${massKg} kg (Weight: ${weightN} N)`, id: `Massa: ${massKg} kg (Berat: ${weightN} N)` }} />
             </label>
             <div className="flex gap-2">
               {[1, 2, 3, 4].map((m) => (
                 <button
                   key={m}
                   onClick={() => { setMassKg(m); onInteract?.(); }}
-                  className={`flex-1 py-1.5 rounded-lg font-fun font-bold text-sm border-2 border-[#2A343D] cursor-pointer transition ${
+                  className={`flex-1 py-2 min-h-[40px] rounded-lg font-fun font-bold text-sm border-2 border-[#2A343D] cursor-pointer transition ${
                     massKg === m ? 'bg-[#224E7A] text-white' : 'bg-white hover:bg-[#DCEEF7]'
                   }`}
                 >
@@ -231,7 +303,7 @@ export const ForcesLab: React.FC<ForcesLabProps> = ({ lang, onInteract, complete
                 <button
                   key={s.id}
                   onClick={() => { setSurfaceId(s.id); setCartPos(14); onInteract?.(); }}
-                  className={`px-2 py-1.5 rounded-lg text-xs font-fun font-bold border-2 border-[#2A343D] cursor-pointer transition ${
+                  className={`px-2 py-2 min-h-[38px] rounded-lg text-xs font-fun font-bold border-2 border-[#2A343D] cursor-pointer transition ${
                     surfaceId === s.id ? 'bg-[#3A7D34] text-white' : 'bg-white hover:bg-[#DCF0D4]'
                   }`}
                 >

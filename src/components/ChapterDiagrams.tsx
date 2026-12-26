@@ -1249,6 +1249,631 @@ const MatterDissolveFilterDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => 
   );
 };
 
+// =========================================================================
+// 8. CHAPTER 3 — VOLUMETRIC 3D FORCE ARROWS EXPLORER (BALANCED VS UNBALANCED)
+// =========================================================================
+const ForcesArrows3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type ScenarioKey = 'rest' | 'accel' | 'cruise';
+  const [scenario, setScenario] = useState<ScenarioKey>('accel');
+
+  const SCENARIOS: Record<
+    ScenarioKey,
+    {
+      tab: { en: string; id: string };
+      badge: { en: string; id: string };
+      equation: { en: string; id: string };
+      summary: { en: string; id: string };
+    }
+  > = {
+    rest: {
+      tab: { en: '📚 1. Resting Book (Balanced)', id: '📚 1. Buku Diam (Seimbang)' },
+      badge: { en: 'BALANCED FORCES • Net Force = 0 N', id: 'GAYA SEIMBANG • Gaya Total = 0 N' },
+      equation: {
+        en: '⬆️ Normal Force (15 N) = ⬇️ Gravity / Weight (15 N) → Net Force = 0 N',
+        id: '⬆️ Gaya Normal (15 N) = ⬇️ Gravitasi / Berat (15 N) → Gaya Total = 0 N',
+      },
+      summary: {
+        en: 'Two equal arrows point in opposite directions! They cancel out completely, so the heavy science book stays perfectly still on the desk.',
+        id: 'Dua panah sama panjang menunjuk arah berlawanan! Keduanya saling meniadakan sehingga buku IPA tetap diam di atas meja.',
+      },
+    },
+    accel: {
+      tab: { en: '🏎️ 2. Speeding Rover (Unbalanced)', id: '🏎️ 2. Rover Melesat (Tak Seimbang)' },
+      badge: { en: 'UNBALANCED FORCES • Net Force = 28 N →', id: 'GAYA TAK SEIMBANG • Total = 28 N →' },
+      equation: {
+        en: '➡️ Forward Push (40 N) − ⬅️ Friction (12 N) = 28 N Right → ACCELERATES!',
+        id: '➡️ Gaya Dorong (40 N) − ⬅️ Gaya Gesek (12 N) = 28 N Kanan → MAKIN CEPAT!',
+      },
+      summary: {
+        en: 'The orange forward arrow is MUCH longer than the purple friction arrow! Unbalanced horizontal forces make the rover speed up to the right.',
+        id: 'Panah dorong oranye JAUH lebih panjang daripada panah gesekan ungu! Gaya tak seimbang membuat rover melesat semakin cepat ke kanan.',
+      },
+    },
+    cruise: {
+      tab: { en: '✈️ 3. Cruising Jet (Balanced Motion!)', id: '✈️ 3. Pesawat Stabil (Gerak Seimbang!)' },
+      badge: { en: 'BALANCED AT STEADY SPEED • Net = 0 N', id: 'SEIMBANG KECEPATAN TETAP • Total = 0 N' },
+      equation: {
+        en: '⬆️ Lift (50 kN) = ⬇️ Weight (50 kN)  &  ➡️ Thrust (30 kN) = ⬅️ Drag (30 kN)',
+        id: '⬆️ Angkat (50 kN) = ⬇️ Berat (50 kN)  &  ➡️ Dorong (30 kN) = ⬅️ Hambatan (30 kN)',
+      },
+      summary: {
+        en: 'Cambridge Myth-Buster! Balanced forces do NOT only mean stopped — when Thrust equals Air Resistance, a jet keeps gliding at a steady speed!',
+        id: 'Fakta Penting Cambridge! Gaya seimbang BUKAN cuma berarti diam — saat Dorongan = Hambatan Udara, pesawat meluncur stabil dengan kecepatan tetap!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🏹 <Bi inline lang={lang} text={{ en: '3D Force Diagram Explorer — Arrow Length = Force Size!', id: 'Penjelajah Diagram Gaya 3D — Panjang Panah = Besar Gaya!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0DB] text-[#9A3412] border border-[#EE7B24]/50">
+          Cambridge 5Pf.01 & 6Pf.01
+        </span>
+      </div>
+
+      {/* 3 Scenario Switcher Buttons */}
+      <div className="flex flex-wrap gap-1.5">
+        {(['rest', 'accel', 'cruise'] as const).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setScenario(k)}
+            className={`px-3 py-1.5 min-h-[36px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+              scenario === k
+                ? 'bg-[#EE7B24] text-white shadow-[2px_2px_0px_#1F2933]'
+                : 'bg-white text-[#1F2933] hover:bg-[#FFF0DB]'
+            }`}
+          >
+            {lang === 'id' ? SCENARIOS[k].tab.id : SCENARIOS[k].tab.en}
+          </button>
+        ))}
+      </div>
+
+      <svg viewBox="0 0 780 300" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-gradient-to-b from-[#E8F4FD] via-[#FFFDF7] to-[#F5EFE0] select-none">
+        <defs>
+          <linearGradient id="f3dBookCover" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#3B82F6" />
+            <stop offset="100%" stopColor="#1D4ED8" />
+          </linearGradient>
+          <linearGradient id="f3dWoodDesk" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#D97706" />
+            <stop offset="100%" stopColor="#92400E" />
+          </linearGradient>
+          <linearGradient id="f3dRoverRed" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#FB923C" />
+            <stop offset="55%" stopColor="#EA580C" />
+            <stop offset="100%" stopColor="#9A3412" />
+          </linearGradient>
+          <linearGradient id="f3dJetBody" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="55%" stopColor="#CBD5E1" />
+            <stop offset="100%" stopColor="#64748B" />
+          </linearGradient>
+          <filter id="f3dShadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="6" stdDeviation="4" floodColor="#1E293B" floodOpacity="0.22" />
+          </filter>
+        </defs>
+
+        {/* Top Status Ribbon */}
+        <rect x="210" y="10" width="360" height="30" rx="15" fill={scenario === 'accel' ? '#EA580C' : '#1D5A20'} stroke="#1F2933" strokeWidth="2" />
+        <text x="390" y="30" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="900">
+          {lang === 'id' ? SCENARIOS[scenario].badge.id : SCENARIOS[scenario].badge.en}
+        </text>
+
+        {/* SCENARIO 1: BALANCED RESTING 3D SCIENCE BOOK ON DESK */}
+        {scenario === 'rest' && (
+          <g>
+            {/* Wooden 3D Desk Surface */}
+            <polygon points="110,192 670,192 710,234 70,234" fill="url(#f3dWoodDesk)" stroke="#78350F" strokeWidth="2.5" />
+            <rect x="70" y="234" width="640" height="16" rx="4" fill="#78350F" />
+
+            {/* 3D Thick Science Book */}
+            <g filter="url(#f3dShadow)">
+              <polygon points="300,152 462,152 492,130 330,130" fill="url(#f3dBookCover)" stroke="#1E3A8A" strokeWidth="2" />
+              <rect x="300" y="152" width="162" height="40" rx="4" fill="#FEFCE8" stroke="#1E3A8A" strokeWidth="2" />
+              <line x1="308" y1="165" x2="454" y2="165" stroke="#CBD5E1" strokeWidth="2" />
+              <line x1="308" y1="178" x2="454" y2="178" stroke="#CBD5E1" strokeWidth="2" />
+              <polygon points="462,152 492,130 492,170 462,192" fill="#1E40AF" stroke="#1E3A8A" strokeWidth="2" />
+              <text x="392" y="145" textAnchor="middle" fill="#FEF08A" fontSize="11" fontWeight="900">IPAS BOOK</text>
+            </g>
+
+            {/* UPWARD NORMAL FORCE ARROW (length = 68px, starts cleanly at book top surface) */}
+            <line x1="390" y1="128" x2="390" y2="62" stroke="#15803D" strokeWidth="9" strokeLinecap="round" />
+            <polygon points="390,44 374,70 406,70" fill="#15803D" />
+            <rect x="424" y="62" width="194" height="42" rx="12" fill="#DCFCE7" stroke="#15803D" strokeWidth="2.2" />
+            <text x="521" y="80" textAnchor="middle" fill="#14532D" fontSize="12" fontWeight="900">
+              ⬆️ {lang === 'id' ? 'Gaya Normal (Meja)' : 'Normal Force (Desk)'}
+            </text>
+            <text x="521" y="96" textAnchor="middle" fill="#15803D" fontSize="12" fontWeight="900">15 N</text>
+
+            {/* DOWNWARD WEIGHT / GRAVITY ARROW (equal length = 72px) */}
+            <line x1="390" y1="184" x2="390" y2="256" stroke="#DC2626" strokeWidth="9" strokeLinecap="round" />
+            <polygon points="390,274 374,248 406,248" fill="#DC2626" />
+            <rect x="424" y="218" width="194" height="42" rx="12" fill="#FEE2E2" stroke="#DC2626" strokeWidth="2.2" />
+            <text x="521" y="236" textAnchor="middle" fill="#991B1B" fontSize="12" fontWeight="900">
+              ⬇️ {lang === 'id' ? 'Gravitasi / Berat' : 'Gravity / Weight'}
+            </text>
+            <text x="521" y="252" textAnchor="middle" fill="#DC2626" fontSize="12" fontWeight="900">15 N</text>
+          </g>
+        )}
+
+        {/* SCENARIO 2: UNBALANCED ACCELERATING 3D ROVER */}
+        {scenario === 'accel' && (
+          <g>
+            {/* 3D Perspective Road Track */}
+            <polygon points="40,210 740,210 765,244 15,244" fill="#CBD5E1" stroke="#64748B" strokeWidth="2" />
+            <line x1="40" y1="227" x2="740" y2="227" stroke="#FFFFFF" strokeWidth="3" strokeDasharray="16 14" />
+
+            {/* 3D Speeding Explorer Rover */}
+            <g filter="url(#f3dShadow)">
+              <rect x="308" y="148" width="144" height="48" rx="14" fill="url(#f3dRoverRed)" stroke="#1F2933" strokeWidth="2.5" />
+              <path d="M336,148 Q372,110 416,148 Z" fill="#BAE6FD" stroke="#1F2933" strokeWidth="2.5" />
+              <circle cx="342" cy="198" r="19" fill="#1F2933" stroke="#FFFFFF" strokeWidth="2" />
+              <circle cx="342" cy="198" r="7" fill="#F7CB3D" />
+              <circle cx="420" cy="198" r="19" fill="#1F2933" stroke="#FFFFFF" strokeWidth="2" />
+              <circle cx="420" cy="198" r="7" fill="#F7CB3D" />
+            </g>
+
+            {/* Balanced Vertical Pair (Subtle Reference) */}
+            <line x1="380" y1="126" x2="380" y2="78" stroke="#15803D" strokeWidth="6" strokeLinecap="round" />
+            <polygon points="380,64 369,82 391,82" fill="#15803D" />
+            <rect x="404" y="64" width="136" height="28" rx="10" fill="#DCFCE7" stroke="#15803D" strokeWidth="1.8" />
+            <text x="472" y="82" textAnchor="middle" fill="#14532D" fontSize="11" fontWeight="900">⬆️ Normal: 20 N</text>
+
+            <line x1="380" y1="208" x2="380" y2="254" stroke="#DC2626" strokeWidth="6" strokeLinecap="round" />
+            <polygon points="380,268 369,250 391,250" fill="#DC2626" />
+            <rect x="404" y="242" width="136" height="28" rx="10" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.8" />
+            <text x="472" y="260" textAnchor="middle" fill="#991B1B" fontSize="11" fontWeight="900">⬇️ Weight: 20 N</text>
+
+            {/* LONG BOLD FORWARD PUSH ARROW (40 N — length 220px!) */}
+            <line x1="458" y1="170" x2="684" y2="170" stroke="#EA580C" strokeWidth="11" strokeLinecap="round" />
+            <polygon points="712,170 676,152 676,188" fill="#EA580C" />
+            <rect x="488" y="114" width="194" height="42" rx="12" fill="#FFF0DB" stroke="#EA580C" strokeWidth="2.5" />
+            <text x="585" y="132" textAnchor="middle" fill="#9A3412" fontSize="12" fontWeight="900">
+              ➡️ {lang === 'id' ? 'Gaya Dorong (BESAR!)' : 'Push Force (BIG!)'}
+            </text>
+            <text x="585" y="148" textAnchor="middle" fill="#EA580C" fontSize="13" fontWeight="900">40 N</text>
+
+            {/* SHORT BACKWARD FRICTION ARROW (12 N — length 70px!) */}
+            <line x1="302" y1="170" x2="226" y2="170" stroke="#7C3AED" strokeWidth="8" strokeLinecap="round" />
+            <polygon points="204,170 232,156 232,184" fill="#7C3AED" />
+            <rect x="34" y="142" width="160" height="50" rx="12" fill="#F3E8FF" stroke="#7C3AED" strokeWidth="2.2" />
+            <text x="114" y="163" textAnchor="middle" fill="#5B21B6" fontSize="12" fontWeight="900">
+              ⬅️ {lang === 'id' ? 'Gesekan (Kecil)' : 'Friction (Small)'}
+            </text>
+            <text x="114" y="181" textAnchor="middle" fill="#7C3AED" fontSize="13" fontWeight="900">12 N</text>
+          </g>
+        )}
+
+        {/* SCENARIO 3: BALANCED CRUISING 3D AIRPLANE AT STEADY SPEED */}
+        {scenario === 'cruise' && (
+          <g>
+            {/* Soft Sky Clouds */}
+            <ellipse cx="145" cy="84" rx="52" ry="18" fill="#FFFFFF" opacity="0.85" />
+            <ellipse cx="645" cy="96" rx="58" ry="20" fill="#FFFFFF" opacity="0.85" />
+            <ellipse cx="170" cy="242" rx="46" ry="15" fill="#FFFFFF" opacity="0.7" />
+
+            {/* 3D Sleek Cruising Airplane */}
+            <g filter="url(#f3dShadow)">
+              {/* Tail fin */}
+              <polygon points="300,154 274,112 316,112 332,154" fill="#2563EB" stroke="#1E3A8A" strokeWidth="2" />
+              {/* Fuselage */}
+              <path d="M294,164 Q294,142 336,142 L462,142 Q502,146 510,164 Q502,182 462,182 L322,182 Q294,178 294,164 Z" fill="url(#f3dJetBody)" stroke="#1E293B" strokeWidth="2.5" />
+              {/* Cockpit window */}
+              <path d="M468,146 Q492,150 496,160 L468,160 Z" fill="#38BDF8" stroke="#0369A1" strokeWidth="1.5" />
+              {/* Passenger windows */}
+              {[344, 366, 388, 410, 432].map((wx) => (
+                <circle key={wx} cx={wx} cy="158" r="4.5" fill="#0EA5E9" stroke="#1E293B" strokeWidth="1" />
+              ))}
+              {/* Swept 3D Wing */}
+              <polygon points="366,168 424,168 386,204 348,204" fill="#3B82F6" stroke="#1E3A8A" strokeWidth="2" />
+            </g>
+
+            {/* UPWARD LIFT (50 kN) */}
+            <line x1="395" y1="134" x2="395" y2="74" stroke="#15803D" strokeWidth="8" strokeLinecap="round" />
+            <polygon points="395,56 381,80 409,80" fill="#15803D" />
+            <rect x="422" y="56" width="150" height="36" rx="11" fill="#DCFCE7" stroke="#15803D" strokeWidth="2" />
+            <text x="497" y="79" textAnchor="middle" fill="#14532D" fontSize="11.5" fontWeight="900">
+              ⬆️ {lang === 'id' ? 'Angkat: 50 kN' : 'Lift: 50 kN'}
+            </text>
+
+            {/* DOWNWARD WEIGHT (50 kN) */}
+            <line x1="395" y1="196" x2="395" y2="256" stroke="#DC2626" strokeWidth="8" strokeLinecap="round" />
+            <polygon points="395,274 381,250 409,250" fill="#DC2626" />
+            <rect x="422" y="238" width="150" height="36" rx="11" fill="#FEE2E2" stroke="#DC2626" strokeWidth="2" />
+            <text x="497" y="261" textAnchor="middle" fill="#991B1B" fontSize="11.5" fontWeight="900">
+              ⬇️ {lang === 'id' ? 'Berat: 50 kN' : 'Weight: 50 kN'}
+            </text>
+
+            {/* FORWARD THRUST (30 kN — length 112px) */}
+            <line x1="518" y1="164" x2="626" y2="164" stroke="#EA580C" strokeWidth="9" strokeLinecap="round" />
+            <polygon points="648,164 620,150 620,178" fill="#EA580C" />
+            <rect x="572" y="112" width="184" height="38" rx="11" fill="#FFF0DB" stroke="#EA580C" strokeWidth="2.2" />
+            <text x="664" y="136" textAnchor="middle" fill="#9A3412" fontSize="12" fontWeight="900">
+              ➡️ {lang === 'id' ? 'Dorong: 30 kN' : 'Thrust: 30 kN'}
+            </text>
+
+            {/* BACKWARD AIR RESISTANCE / DRAG (EQUAL 30 kN — length 112px) */}
+            <line x1="286" y1="164" x2="178" y2="164" stroke="#7C3AED" strokeWidth="9" strokeLinecap="round" />
+            <polygon points="156,164 184,150 184,178" fill="#7C3AED" />
+            <rect x="26" y="112" width="194" height="38" rx="11" fill="#F3E8FF" stroke="#7C3AED" strokeWidth="2.2" />
+            <text x="123" y="136" textAnchor="middle" fill="#5B21B6" fontSize="12" fontWeight="900">
+              ⬅️ {lang === 'id' ? 'Hambatan: 30 kN' : 'Air Drag: 30 kN'}
+            </text>
+          </g>
+        )}
+      </svg>
+
+      {/* Net Force Equation + Plain-English/Indonesian Summary */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 space-y-1.5">
+        <div className="font-fun font-bold text-xs sm:text-sm text-[#1D476E]">
+          📐 <Bi inline lang={lang} text={SCENARIOS[scenario].equation} />
+        </div>
+        <p className="text-xs sm:text-sm font-semibold text-[#334155]">
+          <Bi inline lang={lang} text={SCENARIOS[scenario].summary} />
+        </p>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 9. CHAPTER 3 — 3D DIORAMA: GRAVITY, MASS VS. WEIGHT (EARTH VS. MOON)
+// =========================================================================
+const ForcesGravityMoonDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type GravPin = 'earth-weight' | 'apple' | 'moon-weight' | 'vacuum';
+  const [pin, setPin] = useState<GravPin>('earth-weight');
+
+  const PINS: Record<GravPin, { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }> = {
+    'earth-weight': {
+      emoji: '🌍',
+      title: { en: 'Earth Gravity (10 N/kg)', id: 'Gravitasi Bumi (10 N/kg)' },
+      desc: {
+        en: 'Earth is massive, so it pulls strongly! An astronaut with 42 kg of mass feels a 420 N downward Weight force pinning their boots firmly to the scale.',
+        id: 'Bumi bermassa sangat besar sehingga tarikannya kuat! Astronot bermassa 42 kg merasakan gaya Berat 420 N yang menarik kuat ke timbangan.',
+      },
+    },
+    apple: {
+      emoji: '🍎',
+      title: { en: 'Gravity Pulls Toward Earth’s Center', id: 'Gravitasi Menarik ke Pusat Bumi' },
+      desc: {
+        en: 'Gravity is a non-contact pull! No matter where you stand on our round Earth, released apples always fall straight toward the planet’s center.',
+        id: 'Gravitasi adalah gaya tak sentuh! Di belahan Bumi mana pun kamu berdiri, apel yang lepas selalu jatuh lurus menuju pusat Bumi.',
+      },
+    },
+    'moon-weight': {
+      emoji: '🌙',
+      title: { en: 'Moon 1/6 Gravity — Same Mass, Less Weight!', id: 'Gravitasi Bulan 1/6 — Massa Sama, Berat Turun!' },
+      desc: {
+        en: 'The astronaut did NOT lose any body matter! Mass is still 42 kg, but because the Moon has 1/6th of Earth’s gravity, Weight drops to 70 N — letting them bounce super high!',
+        id: 'Tubuh astronot TIDAK menyusut! Massa tetap 42 kg, tetapi karena gravitasi Bulan hanya 1/6 Bumi, gaya Berat turun jadi 70 N — melompat jauh lebih tinggi!',
+      },
+    },
+    vacuum: {
+      emoji: '🪶',
+      title: { en: 'Apollo 15 Vacuum Drop: Feather = Hammer!', id: 'Uji Vakum Apollo 15: Bulu = Palu!' },
+      desc: {
+        en: 'The Moon has NO air (vacuum), so there is ZERO air resistance! When dropped together, the light feather and heavy metal hammer hit the ground at the exact same instant!',
+        id: 'Bulan TIDAK punya udara (vakum), jadi hambatan udaranya NOL! Saat dijatuhkan bersamaan, bulu ringan dan palu besi menyentuh tanah tepat bersamaan!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🚀 <Bi inline lang={lang} text={{ en: '3D Cutaway Diorama: Earth vs. Moon Gravity — Tap Pins 1–4!', id: 'Diorama 3D: Gravitasi Bumi vs. Bulan — Ketuk Pin 1–4!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1FA] text-[#1D476E] border border-[#224E7A]/40">
+          Cambridge 6Pf.02 & 6Pf.03
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#FAF8F2] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <image
+            href="/images/diagrams/ch3-gravity-moon-3d.webp"
+            x="0"
+            y="0"
+            width="1000"
+            height="562"
+            preserveAspectRatio="xMidYMid slice"
+          />
+
+          {/* Top Bilingual Title Pills */}
+          <g onClick={() => setPin('earth-weight')} className="cursor-pointer">
+            <rect x="28" y="12" width="444" height="40" rx="20" fill="#FFFDF7" fillOpacity="0.95" stroke="#1D5A20" strokeWidth="3" />
+            <text x="250" y="38" textAnchor="middle" fill="#1D5A20" fontSize="18" fontWeight="900">
+              {lang === 'id' ? '🌍 BUMI • Gravitasi Kuat (10 N/kg)' : '🌍 EARTH • Strong Gravity (10 N/kg)'}
+            </text>
+          </g>
+
+          <g onClick={() => setPin('moon-weight')} className="cursor-pointer">
+            <rect x="528" y="12" width="444" height="40" rx="20" fill="#1E293B" fillOpacity="0.94" stroke="#F7CB3D" strokeWidth="3" />
+            <text x="750" y="38" textAnchor="middle" fill="#FEF08A" fontSize="18" fontWeight="900">
+              {lang === 'id' ? '🌙 BULAN • 1/6 Gravitasi (1,6 N/kg)' : '🌙 MOON • 1/6 Gravity (1.6 N/kg)'}
+            </text>
+          </g>
+
+          {/* EARTH: LONG RED DOWNWARD WEIGHT ARROW (144px tall) */}
+          <g onClick={() => setPin('earth-weight')} className="cursor-pointer">
+            <line x1="158" y1="186" x2="158" y2="314" stroke="#FFFFFF" strokeWidth="14" strokeLinecap="round" opacity="0.9" />
+            <line x1="158" y1="186" x2="158" y2="312" stroke="#DC2626" strokeWidth="9" strokeLinecap="round" />
+            <polygon points="158,338 140,304 176,304" fill="#DC2626" stroke="#FFFFFF" strokeWidth="2.5" />
+            <rect x="16" y="206" width="128" height="60" rx="14" fill="#FFFDF7" fillOpacity="0.96" stroke="#DC2626" strokeWidth="3" />
+            <text x="80" y="231" textAnchor="middle" fill="#991B1B" fontSize="14.5" fontWeight="900">
+              ⬇️ {lang === 'id' ? 'BERAT' : 'WEIGHT'}
+            </text>
+            <text x="80" y="254" textAnchor="middle" fill="#DC2626" fontSize="19" fontWeight="900">420 N</text>
+          </g>
+
+          {/* MOON: SHORT GOLD DOWNWARD WEIGHT ARROW (48px tall) */}
+          <g onClick={() => setPin('moon-weight')} className="cursor-pointer">
+            <rect x="832" y="76" width="148" height="60" rx="14" fill="#1E293B" fillOpacity="0.95" stroke="#F7CB3D" strokeWidth="3" />
+            <text x="906" y="100" textAnchor="middle" fill="#FDE047" fontSize="14.5" fontWeight="900">
+              ⬇️ {lang === 'id' ? 'BERAT' : 'WEIGHT'}
+            </text>
+            <text x="906" y="124" textAnchor="middle" fill="#FFFFFF" fontSize="18" fontWeight="900">70 N (1/6)</text>
+            <line x1="906" y1="146" x2="906" y2="188" stroke="#FFFFFF" strokeWidth="12" strokeLinecap="round" opacity="0.85" />
+            <line x1="906" y1="146" x2="906" y2="186" stroke="#F59E0B" strokeWidth="8" strokeLinecap="round" />
+            <polygon points="906,208 891,180 921,180" fill="#F59E0B" stroke="#FFFFFF" strokeWidth="2" />
+          </g>
+
+          {/* 4 INTERACTIVE HOTSPOT PINS */}
+          <g onClick={() => setPin('earth-weight')} className="cursor-pointer">
+            <circle cx="264" cy="378" r="24" fill="#F7CB3D" fillOpacity="0.4" />
+            <circle cx="264" cy="378" r="16" fill={pin === 'earth-weight' ? '#EE7B24' : '#1D5A20'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="264" y="384" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">1</text>
+          </g>
+
+          <g onClick={() => setPin('apple')} className="cursor-pointer">
+            <circle cx="364" cy="316" r="23" fill="#EF4444" fillOpacity="0.35" />
+            <circle cx="364" cy="316" r="16" fill={pin === 'apple' ? '#EE7B24' : '#DC2626'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="364" y="322" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">2</text>
+          </g>
+
+          <g onClick={() => setPin('moon-weight')} className="cursor-pointer">
+            <circle cx="738" cy="376" r="24" fill="#38BDF8" fillOpacity="0.4" />
+            <circle cx="738" cy="376" r="16" fill={pin === 'moon-weight' ? '#EE7B24' : '#1D476E'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="738" y="382" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">3</text>
+          </g>
+
+          <g onClick={() => setPin('vacuum')} className="cursor-pointer">
+            <circle cx="628" cy="274" r="23" fill="#F7CB3D" fillOpacity="0.4" />
+            <circle cx="628" cy="274" r="16" fill={pin === 'vacuum' ? '#EE7B24' : '#7C3AED'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="628" y="280" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">4</text>
+          </g>
+
+          {/* Clean Bottom Comparison Ribbons on Tabletop */}
+          <rect x="34" y="510" width="432" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="250" y="534" textAnchor="middle" fill="#FEF3C7" fontSize="15.5" fontWeight="800">
+            {lang === 'id' ? 'Massa: 42 kg • Berat: 420 N (Tarikan Kuat!)' : 'Mass: 42 kg • Weight: 420 N (Strong Pull!)'}
+          </text>
+
+          <rect x="534" y="510" width="432" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="750" y="534" textAnchor="middle" fill="#BAE6FD" fontSize="15.5" fontWeight="800">
+            {lang === 'id' ? 'Massa: 42 kg (SAMA!) • Berat: 70 N (1/6!)' : 'Mass: 42 kg (SAME!) • Weight: 70 N (1/6!)'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['earth-weight', 'apple', 'moon-weight', 'vacuum'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 10. CHAPTER 3 — 3D CUTAWAY BUOYANCY: FLOATING STEEL SHIP VS. SUNK BALL
+// =========================================================================
+const ForcesBuoyancy3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type BuoyPin = 'hull' | 'upthrust' | 'ball';
+  const [pin, setPin] = useState<BuoyPin>('hull');
+
+  const PINS: Record<BuoyPin, { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }> = {
+    hull: {
+      emoji: '🚢',
+      title: { en: 'Hollow Air-Filled Hull (Lambung Berongga)', id: 'Lambung Kapal Berongga Udara' },
+      desc: {
+        en: 'Even though the ship is built from heavy steel, its wide hollow hull traps tons of light air inside! Its overall average density becomes LESS than water, so it floats!',
+        id: 'Walau terbuat dari baja berat, lambung lebar berongganya memerangkap banyak udara ringan! Massa jenis rata-ratanya lebih kecil daripada air sehingga mengapung!',
+      },
+    },
+    upthrust: {
+      emoji: '🌊',
+      title: { en: 'Balanced Upthrust = Weight (Gaya Apung)', id: 'Gaya Apung Seimbang = Berat' },
+      desc: {
+        en: 'The wide hull pushes aside (displaces) a huge volume of water. Water pushes back upward with an equal Upthrust force — balancing Weight so the cargo ship floats safely!',
+        id: 'Lambung lebar memindahkan volume air sangat besar. Air mendorong balik ke atas dengan Gaya Apung yang sama besar dengan Berat kapal sehingga kapal terapung stabil!',
+      },
+    },
+    ball: {
+      emoji: '⚙️',
+      title: { en: 'Solid Cutaway Steel Ball (Baja Pejal)', id: 'Bola Baja Pejal (Padat Tanpa Rongga)' },
+      desc: {
+        en: 'Look inside the cutaway wedge: 100% solid heavy steel with zero trapped air! It pushes aside very little water, so downward Weight beats weak Upthrust → SINKS straight to the pebbles!',
+        id: 'Lihat potongan dalamnya: 100% baja pejal padat tanpa udara! Hanya sedikit air yang dipindahkan, sehingga gaya Berat jauh lebih besar daripada Gaya Apung → TENGGELAM ke dasar!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          ⚓ <Bi inline lang={lang} text={{ en: '3D Cutaway Aquarium: Why Steel Ships Float & Steel Balls Sink!', id: 'Akuarium 3D Cutaway: Mengapa Kapal Baja Mengapung & Bola Baja Tenggelam!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34]/40">
+          Cambridge 6Pf.04
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#FAF8F2] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <image
+            href="/images/diagrams/ch3-buoyancy-3d.webp"
+            x="0"
+            y="0"
+            width="1000"
+            height="562"
+            preserveAspectRatio="xMidYMid slice"
+          />
+
+          {/* Top Bilingual Title Pills */}
+          <g onClick={() => setPin('hull')} className="cursor-pointer">
+            <rect x="26" y="12" width="448" height="40" rx="20" fill="#FFFDF7" fillOpacity="0.96" stroke="#15803D" strokeWidth="3" />
+            <text x="250" y="38" textAnchor="middle" fill="#14532D" fontSize="17.5" fontWeight="900">
+              {lang === 'id' ? '🚢 KAPAL BAJA BERONGGA → MENGAPUNG!' : '🚢 HOLLOW STEEL SHIP → FLOATS!'}
+            </text>
+          </g>
+
+          <g onClick={() => setPin('ball')} className="cursor-pointer">
+            <rect x="526" y="12" width="448" height="40" rx="20" fill="#FFFDF7" fillOpacity="0.96" stroke="#DC2626" strokeWidth="3" />
+            <text x="750" y="38" textAnchor="middle" fill="#991B1B" fontSize="17.5" fontWeight="900">
+              {lang === 'id' ? '⚙️ BOLA BAJA PEJAL → TENGGELAM!' : '⚙️ SOLID STEEL BALL → SINKS!'}
+            </text>
+          </g>
+
+          {/* LEFT SHIP: EQUAL MEDIUM WEIGHT ARROW (DOWN) */}
+          <g onClick={() => setPin('hull')} className="cursor-pointer">
+            <line x1="226" y1="112" x2="226" y2="188" stroke="#FFFFFF" strokeWidth="13" strokeLinecap="round" opacity="0.9" />
+            <line x1="226" y1="112" x2="226" y2="186" stroke="#DC2626" strokeWidth="8.5" strokeLinecap="round" />
+            <polygon points="226,210 210,180 242,180" fill="#DC2626" stroke="#FFFFFF" strokeWidth="2.5" />
+            <rect x="18" y="126" width="188" height="54" rx="14" fill="#FFFDF7" fillOpacity="0.96" stroke="#DC2626" strokeWidth="2.8" />
+            <text x="112" y="150" textAnchor="middle" fill="#991B1B" fontSize="14.5" fontWeight="900">
+              ⬇️ {lang === 'id' ? 'BERAT KAPAL' : 'SHIP WEIGHT'}
+            </text>
+            <text x="112" y="170" textAnchor="middle" fill="#DC2626" fontSize="13.5" fontWeight="800">
+              {lang === 'id' ? '= Gaya Apung' : '= Upthrust'}
+            </text>
+          </g>
+
+          {/* LEFT SHIP: EQUAL MEDIUM UPTHRUST ARROW (UP FROM UNDER HULL) */}
+          <g onClick={() => setPin('upthrust')} className="cursor-pointer">
+            <line x1="408" y1="398" x2="408" y2="322" stroke="#FFFFFF" strokeWidth="13" strokeLinecap="round" opacity="0.9" />
+            <line x1="408" y1="398" x2="408" y2="324" stroke="#15803D" strokeWidth="8.5" strokeLinecap="round" />
+            <polygon points="408,298 392,328 424,328" fill="#15803D" stroke="#FFFFFF" strokeWidth="2.5" />
+            <rect x="172" y="338" width="212" height="54" rx="14" fill="#FFFDF7" fillOpacity="0.96" stroke="#15803D" strokeWidth="2.8" />
+            <text x="278" y="362" textAnchor="middle" fill="#14532D" fontSize="14.5" fontWeight="900">
+              ⬆️ {lang === 'id' ? 'GAYA APUNG' : 'UPTHRUST'}
+            </text>
+            <text x="278" y="382" textAnchor="middle" fill="#15803D" fontSize="13.5" fontWeight="800">
+              {lang === 'id' ? 'Seimbang → Mengapung!' : 'Balanced → Floats!'}
+            </text>
+          </g>
+
+          {/* RIGHT SOLID BALL: LONG HEAVY WEIGHT ARROW (DOWN) */}
+          <g onClick={() => setPin('ball')} className="cursor-pointer">
+            <line x1="638" y1="126" x2="638" y2="264" stroke="#FFFFFF" strokeWidth="14" strokeLinecap="round" opacity="0.9" />
+            <line x1="638" y1="126" x2="638" y2="262" stroke="#DC2626" strokeWidth="9.5" strokeLinecap="round" />
+            <polygon points="638,290 620,254 656,254" fill="#DC2626" stroke="#FFFFFF" strokeWidth="2.5" />
+            <rect x="668" y="138" width="214" height="56" rx="14" fill="#FFFDF7" fillOpacity="0.96" stroke="#DC2626" strokeWidth="3" />
+            <text x="775" y="162" textAnchor="middle" fill="#991B1B" fontSize="15" fontWeight="900">
+              ⬇️ {lang === 'id' ? 'BERAT BESAR!' : 'HEAVY WEIGHT!'}
+            </text>
+            <text x="775" y="183" textAnchor="middle" fill="#DC2626" fontSize="13.5" fontWeight="800">
+              {lang === 'id' ? 'Berat > Gaya Apung' : 'Weight > Upthrust'}
+            </text>
+          </g>
+
+          {/* RIGHT SOLID BALL: SHORT WEAK UPTHRUST ARROW (UP) */}
+          <g onClick={() => setPin('ball')} className="cursor-pointer">
+            <line x1="744" y1="418" x2="744" y2="372" stroke="#FFFFFF" strokeWidth="12" strokeLinecap="round" opacity="0.9" />
+            <line x1="744" y1="418" x2="744" y2="374" stroke="#0284C7" strokeWidth="7.5" strokeLinecap="round" />
+            <polygon points="744,352 730,378 758,378" fill="#0284C7" stroke="#FFFFFF" strokeWidth="2" />
+            <rect x="770" y="356" width="210" height="54" rx="14" fill="#FFFDF7" fillOpacity="0.96" stroke="#0284C7" strokeWidth="2.8" />
+            <text x="875" y="380" textAnchor="middle" fill="#0C4A6E" fontSize="14" fontWeight="900">
+              ⬆️ {lang === 'id' ? 'GAYA APUNG KECIL' : 'SMALL UPTHRUST'}
+            </text>
+            <text x="875" y="400" textAnchor="middle" fill="#0284C7" fontSize="13" fontWeight="800">
+              {lang === 'id' ? 'Kalah → Tenggelam!' : 'Too Weak → Sinks!'}
+            </text>
+          </g>
+
+          {/* 3 INTERACTIVE HOTSPOT PINS */}
+          <g onClick={() => setPin('hull')} className="cursor-pointer">
+            <circle cx="422" cy="242" r="24" fill="#F7CB3D" fillOpacity="0.45" />
+            <circle cx="422" cy="242" r="16" fill={pin === 'hull' ? '#EE7B24' : '#15803D'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="422" y="248" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">1</text>
+          </g>
+
+          <g onClick={() => setPin('upthrust')} className="cursor-pointer">
+            <circle cx="322" cy="284" r="23" fill="#38BDF8" fillOpacity="0.45" />
+            <circle cx="322" cy="284" r="16" fill={pin === 'upthrust' ? '#EE7B24' : '#0284C7'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="322" y="290" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">2</text>
+          </g>
+
+          <g onClick={() => setPin('ball')} className="cursor-pointer">
+            <circle cx="642" cy="370" r="24" fill="#EF4444" fillOpacity="0.4" />
+            <circle cx="642" cy="370" r="16" fill={pin === 'ball' ? '#EE7B24' : '#DC2626'} stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="642" y="376" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">3</text>
+          </g>
+
+          {/* Clean Bottom Explanation Ribbons on Studio Table */}
+          <rect x="34" y="510" width="432" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="250" y="534" textAnchor="middle" fill="#BBF7D0" fontSize="14.5" fontWeight="800">
+            {lang === 'id' ? 'Rongga Udara Luas → Air Dipindahkan Besar → Mengapung!' : 'Hollow Air Hull → Huge Water Displaced → Floats!'}
+          </text>
+
+          <rect x="534" y="510" width="432" height="38" rx="19" fill="#1F2933" fillOpacity="0.92" />
+          <text x="750" y="534" textAnchor="middle" fill="#FECACA" fontSize="14.5" fontWeight="800">
+            {lang === 'id' ? 'Baja Padat Tanpa Rongga → Berat Menang → Tenggelam!' : 'Compact Solid Steel → Weight Wins → Sinks!'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex gap-1.5 shrink-0">
+          {(['hull', 'upthrust', 'ball'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
   switch (diagramId) {
     case 'plant-organs-types':
@@ -1265,6 +1890,12 @@ export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
       return <MatterPhaseTriangleDiagram lang={lang} />;
     case 'matter-dissolve-filter-3d':
       return <MatterDissolveFilterDiagram lang={lang} />;
+    case 'forces-arrows-3d':
+      return <ForcesArrows3DDiagram lang={lang} />;
+    case 'forces-gravity-moon-3d':
+      return <ForcesGravityMoonDiagram lang={lang} />;
+    case 'forces-buoyancy-3d':
+      return <ForcesBuoyancy3DDiagram lang={lang} />;
     default:
       return null;
   }

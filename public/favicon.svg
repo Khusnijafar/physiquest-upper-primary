@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bgGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE066" />
+      <stop offset="55%" stop-color="#F7CB3D" />
+      <stop offset="100%" stop-color="#EE7B24" />
+    </linearGradient>
+    <radialGradient id="ocean3d" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#7DD3FC" />
+      <stop offset="55%" stop-color="#228BE6" />
+      <stop offset="100%" stop-color="#1D476E" />
+    </radialGradient>
+    <linearGradient id="landGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#86EFAC" />
+      <stop offset="100%" stop-color="#2E8B3C" />
+    </linearGradient>
+  </defs>
+  <!-- Scrapbook Sticker Rounded Badge -->
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#bgGold)" stroke="#1F2933" stroke-width="4" />
+  <!-- Glossy 3D Globe -->
+  <circle cx="32" cy="33" r="19" fill="url(#ocean3d)" stroke="#1F2933" stroke-width="3" />
+  <!-- Stylized Nusantara & World Continents -->
+  <path d="M18,28 Q23,23 28,26 Q31,30 26,35 Q21,36 18,32 Z" fill="url(#landGreen)" />
+  <path d="M31,22 Q39,20 44,25 Q46,31 40,34 Q35,33 33,28 Z" fill="url(#landGreen)" />
+  <path d="M27,39 Q34,37 40,40 Q43,43 38,46 Q31,46 27,42 Z" fill="url(#landGreen)" />
+  <!-- Glossy Specular Highlight -->
+  <path d="M21,22 A14,14 0 0,1 32,17" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.85" />
+  <!-- Playful Sparkle Star Top-Right -->
+  <path d="M49,10 L51,15 L56,17 L51,19 L49,24 L47,19 L42,17 L47,15 Z" fill="#FFFDF7" stroke="#1F2933" stroke-width="1.5" stroke-linejoin="round" />
+</svg>
