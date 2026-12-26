@@ -15,10 +15,10 @@ export default defineConfig({
             return 'icons-vendor';
           }
           if (
-            id.includes('/src/data/chapter1') ||
-            id.includes('/src/data/chapter2') ||
-            id.includes('/src/data/chapter3') ||
-            id.includes('/src/data/chapter4')
+            id.includes('/src/data/chapter1Plants') ||
+            id.includes('/src/data/chapter2Matter') ||
+            id.includes('/src/data/chapter3Forces') ||
+            id.includes('/src/data/chapter4Culture')
           ) {
             return 'curriculum-grade4';
           }

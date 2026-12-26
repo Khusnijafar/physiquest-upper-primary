@@ -5845,6 +5845,677 @@ const BodyHeartCutaway3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
   );
 };
 
+// =========================================================================
+// 29. CHAPTER 10 — 3D CUTAWAY ELECTRICAL POWER CABLE & ELECTRON HIGHWAY
+// =========================================================================
+const ElecCableCutaway3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type CablePin = 'pvc' | 'rubber' | 'copper' | 'electrons';
+  const [pin, setPin] = useState<CablePin>('copper');
+
+  const PINS: Record<
+    CablePin,
+    { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }
+  > = {
+    pvc: {
+      emoji: '🛡️',
+      title: { en: '1. Outer PVC Plastic Jacket (Insulator)', id: '1. Selubung Luar Plastik PVC (Isolator)' },
+      desc: {
+        en: 'Flexible outer PVC plastic armor blocks 220V electricity from escaping to your fingers and protects the cable from scratches and splashes!',
+        id: 'Lapisan luar plastik PVC lentur menahan arus 220V agar tidak menyengat tanganmu sekaligus melindungi kabel dari gesekan dan air!',
+      },
+    },
+    rubber: {
+      emoji: '🧤',
+      title: { en: '2. Inner Color-Coded Sleeves (Insulator)', id: '2. Selubung Karet Warna (Isolator Dalam)' },
+      desc: {
+        en: 'Separate red & blue rubber coats keep the incoming and returning copper wires safely apart so they never touch and cause a dangerous short circuit!',
+        id: 'Lapisan karet merah & biru memisahkan kawat tembaga masuk dan kembali agar tidak pernah bersentuhan (mencegah korsleting berbahaya)!',
+      },
+    },
+    copper: {
+      emoji: '🪙',
+      title: { en: '3. Twisted Copper Strands (Conductor)', id: '3. Serabut Kawat Tembaga (Konduktor)' },
+      desc: {
+        en: 'Copper metal is packed with free-moving electrons — letting electric current zip smoothly with very low resistance to power your devices!',
+        id: 'Logam tembaga kaya elektron bebas — mengalirkan arus listrik sangat lancar dengan hambatan rendah untuk menyalakan alat rumah tangga!',
+      },
+    },
+    electrons: {
+      emoji: '⚡',
+      title: { en: '4. Microscopic Secret: Free vs. Locked Electrons', id: '4. Rahasia Mikroskopis: Elektron Bebas vs. Terkunci' },
+      desc: {
+        en: 'Inside Conductors (Copper, Steel, Graphite), outer electrons hop freely from atom to atom! Inside Insulators (PVC, Rubber, Wood), electrons stay locked tight!',
+        id: 'Di dalam Konduktor (Tembaga, Baja, Grafit), elektron melompat bebas antaratom! Di dalam Isolator (Plastik, Karet, Kayu), elektron terkunci rapat!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🔌 <Bi inline lang={lang} text={{ en: '3D Cutaway Power Cable & Atomic Electron Flow — Tap Pins 1–4!', id: 'Potongan 3D Kabel Listrik & Aliran Elektron — Ketuk Pin 1–4!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#FFF3CC] text-[#8E5300] border border-[#D98B1E]/50">
+          Cambridge 4Pe.04 • Cable Safety
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#0F172A] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <defs>
+            <linearGradient id="pvcOuter3d" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#64748B" />
+              <stop offset="30%" stopColor="#334155" />
+              <stop offset="75%" stopColor="#1E293B" />
+              <stop offset="100%" stopColor="#0F172A" />
+            </linearGradient>
+            <linearGradient id="redInsul3d" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#F87171" />
+              <stop offset="50%" stopColor="#DC2626" />
+              <stop offset="100%" stopColor="#7F1D1D" />
+            </linearGradient>
+            <linearGradient id="blueInsul3d" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#60A5FA" />
+              <stop offset="50%" stopColor="#2563EB" />
+              <stop offset="100%" stopColor="#1E3A8A" />
+            </linearGradient>
+            <linearGradient id="copperStrand3d" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#FED7AA" />
+              <stop offset="45%" stopColor="#EA580C" />
+              <stop offset="100%" stopColor="#9A3412" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="1000" height="562" fill="#0F172A" />
+
+          {/* Top Title Pill */}
+          <rect x="184" y="10" width="632" height="36" rx="18" fill="#FFFDF7" stroke="#F59E0B" strokeWidth="2.8" />
+          <text x="500" y="34" textAnchor="middle" fill="#9A3412" fontSize="15.5" fontWeight="900">
+            {lang === 'id' ? '🔌 POTONGAN 3D KABEL LISTRIK: KONDUKTOR VS. ISOLATOR' : '🔌 3D CUTAWAY POWER CABLE: CONDUCTOR VS. INSULATOR'}
+          </text>
+
+          {/* UPPER STAGE: STEPPED 3D CYLINDRICAL POWER CABLE CUTAWAY (y=68..276) */}
+          <rect x="38" y="64" width="924" height="218" rx="24" fill="#1E293B" stroke="#334155" strokeWidth="2.5" />
+
+          {/* Layer 1: Outer Flexible PVC Jacket (Left) */}
+          <rect x="64" y="112" width="308" height="122" rx="20" fill="url(#pvcOuter3d)" stroke="#94A3B8" strokeWidth="3" />
+          <ellipse cx="372" cy="173" rx="18" ry="61" fill="#475569" stroke="#CBD5E1" strokeWidth="2.5" />
+          <text x="210" y="168" textAnchor="middle" fill="#FFFFFF" fontSize="15" fontWeight="900">
+            🛡️ {lang === 'id' ? 'JAKET PLASTIK PVC' : 'PVC PLASTIC JACKET'}
+          </text>
+          <text x="210" y="192" textAnchor="middle" fill="#94A3B8" fontSize="12.5" fontWeight="800">
+            {lang === 'id' ? '(Isolator Pelindung Luar)' : '(Outer Safety Insulator)'}
+          </text>
+
+          {/* Layer 2: Inner Color-Coded Rubber Sleeves (Center) */}
+          <rect x="372" y="124" width="234" height="44" rx="12" fill="url(#redInsul3d)" stroke="#FCA5A5" strokeWidth="2.2" />
+          <rect x="372" y="178" width="234" height="44" rx="12" fill="url(#blueInsul3d)" stroke="#93C5FD" strokeWidth="2.2" />
+          <text x="488" y="151" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="900">
+            {lang === 'id' ? 'Karet Isolator (+)' : 'Rubber Sleeve (Live)'}
+          </text>
+          <text x="488" y="205" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="900">
+            {lang === 'id' ? 'Karet Isolator (−)' : 'Rubber Sleeve (Return)'}
+          </text>
+
+          {/* Layer 3: Exposed Twisted Copper Conductor Core (Right) */}
+          <rect x="606" y="132" width="318" height="28" rx="10" fill="url(#copperStrand3d)" stroke="#FDBA74" strokeWidth="2" />
+          <rect x="606" y="186" width="318" height="28" rx="10" fill="url(#copperStrand3d)" stroke="#FDBA74" strokeWidth="2" />
+          {/* Flowing Golden Electrons Along Copper Strands */}
+          <line x1="620" y1="146" x2="910" y2="146" stroke="#FEF08A" strokeWidth="5" strokeDasharray="10 12" className="animate-dash-flow" />
+          <line x1="910" y1="200" x2="620" y2="200" stroke="#FEF08A" strokeWidth="5" strokeDasharray="10 12" className="animate-dash-flow" />
+          <rect x="640" y="84" width="268" height="32" rx="16" fill="#7C2D12" stroke="#FB923C" strokeWidth="2" />
+          <text x="774" y="105" textAnchor="middle" fill="#FED7AA" fontSize="13" fontWeight="900">
+            ⚡ {lang === 'id' ? 'Inti Tembaga = Konduktor!' : 'Copper Core = Conductor!'}
+          </text>
+
+          {/* LOWER STAGE: ATOMIC ZOOM COMPARISON (CONDUCTOR VS INSULATOR, y=300..492) */}
+          {/* LEFT: CONDUCTOR ATOMIC ZOOM */}
+          <rect x="38" y="300" width="444" height="192" rx="22" fill="#14532D" fillOpacity="0.48" stroke="#4ADE80" strokeWidth="2.8" />
+          <text x="260" y="330" textAnchor="middle" fill="#86EFAC" fontSize="14.5" fontWeight="900">
+            ⚡ {lang === 'id' ? 'KONDUKTOR (Tembaga / Grafit): Elektron Bebas!' : 'CONDUCTOR (Copper / Graphite): Free Electrons!'}
+          </text>
+          {[104, 182, 260, 338, 416].map((ax, i) => (
+            <g key={i}>
+              <circle cx={ax} cy="396" r="24" fill="#EA580C" stroke="#FED7AA" strokeWidth="2.5" />
+              <text x={ax} y="402" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">+</text>
+            </g>
+          ))}
+          <line x1="76" y1="364" x2="444" y2="364" stroke="#FDE047" strokeWidth="5" strokeDasharray="12 10" className="animate-dash-flow" />
+          <line x1="76" y1="432" x2="444" y2="432" stroke="#FDE047" strokeWidth="5" strokeDasharray="12 10" className="animate-dash-flow" />
+          <text x="260" y="472" textAnchor="middle" fill="#DCFCE7" fontSize="12.5" fontWeight="800">
+            {lang === 'id' ? 'Elektron (e⁻) meluncur bebas → Arus listrik mengalir lancar!' : 'Free electrons (e⁻) zip atom-to-atom → Current flows smoothly!'}
+          </text>
+
+          {/* RIGHT: INSULATOR ATOMIC ZOOM */}
+          <rect x="518" y="300" width="444" height="192" rx="22" fill="#7F1D1D" fillOpacity="0.48" stroke="#F87171" strokeWidth="2.8" />
+          <text x="740" y="330" textAnchor="middle" fill="#FCA5A5" fontSize="14.5" fontWeight="900">
+            🛡️ {lang === 'id' ? 'ISOLATOR (Plastik / Karet): Elektron Terkunci!' : 'INSULATOR (PVC / Rubber): Electrons Locked!'}
+          </text>
+          {[584, 662, 740, 818, 896].map((ax, i) => (
+            <g key={i}>
+              <circle cx={ax} cy="396" r="24" fill="#475569" stroke="#F87171" strokeWidth="2.5" />
+              <circle cx={ax + 14} cy="382" r="7" fill="#FCA5A5" />
+              <text x={ax} y="402" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">🔒</text>
+            </g>
+          ))}
+          <text x="740" y="472" textAnchor="middle" fill="#FEE2E2" fontSize="12.5" fontWeight="800">
+            {lang === 'id' ? 'Elektron terikat kuat → Arus terhenti → Tangan aman!' : 'Electrons held tight → Blocks electric shock → Safe to touch!'}
+          </text>
+
+          {/* 4 INTERACTIVE NUMBERED PINS */}
+          {[
+            { k: 'pvc' as CablePin, x: 210, y: 244, n: '1', c: '#475569' },
+            { k: 'rubber' as CablePin, x: 488, y: 244, n: '2', c: '#2563EB' },
+            { k: 'copper' as CablePin, x: 774, y: 244, n: '3', c: '#EA580C' },
+            { k: 'electrons' as CablePin, x: 500, y: 396, n: '4', c: '#16A34A' },
+          ].map((p) => (
+            <g key={p.k} onClick={() => setPin(p.k)} className="cursor-pointer">
+              <circle cx={p.x} cy={p.y} r="20" fill="#FFFFFF" fillOpacity="0.4" />
+              <circle cx={p.x} cy={p.y} r="14" fill={pin === p.k ? '#EE7B24' : p.c} stroke="#FFFFFF" strokeWidth="3" />
+              <text x={p.x} y={p.y + 5} textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">{p.n}</text>
+            </g>
+          ))}
+
+          {/* Bottom Summary Ribbon */}
+          <rect x="24" y="512" width="952" height="38" rx="19" fill="#1E293B" stroke="#F59E0B" strokeWidth="1.8" />
+          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
+            {lang === 'id'
+              ? '⚡ Desain Kabel Aman: Inti Tembaga di Dalam (Konduktor) + Jaket Plastik/Karet di Luar (Isolator Pelindung)!'
+              : '⚡ Safe Cable Design: Copper Strands Inside (Conductor) + Flexible PVC/Rubber Outside (Safety Insulator)!'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['pvc', 'rubber', 'copper', 'electrons'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 30. CHAPTER 10 — INTERACTIVE CAMBRIDGE 6Pe.01 CIRCUIT SYMBOL TRANSLATOR
+// =========================================================================
+const ElecSymbols3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type SymKey = 'cell' | 'battery' | 'lamp' | 'switch' | 'buzzer' | 'motor';
+  const [sym, setSym] = useState<SymKey>('cell');
+
+  const INFO: Record<
+    SymKey,
+    { label: { en: string; id: string }; rule: { en: string; id: string } }
+  > = {
+    cell: {
+      label: { en: '1. Single Cell (1.5V)', id: '1. Satu Sel (1,5V)' },
+      rule: {
+        en: 'LONG thin line = Positive (+); SHORT thick line = Negative (−)! Never reverse them!',
+        id: 'Garis PANJANG tipis = Positif (+); Garis PENDEK tebal = Negatif (−)! Jangan tertukar!',
+      },
+    },
+    battery: {
+      label: { en: '2. Battery (2+ Cells)', id: '2. Baterai (2+ Sel)' },
+      rule: {
+        en: 'Two or more cells joined + to − in series (dashed bridge between outer long & short bars) → higher voltage!',
+        id: 'Dua atau lebih sel terhubung + ke − secara seri → menggandakan dorongan tegangan (3,0V+)!',
+      },
+    },
+    lamp: {
+      label: { en: '3. Lamp / Bulb', id: '3. Lampu / Bohlam' },
+      rule: {
+        en: 'Clean circle with an “X” inside — turns electrical energy into bright light energy!',
+        id: 'Lingkaran rapi berisi tanda silang “X” — mengubah energi listrik menjadi energi cahaya!',
+      },
+    },
+    switch: {
+      label: { en: '4. Open / Closed Switch', id: '4. Sakelar Buka / Tutup' },
+      rule: {
+        en: 'Two contact dots with a hinged bar: angled UP = Open (OFF), flat closed = Closed (ON)!',
+        id: 'Dua titik kontak dengan tuas: terangkat = Terbuka (MATI), menempel rata = Tertutup (NYALA)!',
+      },
+    },
+    buzzer: {
+      label: { en: '5. Electric Buzzer', id: '5. Bel Listrik (Buzzer)' },
+      rule: {
+        en: 'Half-circle sound cup on two wire legs — converts electrical energy into loud sound vibrations!',
+        id: 'Setengah lingkaran berkaki dua — mengubah energi listrik menjadi gelombang bunyi bel!',
+      },
+    },
+    motor: {
+      label: { en: '6. Electric Motor', id: '6. Motor Listrik' },
+      rule: {
+        en: 'Clean circle with a bold “M” inside — spins fans, blenders, and toy cars using electromagnetism!',
+        id: 'Lingkaran rapi berisi huruf “M” — memutar baling-baling kipas, blender, dan mobil mainan!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          📐 <Bi inline lang={lang} text={{ en: 'Cambridge 6Pe.01 Symbol Translator — Tap Any Component!', id: 'Penerjemah Simbol Rangkaian Cambridge 6Pe.01 — Ketuk Komponen!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1FA] text-[#1D476E] border border-[#224E7A]/40">
+          Cambridge 6Pe.01 Global Standard
+        </span>
+      </div>
+
+      {/* 6 Component Buttons */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">
+        {(['cell', 'battery', 'lamp', 'switch', 'buzzer', 'motor'] as const).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setSym(k)}
+            className={`px-2 py-2 min-h-[38px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+              sym === k ? 'bg-[#224E7A] text-white shadow-[2px_2px_0px_#1F2933]' : 'bg-white hover:bg-[#E3F1FA]'
+            }`}
+          >
+            {lang === 'id' ? INFO[k].label.id : INFO[k].label.en}
+          </button>
+        ))}
+      </div>
+
+      <svg viewBox="0 0 820 278" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-[#FFFDF7] select-none">
+        {/* LEFT PANEL: REAL-WORLD 3D COMPONENT */}
+        <rect x="20" y="18" width="358" height="200" rx="18" fill="#FAF5E8" stroke="#D97706" strokeWidth="2.5" />
+        <text x="199" y="46" textAnchor="middle" fill="#9A3412" fontSize="13.5" fontWeight="900">
+          🔧 {lang === 'id' ? 'KOMPONEN NYATA (3D)' : 'REAL-WORLD COMPONENT'}
+        </text>
+
+        {/* RIGHT PANEL: CAMBRIDGE STANDARD CIRCUIT SYMBOL */}
+        <rect x="442" y="18" width="358" height="200" rx="18" fill="#0F172A" stroke="#38BDF8" strokeWidth="2.5" />
+        <text x="621" y="46" textAnchor="middle" fill="#7DD3FC" fontSize="13.5" fontWeight="900">
+          📐 {lang === 'id' ? 'SIMBOL STANDAR CAMBRIDGE' : 'STANDARD CAMBRIDGE SYMBOL'}
+        </text>
+
+        {/* Center Equals/Arrow Bridge */}
+        <circle cx="410" cy="118" r="22" fill="#EE7B24" stroke="#1F2933" strokeWidth="2.5" />
+        <text x="410" y="125" textAnchor="middle" fill="#FFFFFF" fontSize="22" fontWeight="900">→</text>
+
+        {/* CELL */}
+        {sym === 'cell' && (
+          <g>
+            {/* Real AA Cell */}
+            <rect x="114" y="92" width="166" height="62" rx="10" fill="#F59E0B" stroke="#1F2933" strokeWidth="3" />
+            <rect x="114" y="92" width="52" height="62" rx="8" fill="#1F2933" />
+            <rect x="280" y="108" width="14" height="30" rx="4" fill="#CBD5E1" stroke="#1F2933" strokeWidth="2.5" />
+            <text x="140" y="131" textAnchor="middle" fill="#FFFFFF" fontSize="24" fontWeight="900">−</text>
+            <text x="234" y="131" textAnchor="middle" fill="#1F2933" fontSize="24" fontWeight="900">+ 1.5V</text>
+            {/* Cambridge Cell Symbol */}
+            <line x1="490" y1="126" x2="604" y2="126" stroke="#FFFFFF" strokeWidth="4.5" />
+            <line x1="604" y1="84" x2="604" y2="168" stroke="#4ADE80" strokeWidth="4.5" />
+            <line x1="636" y1="104" x2="636" y2="148" stroke="#F87171" strokeWidth="10" />
+            <line x1="636" y1="126" x2="752" y2="126" stroke="#FFFFFF" strokeWidth="4.5" />
+            <text x="582" y="92" textAnchor="middle" fill="#4ADE80" fontSize="22" fontWeight="900">+</text>
+            <text x="662" y="92" textAnchor="middle" fill="#F87171" fontSize="22" fontWeight="900">−</text>
+            <text x="621" y="196" textAnchor="middle" fill="#FEF08A" fontSize="12.5" fontWeight="800">
+              {lang === 'id' ? 'Garis Panjang = (+), Pendek Tebal = (−)' : 'Long Thin = (+), Short Thick = (−)'}
+            </text>
+          </g>
+        )}
+
+        {/* BATTERY */}
+        {sym === 'battery' && (
+          <g>
+            {/* 2 Real AA Cells Joined + to - */}
+            <rect x="70" y="96" width="114" height="52" rx="8" fill="#F59E0B" stroke="#1F2933" strokeWidth="2.5" />
+            <rect x="184" y="110" width="10" height="24" fill="#94A3B8" stroke="#1F2933" strokeWidth="2" />
+            <rect x="196" y="96" width="114" height="52" rx="8" fill="#F59E0B" stroke="#1F2933" strokeWidth="2.5" />
+            <rect x="310" y="110" width="10" height="24" fill="#94A3B8" stroke="#1F2933" strokeWidth="2" />
+            <text x="128" y="128" textAnchor="middle" fill="#1F2933" fontSize="14" fontWeight="900">− 1.5V +</text>
+            <text x="254" y="128" textAnchor="middle" fill="#1F2933" fontSize="14" fontWeight="900">− 1.5V +</text>
+            <text x="199" y="182" textAnchor="middle" fill="#9A3412" fontSize="13" fontWeight="900">Total = 3.0V (+ → −)</text>
+            {/* Cambridge Battery Symbol */}
+            <line x1="480" y1="126" x2="554" y2="126" stroke="#FFFFFF" strokeWidth="4.5" />
+            <line x1="554" y1="86" x2="554" y2="166" stroke="#4ADE80" strokeWidth="4.5" />
+            <line x1="578" y1="106" x2="578" y2="146" stroke="#F87171" strokeWidth="9" />
+            <line x1="586" y1="126" x2="652" y2="126" stroke="#94A3B8" strokeWidth="3.5" strokeDasharray="6 5" />
+            <line x1="656" y1="86" x2="656" y2="166" stroke="#4ADE80" strokeWidth="4.5" />
+            <line x1="680" y1="106" x2="680" y2="146" stroke="#F87171" strokeWidth="9" />
+            <line x1="680" y1="126" x2="762" y2="126" stroke="#FFFFFF" strokeWidth="4.5" />
+            <text x="621" y="196" textAnchor="middle" fill="#FEF08A" fontSize="12.5" fontWeight="800">
+              {lang === 'id' ? '2+ Pasang Sel = Baterai!' : '2+ Cell Pairs = Battery!'}
+            </text>
+          </g>
+        )}
+
+        {/* LAMP */}
+        {sym === 'lamp' && (
+          <g>
+            <circle cx="199" cy="112" r="42" fill="#FEF08A" stroke="#D97706" strokeWidth="3.5" />
+            <rect x="179" y="152" width="40" height="28" rx="6" fill="#94A3B8" stroke="#1F2933" strokeWidth="2.5" />
+            <text x="199" y="124" textAnchor="middle" fontSize="34">💡</text>
+            {/* Cambridge Lamp Symbol */}
+            <line x1="490" y1="126" x2="581" y2="126" stroke="#FFFFFF" strokeWidth="4.5" />
+            <circle cx="621" cy="126" r="40" fill="#1E293B" stroke="#FEF08A" strokeWidth="4.5" />
+            <line x1="593" y1="98" x2="649" y2="154" stroke="#FEF08A" strokeWidth="4.5" />
+            <line x1="649" y1="98" x2="593" y2="154" stroke="#FEF08A" strokeWidth="4.5" />
+            <line x1="661" y1="126" x2="752" y2="126" stroke="#FFFFFF" strokeWidth="4.5" />
+            <text x="621" y="196" textAnchor="middle" fill="#FEF08A" fontSize="12.5" fontWeight="800">
+              {lang === 'id' ? 'Lingkaran + Tanda X = Lampu' : 'Circle + Cross (X) = Lamp'}
+            </text>
+          </g>
+        )}
+
+        {/* SWITCH */}
+        {sym === 'switch' && (
+          <g>
+            <rect x="116" y="132" width="166" height="32" rx="8" fill="#1E293B" stroke="#1F2933" strokeWidth="2.5" />
+            <circle cx="148" cy="130" r="10" fill="#F59E0B" stroke="#1F2933" strokeWidth="2.5" />
+            <circle cx="250" cy="130" r="10" fill="#F59E0B" stroke="#1F2933" strokeWidth="2.5" />
+            <line x1="148" y1="130" x2="236" y2="86" stroke="#DC2626" strokeWidth="8" strokeLinecap="round" />
+            <text x="199" y="192" textAnchor="middle" fill="#991B1B" fontSize="13" fontWeight="900">
+              {lang === 'id' ? 'Tuas Terangkat = Terbuka (OFF)' : 'Lever Raised = Open (OFF)'}
+            </text>
+            {/* Cambridge Switch Symbol */}
+            <line x1="490" y1="136" x2="574" y2="136" stroke="#FFFFFF" strokeWidth="4.5" />
+            <circle cx="574" cy="136" r="8" fill="#0F172A" stroke="#FACC15" strokeWidth="4" />
+            <line x1="580" y1="132" x2="660" y2="90" stroke="#FACC15" strokeWidth="4.5" strokeLinecap="round" />
+            <circle cx="668" cy="136" r="8" fill="#0F172A" stroke="#FACC15" strokeWidth="4" />
+            <line x1="676" y1="136" x2="752" y2="136" stroke="#FFFFFF" strokeWidth="4.5" />
+            <text x="621" y="196" textAnchor="middle" fill="#FEF08A" fontSize="12.5" fontWeight="800">
+              {lang === 'id' ? 'Terbuka = OFF • Tertutup Rata = ON' : 'Open = OFF • Flat Closed = ON'}
+            </text>
+          </g>
+        )}
+
+        {/* BUZZER */}
+        {sym === 'buzzer' && (
+          <g>
+            <circle cx="199" cy="122" r="44" fill="#334155" stroke="#1F2933" strokeWidth="3.5" />
+            <circle cx="199" cy="122" r="14" fill="#0F172A" />
+            <text x="199" y="188" textAnchor="middle" fill="#1F2933" fontSize="13" fontWeight="900">🔔 Electronic Buzzer</text>
+            {/* Cambridge Buzzer Symbol */}
+            <line x1="490" y1="156" x2="594" y2="156" stroke="#FFFFFF" strokeWidth="4.5" />
+            <line x1="594" y1="156" x2="594" y2="128" stroke="#FFFFFF" strokeWidth="4.5" />
+            <line x1="648" y1="156" x2="648" y2="128" stroke="#FFFFFF" strokeWidth="4.5" />
+            <line x1="648" y1="156" x2="752" y2="156" stroke="#FFFFFF" strokeWidth="4.5" />
+            <path d="M576,128 L666,128 A45,45 0 0,0 576,128 Z" fill="#1E293B" stroke="#38BDF8" strokeWidth="4.5" />
+            <text x="621" y="196" textAnchor="middle" fill="#FEF08A" fontSize="12.5" fontWeight="800">
+              {lang === 'id' ? 'Kubah Setengah Lingkaran = Bel' : 'Half-Circle Cup = Buzzer'}
+            </text>
+          </g>
+        )}
+
+        {/* MOTOR */}
+        {sym === 'motor' && (
+          <g>
+            <rect x="136" y="88" width="112" height="72" rx="14" fill="#64748B" stroke="#1F2933" strokeWidth="3" />
+            <rect x="248" y="114" width="38" height="20" rx="4" fill="#CBD5E1" stroke="#1F2933" strokeWidth="2.5" />
+            <text x="192" y="132" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">⚙️ DC</text>
+            <text x="199" y="190" textAnchor="middle" fill="#1F2933" fontSize="13" fontWeight="900">Electric Fan Motor</text>
+            {/* Cambridge Motor Symbol */}
+            <line x1="490" y1="126" x2="581" y2="126" stroke="#FFFFFF" strokeWidth="4.5" />
+            <circle cx="621" cy="126" r="40" fill="#1E293B" stroke="#4ADE80" strokeWidth="4.5" />
+            <text x="621" y="140" textAnchor="middle" fill="#4ADE80" fontSize="38" fontWeight="900">M</text>
+            <line x1="661" y1="126" x2="752" y2="126" stroke="#FFFFFF" strokeWidth="4.5" />
+            <text x="621" y="196" textAnchor="middle" fill="#FEF08A" fontSize="12.5" fontWeight="800">
+              {lang === 'id' ? 'Lingkaran + Huruf M = Motor' : 'Circle + Letter M = Motor'}
+            </text>
+          </g>
+        )}
+
+        {/* Bottom Drawing Rule Bar */}
+        <rect x="20" y="232" width="780" height="34" rx="17" fill="#1F2933" />
+        <text x="410" y="254" textAnchor="middle" fill="#FEF08A" fontSize="13" fontWeight="800">
+          💡 {lang === 'id' ? INFO[sym].rule.id : INFO[sym].rule.en}
+        </text>
+      </svg>
+    </div>
+  );
+};
+
+// =========================================================================
+// 31. CHAPTER 10 — 3D SERIES VS PARALLEL FAILURE-TEST ARENA (BREAK BULB 1!)
+// =========================================================================
+const ElecSeriesParallel3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  const [bulb1Broken, setBulb1Broken] = useState(false);
+  type SpPin = 's-dim' | 's-fail' | 'p-bright' | 'p-live';
+  const [pin, setPin] = useState<SpPin>('p-live');
+
+  const PINS: Record<
+    SpPin,
+    { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }
+  > = {
+    's-dim': {
+      emoji: '⛓️',
+      title: { en: '1. Series Shared Voltage (Dimmer)', id: '1. Seri Berbagi Tegangan (Lebih Redup)' },
+      desc: {
+        en: 'In a Series loop, both bulbs share the 3.0V battery (only 1.5V each!), so both glow equally DIM compared to Parallel!',
+        id: 'Pada rangkaian Seri, kedua lampu membagi tegangan 3,0V (hanya 1,5V tiap lampu!), sehingga keduanya menyala sama REDUP!',
+      },
+    },
+    's-fail': {
+      emoji: '💥',
+      title: { en: '2. Series Single-Loop Failure!', id: '2. Kelemahan Seri: Satu Putus, Semua Padam!' },
+      desc: {
+        en: 'Try clicking “Break Bulb 1”! Because Series has only ONE continuous pathway, one burnt bulb breaks the whole loop so Bulb 2 dies instantly too!',
+        id: 'Coba klik “Putus Lampu 1”! Karena Seri hanya punya SATU jalur, satu lampu putus langsung memutus arus sehingga Lampu 2 ikut padam!',
+      },
+    },
+    'p-bright': {
+      emoji: '✨',
+      title: { en: '3. Parallel Full Voltage (Super Bright!)', id: '3. Paralel Tegangan Penuh (Sangat Terang!)' },
+      desc: {
+        en: 'Every parallel branch connects directly across the full 3.0V battery — so BOTH bulbs glow at maximum 100% brightness!',
+        id: 'Setiap cabang paralel tersambung langsung ke baterai 3,0V penuh — sehingga KEDUA lampu menyala terang maksimal 100%!',
+      },
+    },
+    'p-live': {
+      emoji: '🏠',
+      title: { en: '4. Parallel Resilience (Why Homes Use It!)', id: '4. Keunggulan Paralel (Dipakai di Rumah!)' },
+      desc: {
+        en: 'Even when Bulb 1 breaks, Branch 2 stays a complete unbroken loop — so Bulb 2 keeps shining brightly without interruption!',
+        id: 'Meski Lampu 1 putus, Cabang 2 tetap membentuk lintasan tertutup utuh — sehingga Lampu 2 terus menyala terang tanpa terganggu!',
+      },
+    },
+  };
+
+  const seriesLive = !bulb1Broken;
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          ⚡ <Bi inline lang={lang} text={{ en: 'Series vs. Parallel Break-a-Bulb Test — Try Breaking Bulb 1!', id: 'Arena Uji Seri vs. Paralel — Coba Putuskan Lampu 1!' }} />
+        </span>
+        <button
+          type="button"
+          onClick={() => setBulb1Broken((b) => !b)}
+          className={`px-3.5 py-1.5 min-h-[38px] rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer transition ${
+            bulb1Broken ? 'bg-[#16A34A] text-white' : 'bg-[#DC2626] text-white'
+          }`}
+        >
+          {bulb1Broken
+            ? lang === 'id' ? '🔧 Perbaiki Lampu 1' : '🔧 Repair Bulb 1'
+            : lang === 'id' ? '💥 Simulasikan Lampu 1 Putus!' : '💥 Break Bulb 1 (Test!)'}
+        </button>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#0F172A] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <rect x="0" y="0" width="1000" height="562" fill="#0F172A" />
+
+          {/* Top Title Pill */}
+          <rect x="176" y="10" width="648" height="36" rx="18" fill="#FFFDF7" stroke="#38BDF8" strokeWidth="2.8" />
+          <text x="500" y="34" textAnchor="middle" fill="#0C4A6E" fontSize="15.5" fontWeight="900">
+            {lang === 'id' ? '⚡ UJI BANDING: RANGKAIAN SERI VS. RANGKAIAN PARALEL' : '⚡ HEAD-TO-HEAD TEST: SERIES VS. PARALLEL CIRCUITS'}
+          </text>
+
+          {/* ================= LEFT: SERIES CIRCUIT PANEL ================= */}
+          <rect x="28" y="62" width="456" height="428" rx="24" fill="#1E293B" stroke={seriesLive ? '#F59E0B' : '#EF4444'} strokeWidth="3" />
+          <rect x="86" y="76" width="340" height="34" rx="17" fill="#78350F" stroke="#FACC15" strokeWidth="2" />
+          <text x="256" y="98" textAnchor="middle" fill="#FEF08A" fontSize="14.5" fontWeight="900">
+            ⛓️ {lang === 'id' ? 'RANGKAIAN SERI (1 Jalur)' : 'SERIES CIRCUIT (1 Loop)'}
+          </text>
+
+          {/* Series Single Loop Wire */}
+          <rect x="92" y="160" width="336" height="202" rx="12" fill="none" stroke={seriesLive ? '#F59E0B' : '#64748B'} strokeWidth="6" />
+          {seriesLive && (
+            <rect x="92" y="160" width="336" height="202" rx="12" fill="none" stroke="#FEF08A" strokeWidth="3.5" strokeDasharray="10 18" className="animate-dash-flow" />
+          )}
+
+          {/* Series Battery */}
+          <rect x="52" y="220" width="80" height="76" rx="12" fill="#F59E0B" stroke="#FFFFFF" strokeWidth="2.5" />
+          <text x="92" y="252" textAnchor="middle" fill="#1F2933" fontSize="14" fontWeight="900">🔋 3.0V</text>
+          <text x="92" y="274" textAnchor="middle" fill="#78350F" fontSize="11.5" fontWeight="800">2 Cells</text>
+
+          {/* Series Bulb 1 */}
+          <g transform="translate(206, 160)">
+            {seriesLive && <circle cx="0" cy="0" r="38" fill="#FACC15" opacity="0.28" />}
+            <circle cx="0" cy="0" r="26" fill={seriesLive ? '#FDE047' : '#334155'} stroke={bulb1Broken ? '#EF4444' : '#FFFFFF'} strokeWidth="3" />
+            <text x="0" y="8" textAnchor="middle" fontSize="22">{bulb1Broken ? '💥' : '🕯️'}</text>
+            <text x="0" y="46" textAnchor="middle" fill={bulb1Broken ? '#FCA5A5' : '#FEF08A'} fontSize="12" fontWeight="900">
+              {bulb1Broken ? 'Bulb 1: BROKEN!' : 'Bulb 1 (1.5V Dim)'}
+            </text>
+          </g>
+
+          {/* Series Bulb 2 */}
+          <g transform="translate(342, 160)">
+            {seriesLive && <circle cx="0" cy="0" r="38" fill="#FACC15" opacity="0.28" />}
+            <circle cx="0" cy="0" r="26" fill={seriesLive ? '#FDE047' : '#334155'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="0" y="8" textAnchor="middle" fontSize="22">{seriesLive ? '🕯️' : '⚫'}</text>
+            <text x="0" y="46" textAnchor="middle" fill={seriesLive ? '#FEF08A' : '#FCA5A5'} fontSize="12" fontWeight="900">
+              {seriesLive ? 'Bulb 2 (1.5V Dim)' : 'Bulb 2: OFF TOO!'}
+            </text>
+          </g>
+
+          {/* Series Status Card */}
+          <rect x="50" y="410" width="412" height="58" rx="14" fill={seriesLive ? '#451A03' : '#7F1D1D'} stroke={seriesLive ? '#F59E0B' : '#F87171'} strokeWidth="2" />
+          <text x="256" y="435" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="900">
+            {seriesLive
+              ? lang === 'id' ? '🕯️ Keduanya Menyala REDUP (Berbagi 3V → 1,5V)' : '🕯️ Both Glow DIM (Sharing 3.0V → 1.5V Each)'
+              : lang === 'id' ? '❌ SEMUA PADAM! Jalur Tunggal Terputus!' : '❌ BOTH OFF! Single Loop Broken!'}
+          </text>
+          <text x="256" y="456" textAnchor="middle" fill="#FED7AA" fontSize="11.5" fontWeight="700">
+            {lang === 'id' ? 'Arus hanya punya 1 lintasan tunggal.' : 'Current has only 1 single path around the loop.'}
+          </text>
+
+          {/* ================= RIGHT: PARALLEL CIRCUIT PANEL ================= */}
+          <rect x="516" y="62" width="456" height="428" rx="24" fill="#1E293B" stroke="#4ADE80" strokeWidth="3" />
+          <rect x="572" y="76" width="344" height="34" rx="17" fill="#14532D" stroke="#4ADE80" strokeWidth="2" />
+          <text x="744" y="98" textAnchor="middle" fill="#BBF7D0" fontSize="14.5" fontWeight="900">
+            🌿 {lang === 'id' ? 'RANGKAIAN PARALEL (2 Cabang)' : 'PARALLEL CIRCUIT (2 Branches)'}
+          </text>
+
+          {/* Parallel Outer Main Loop (Branch 2 stays LIVE always!) */}
+          <path d="M580,258 L580,362 L916,362 L916,258 L580,258" fill="none" stroke="#4ADE80" strokeWidth="6" strokeLinejoin="round" />
+          <path d="M580,258 L580,362 L916,362 L916,258 L580,258" fill="none" stroke="#FEF08A" strokeWidth="3.5" strokeDasharray="10 18" className="animate-dash-flow" />
+
+          {/* Parallel Branch 1 (Top Loop — Breaks independently if Bulb 1 breaks!) */}
+          <path d="M652,258 L652,160 L916,160 L916,258" fill="none" stroke={!bulb1Broken ? '#4ADE80' : '#64748B'} strokeWidth="6" strokeLinejoin="round" />
+          {!bulb1Broken && (
+            <path d="M652,258 L652,160 L916,160 L916,258" fill="none" stroke="#FEF08A" strokeWidth="3.5" strokeDasharray="10 18" className="animate-dash-flow" />
+          )}
+
+          {/* Parallel Battery */}
+          <rect x="540" y="274" width="80" height="76" rx="12" fill="#F59E0B" stroke="#FFFFFF" strokeWidth="2.5" />
+          <text x="580" y="306" textAnchor="middle" fill="#1F2933" fontSize="14" fontWeight="900">🔋 3.0V</text>
+          <text x="580" y="328" textAnchor="middle" fill="#78350F" fontSize="11.5" fontWeight="800">2 Cells</text>
+
+          {/* Parallel Bulb 1 (Branch 1) */}
+          <g transform="translate(784, 160)">
+            {!bulb1Broken && <circle cx="0" cy="0" r="46" fill="#FACC15" opacity="0.45" />}
+            <circle cx="0" cy="0" r="26" fill={!bulb1Broken ? '#FEF08A' : '#334155'} stroke={bulb1Broken ? '#EF4444' : '#FFFFFF'} strokeWidth="3" />
+            <text x="0" y="8" textAnchor="middle" fontSize="24">{bulb1Broken ? '💥' : '💡'}</text>
+            <text x="0" y="44" textAnchor="middle" fill={bulb1Broken ? '#FCA5A5' : '#86EFAC'} fontSize="12" fontWeight="900">
+              {bulb1Broken ? 'Branch 1: BROKEN' : 'Bulb 1 (3.0V SUPER BRIGHT!)'}
+            </text>
+          </g>
+
+          {/* Parallel Bulb 2 (Branch 2 — ALWAYS BLAZING BRIGHT!) */}
+          <g transform="translate(784, 258)">
+            <circle cx="0" cy="0" r="48" fill="#FACC15" opacity="0.52" />
+            <circle cx="0" cy="0" r="26" fill="#FEF08A" stroke="#FFFFFF" strokeWidth="3.5" />
+            <text x="0" y="8" textAnchor="middle" fontSize="24">💡</text>
+            <text x="0" y="46" textAnchor="middle" fill="#86EFAC" fontSize="12" fontWeight="900">
+              {bulb1Broken ? 'Bulb 2: STAYS SUPER BRIGHT!' : 'Bulb 2 (3.0V SUPER BRIGHT!)'}
+            </text>
+          </g>
+
+          {/* Parallel Status Card */}
+          <rect x="538" y="410" width="412" height="58" rx="14" fill="#14532D" stroke="#4ADE80" strokeWidth="2" />
+          <text x="744" y="435" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="900">
+            {!bulb1Broken
+              ? lang === 'id' ? '✨ Keduanya SANGAT TERANG (Masing-Masing 3,0V!)' : '✨ Both SUPER BRIGHT (Full 3.0V Each!)'
+              : lang === 'id' ? '✅ LAMPU 2 TETAP MENYALA TERANG!' : '✅ BULB 2 STAYS BLAZING BRIGHT!'}
+          </text>
+          <text x="744" y="456" textAnchor="middle" fill="#BBF7D0" fontSize="11.5" fontWeight="700">
+            {lang === 'id' ? 'Cabang 2 tetap membentuk rangkaian tertutup mandiri.' : 'Branch 2 remains a complete independent closed loop.'}
+          </text>
+
+          {/* 4 INTERACTIVE NUMBERED PINS */}
+          {[
+            { k: 's-dim' as SpPin, x: 146, y: 126, n: '1', c: '#D97706' },
+            { k: 's-fail' as SpPin, x: 404, y: 266, n: '2', c: '#DC2626' },
+            { k: 'p-bright' as SpPin, x: 688, y: 126, n: '3', c: '#0284C7' },
+            { k: 'p-live' as SpPin, x: 894, y: 318, n: '4', c: '#16A34A' },
+          ].map((p) => (
+            <g key={p.k} onClick={() => setPin(p.k)} className="cursor-pointer">
+              <circle cx={p.x} cy={p.y} r="19" fill="#FFFFFF" fillOpacity="0.4" />
+              <circle cx={p.x} cy={p.y} r="13" fill={pin === p.k ? '#EE7B24' : p.c} stroke="#FFFFFF" strokeWidth="2.8" />
+              <text x={p.x} y={p.y + 5} textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">{p.n}</text>
+            </g>
+          ))}
+
+          {/* Bottom Summary Ribbon */}
+          <rect x="24" y="512" width="952" height="38" rx="19" fill="#1E293B" stroke="#4ADE80" strokeWidth="1.8" />
+          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
+            {lang === 'id'
+              ? '🏠 Kesimpulan: Seri hemat kabel tapi 1 putus semua mati • Paralel terang penuh & mandiri (dipakai di rumah & lampu jalan!)'
+              : '🏠 Key Takeaway: Series saves wire yet 1 fault kills all • Parallel gives full brightness & independence (used in homes!)'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['s-dim', 's-fail', 'p-bright', 'p-live'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
   switch (diagramId) {
     case 'plant-organs-types':
@@ -5903,6 +6574,12 @@ export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
       return <BodyDigestiveCutaway3DDiagram lang={lang} />;
     case 'body-heart-cutaway-3d':
       return <BodyHeartCutaway3DDiagram lang={lang} />;
+    case 'elec-cable-cutaway-3d':
+      return <ElecCableCutaway3DDiagram lang={lang} />;
+    case 'elec-symbols-3d':
+      return <ElecSymbols3DDiagram lang={lang} />;
+    case 'elec-series-parallel-3d':
+      return <ElecSeriesParallel3DDiagram lang={lang} />;
     default:
       return null;
   }
