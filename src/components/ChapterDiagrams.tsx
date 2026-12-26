@@ -827,6 +827,428 @@ const PlantLifeCycleDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
   );
 };
 
+// =========================================================================
+// 5. CHAPTER 2 — 3D CUTAWAY PARTICLE MODEL TRIO (SOLID, LIQUID & GAS)
+// =========================================================================
+const MatterParticles3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  const [selected, setSelected] = useState<'solid' | 'liquid' | 'gas'>('solid');
+
+  const META = {
+    solid: {
+      emoji: '🧊',
+      title: { en: 'SOLID (Zat Padat)', id: 'ZAT PADAT (Solid)' },
+      desc: {
+        en: 'Particles pack tightly in rigid 3D lattice rows and only vibrate in place → Fixed shape, fixed volume, cannot be compressed!',
+        id: 'Partikel tersusun sangat rapat teratur dalam kisi 3D dan hanya bergetar di tempat → Bentuk tetap, volume tetap, tidak bisa dimampatkan!',
+      },
+    },
+    liquid: {
+      emoji: '💧',
+      title: { en: 'LIQUID (Zat Cair)', id: 'ZAT CAIR (Liquid)' },
+      desc: {
+        en: 'Particles remain close together yet slide & roll smoothly past one another → Flows to fit its container while keeping a fixed volume!',
+        id: 'Partikel tetap berdekatan namun saling meluncur bebas → Mengalir mengikuti bentuk wadah dengan volume tetap!',
+      },
+    },
+    gas: {
+      emoji: '💨',
+      title: { en: 'GAS (Zat Gas)', id: 'ZAT GAS (Gas)' },
+      desc: {
+        en: 'Particles zoom rapidly far apart with huge empty gaps between them → Fills any room and can be squeezed (compressed) easily!',
+        id: 'Partikel melesat bebas berjauhan dengan ruang kosong besar di antaranya → Mengisi seluruh ruang dan mudah dimampatkan!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          ⚛️ <Bi inline lang={lang} text={{ en: '3D Cutaway Particle Chambers — Tap Any State to Inspect!', id: 'Tabung 3D Cutaway Model Partikel — Ketuk Wujud untuk Detail!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1FA] text-[#1D476E] border border-[#224E7A]/40">
+          Cambridge 4Cm.02
+        </span>
+      </div>
+
+      <svg viewBox="0 0 780 285" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-gradient-to-b from-[#FFFDF7] to-[#EEF4F8] select-none">
+        <defs>
+          <linearGradient id="ch2Glass" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#BAE6FD" stopOpacity="0.45" />
+            <stop offset="20%" stopColor="#FFFFFF" stopOpacity="0.65" />
+            <stop offset="55%" stopColor="#E2E8F0" stopOpacity="0.18" />
+            <stop offset="88%" stopColor="#BAE6FD" stopOpacity="0.42" />
+            <stop offset="100%" stopColor="#7DD3FC" stopOpacity="0.55" />
+          </linearGradient>
+          <radialGradient id="ch2IceBall" cx="32%" cy="28%" r="68%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="48%" stopColor="#7DD3FC" />
+            <stop offset="100%" stopColor="#0369A1" />
+          </radialGradient>
+          <radialGradient id="ch2LiqBall" cx="32%" cy="28%" r="68%">
+            <stop offset="0%" stopColor="#E0F2FE" />
+            <stop offset="48%" stopColor="#38BDF8" />
+            <stop offset="100%" stopColor="#1D4ED8" />
+          </radialGradient>
+          <radialGradient id="ch2GasBall" cx="32%" cy="28%" r="68%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="48%" stopColor="#FDE047" />
+            <stop offset="100%" stopColor="#EA580C" />
+          </radialGradient>
+          <filter id="ch2Shadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="6" stdDeviation="4" floodColor="#1E293B" floodOpacity="0.18" />
+          </filter>
+        </defs>
+
+        {/* CHAMBER 1: SOLID */}
+        <g onClick={() => setSelected('solid')} className="cursor-pointer" filter="url(#ch2Shadow)">
+          <rect x="24" y="14" width="224" height="256" rx="20" fill={selected === 'solid' ? '#E3F1FA' : '#FFFFFF'} stroke={selected === 'solid' ? '#EE7B24' : '#1F2933'} strokeWidth={selected === 'solid' ? 3.5 : 2} />
+          <text x="136" y="42" textAnchor="middle" fill="#1D476E" fontSize="15" fontWeight="900">🧊 SOLID (Padat)</text>
+          {/* 3D Glass Beaker */}
+          <ellipse cx="136" cy="70" rx="68" ry="12" fill="#E0F2FE" stroke="#64748B" strokeWidth="2" />
+          <path d="M68,70 L68,214 A68,12 0 0,0 204,214 L204,70 Z" fill="url(#ch2Glass)" stroke="#64748B" strokeWidth="2" />
+          {/* 3D Isometric Ice Cube inside */}
+          <polygon points="88,118 176,118 190,104 102,104" fill="#E0F2FE" stroke="#38BDF8" strokeWidth="1.5" />
+          <rect x="88" y="118" width="88" height="92" rx="6" fill="#BAE6FD" fillOpacity="0.48" stroke="#0284C7" strokeWidth="2" />
+          {/* Tight 4x4 Solid Lattice Spheres */}
+          {Array.from({ length: 16 }).map((_, i) => (
+            <circle key={i} cx={102 + (i % 4) * 20} cy={132 + Math.floor(i / 4) * 20} r="8.5" fill="url(#ch2IceBall)" stroke="#0C4A6E" strokeWidth="0.9" />
+          ))}
+          <rect x="76" y="76" width="8" height="128" rx="4" fill="#FFFFFF" opacity="0.45" />
+          <text x="136" y="252" textAnchor="middle" fill="#334155" fontSize="11.5" fontWeight="800">
+            {lang === 'id' ? 'Rapat • Bentuk & Volume Tetap' : 'Locked Rows • Fixed Shape'}
+          </text>
+        </g>
+
+        {/* CHAMBER 2: LIQUID */}
+        <g onClick={() => setSelected('liquid')} className="cursor-pointer" filter="url(#ch2Shadow)">
+          <rect x="278" y="14" width="224" height="256" rx="20" fill={selected === 'liquid' ? '#E3F1FA' : '#FFFFFF'} stroke={selected === 'liquid' ? '#EE7B24' : '#1F2933'} strokeWidth={selected === 'liquid' ? 3.5 : 2} />
+          <text x="390" y="42" textAnchor="middle" fill="#0369A1" fontSize="15" fontWeight="900">💧 LIQUID (Cair)</text>
+          <ellipse cx="390" cy="70" rx="68" ry="12" fill="#E0F2FE" stroke="#64748B" strokeWidth="2" />
+          <path d="M322,70 L322,214 A68,12 0 0,0 458,214 L458,70 Z" fill="url(#ch2Glass)" stroke="#64748B" strokeWidth="2" />
+          {/* Flowing Liquid Volume + Meniscus */}
+          <path d="M325,134 L325,213 A65,11 0 0,0 455,213 L455,134 Z" fill="#38BDF8" fillOpacity="0.38" />
+          <ellipse cx="390" cy="134" rx="65" ry="10" fill="#7DD3FC" fillOpacity="0.6" stroke="#0284C7" strokeWidth="1.5" />
+          {/* Close Sliding Liquid Spheres */}
+          {[
+            [342, 152], [368, 148], [394, 154], [420, 149], [440, 158],
+            [338, 176], [363, 172], [388, 179], [414, 173], [438, 180],
+            [346, 200], [372, 204], [398, 201], [424, 203],
+          ].map(([lx, ly], i) => (
+            <circle key={i} cx={lx} cy={ly} r="8.5" fill="url(#ch2LiqBall)" stroke="#1E3A8A" strokeWidth="0.9" className="animate-pulse" />
+          ))}
+          <rect x="330" y="76" width="8" height="128" rx="4" fill="#FFFFFF" opacity="0.45" />
+          <text x="390" y="252" textAnchor="middle" fill="#334155" fontSize="11.5" fontWeight="800">
+            {lang === 'id' ? 'Meluncur • Mengikuti Wadah' : 'Sliding Close • Fits Cup'}
+          </text>
+        </g>
+
+        {/* CHAMBER 3: GAS */}
+        <g onClick={() => setSelected('gas')} className="cursor-pointer" filter="url(#ch2Shadow)">
+          <rect x="532" y="14" width="224" height="256" rx="20" fill={selected === 'gas' ? '#FFF8D6' : '#FFFFFF'} stroke={selected === 'gas' ? '#EE7B24' : '#1F2933'} strokeWidth={selected === 'gas' ? 3.5 : 2} />
+          <text x="644" y="42" textAnchor="middle" fill="#B45309" fontSize="15" fontWeight="900">💨 GAS (Gas)</text>
+          {/* Sealed 3D Glass Jar with Lid */}
+          <ellipse cx="644" cy="70" rx="68" ry="12" fill="#FEF08A" fillOpacity="0.45" stroke="#B45309" strokeWidth="2.5" />
+          <path d="M576,70 L576,214 A68,12 0 0,0 712,214 L712,70 Z" fill="url(#ch2Glass)" stroke="#64748B" strokeWidth="2" />
+          {/* Fast Zooming Gas Spheres with Motion Trails */}
+          {[
+            [604, 104, -14, 10], [678, 108, 14, 10], [634, 138, -12, 10],
+            [688, 162, 12, 8], [598, 178, -10, 10], [652, 198, 14, -8],
+          ].map(([gx, gy, dx, dy], i) => (
+            <g key={i} className="animate-pulse">
+              <line x1={gx} y1={gy} x2={gx + dx} y2={gy + dy} stroke="#F59E0B" strokeWidth="2.5" strokeLinecap="round" opacity="0.65" />
+              <circle cx={gx} cy={gy} r="8" fill="url(#ch2GasBall)" stroke="#9A3412" strokeWidth="1" />
+            </g>
+          ))}
+          <rect x="584" y="76" width="8" height="128" rx="4" fill="#FFFFFF" opacity="0.45" />
+          <text x="644" y="252" textAnchor="middle" fill="#334155" fontSize="11.5" fontWeight="800">
+            {lang === 'id' ? 'Berjauhan • Mudah Ditekan' : 'Far Apart • Compressible!'}
+          </text>
+        </g>
+      </svg>
+
+      {/* Interactive Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] px-4 py-3 text-xs sm:text-sm font-semibold text-[#1F2933]">
+        <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+          {META[selected].emoji} {lang === 'id' ? META[selected].title.id : META[selected].title.en}:
+        </span>
+        <Bi inline lang={lang} text={META[selected].desc} />
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 6. CHAPTER 2 — INTERACTIVE 3D 6-WAY PHASE-CHANGE TRIANGLE
+// =========================================================================
+const MatterPhaseTriangleDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type PhaseKey = 'melt' | 'freeze' | 'evap' | 'cond' | 'subl' | 'depos';
+  const [active, setActive] = useState<PhaseKey>('melt');
+
+  const CHANGES: Record<PhaseKey, { heat: 'add' | 'remove'; label: { en: string; id: string }; example: { en: string; id: string } }> = {
+    melt: { heat: 'add', label: { en: '🔥 Melting (Mencair)', id: '🔥 Mencair (Padat → Cair)' }, example: { en: 'Solid absorbs heat → Ice cube melts at 0°C, butter & chocolate melt!', id: 'Zat padat menyerap kalor → Es mencair di 0°C, mentega & cokelat meleleh!' } },
+    freeze: { heat: 'remove', label: { en: '❄️ Freezing (Membeku)', id: '❄️ Membeku (Cair → Padat)' }, example: { en: 'Liquid releases heat → Water freezes at 0°C, melted wax & jelly harden!', id: 'Zat cair melepas kalor → Air membeku di 0°C, lilin & agar-agar mengeras!' } },
+    evap: { heat: 'add', label: { en: '🔥 Evaporation (Menguap)', id: '🔥 Menguap (Cair → Gas)' }, example: { en: 'Liquid absorbs heat → Wet clothes dry in sun; pure water boils at 100°C!', id: 'Zat cair menyerap kalor → Jemuran mengering; air murni mendidih di 100°C!' } },
+    cond: { heat: 'remove', label: { en: '❄️ Condensation (Mengembun)', id: '❄️ Mengembun (Gas → Cair)' }, example: { en: 'Gas releases heat → Morning dew on leaves, sky clouds & drops outside iced glass!', id: 'Gas melepas kalor → Embun pagi di daun, awan & titik air di luar gelas es!' } },
+    subl: { heat: 'add', label: { en: '🔥 Sublimation (Menyublim)', id: '🔥 Menyublim (Padat → Gas)' }, example: { en: 'Solid jumps straight to Gas → Camphor mothballs (kapur barus) & dry ice fog!', id: 'Padat langsung jadi Gas → Kapur barus di lemari mengecil & asap es kering!' } },
+    depos: { heat: 'remove', label: { en: '❄️ Deposition (Mengkristal)', id: '❄️ Mengkristal (Gas → Padat)' }, example: { en: 'Gas crystallizes straight to Solid → White freezer frost & snowflakes in cold clouds!', id: 'Gas langsung jadi kristal Padat → Bunga es di dinding freezer & butiran salju!' } },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FFFDF7] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🔺 <Bi inline lang={lang} text={{ en: 'Interactive 6-Way Phase-Change Triangle — Tap Any Process!', id: 'Segitiga 6 Perubahan Wujud Interaktif — Ketuk Prosesnya!' }} />
+        </span>
+        <div className="flex items-center gap-2 text-[11px] font-fun font-bold">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#FEE2E2] text-[#991B1B] border border-[#DC2626]/50">🔥 {lang === 'id' ? 'Menyerap Kalor' : 'Adding Heat'}</span>
+          <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#0369A1] border border-[#0284C7]/50">❄️ {lang === 'id' ? 'Melepas Kalor' : 'Removing Heat'}</span>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 760 325" className="w-full h-auto rounded-2xl border border-[#1F2933]/25 bg-gradient-to-b from-[#F5FAFE] via-[#FFFDF7] to-[#FAF5E8] select-none">
+        <defs>
+          <radialGradient id="triIce" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="55%" stopColor="#7DD3FC" />
+            <stop offset="100%" stopColor="#0284C7" />
+          </radialGradient>
+          <radialGradient id="triWater" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stopColor="#BAE6FD" />
+            <stop offset="55%" stopColor="#0EA5E9" />
+            <stop offset="100%" stopColor="#1D4ED8" />
+          </radialGradient>
+          <radialGradient id="triGas" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stopColor="#FEF9C3" />
+            <stop offset="60%" stopColor="#FDE047" />
+            <stop offset="100%" stopColor="#F59E0B" />
+          </radialGradient>
+          <filter id="triShadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="5" stdDeviation="4" floodColor="#1F2933" floodOpacity="0.18" />
+          </filter>
+        </defs>
+
+        {/* LEFT EDGE: SOLID <-> GAS (Sublimation / Deposition) */}
+        <line x1="176" y1="214" x2="318" y2="74" stroke="#EA580C" strokeWidth={active === 'subl' ? 6 : 3.5} strokeDasharray="8 6" className="animate-dash-flow" />
+        <line x1="336" y1="90" x2="196" y2="228" stroke="#0284C7" strokeWidth={active === 'depos' ? 6 : 3.5} strokeDasharray="8 6" className="animate-dash-flow" />
+
+        {/* RIGHT EDGE: LIQUID <-> GAS (Evaporation / Condensation) */}
+        <line x1="584" y1="214" x2="442" y2="74" stroke="#EA580C" strokeWidth={active === 'evap' ? 6 : 3.5} strokeDasharray="8 6" className="animate-dash-flow" />
+        <line x1="424" y1="90" x2="564" y2="228" stroke="#0284C7" strokeWidth={active === 'cond' ? 6 : 3.5} strokeDasharray="8 6" className="animate-dash-flow" />
+
+        {/* BOTTOM EDGE: SOLID <-> LIQUID (Melting / Freezing) */}
+        <line x1="215" y1="252" x2="545" y2="252" stroke="#EA580C" strokeWidth={active === 'melt' ? 6 : 3.5} strokeDasharray="8 6" className="animate-dash-flow" />
+        <line x1="545" y1="286" x2="215" y2="286" stroke="#0284C7" strokeWidth={active === 'freeze' ? 6 : 3.5} strokeDasharray="8 6" className="animate-dash-flow" />
+
+        {/* 3 SCULPTED 3D STATE NODES */}
+        {/* TOP: GAS */}
+        <g transform="translate(380, 58)" filter="url(#triShadow)">
+          <rect x="-86" y="-42" width="172" height="84" rx="22" fill="#FFFDF7" stroke="#D97706" strokeWidth="3" />
+          <circle cx="-18" cy="-8" r="16" fill="url(#triGas)" opacity="0.85" />
+          <circle cx="4" cy="-14" r="20" fill="url(#triGas)" />
+          <circle cx="24" cy="-6" r="14" fill="url(#triGas)" opacity="0.9" />
+          <text x="0" y="29" textAnchor="middle" fill="#92400E" fontSize="14" fontWeight="900">💨 GAS (Uap)</text>
+        </g>
+
+        {/* BOTTOM-LEFT: SOLID */}
+        <g transform="translate(128, 265)" filter="url(#triShadow)">
+          <rect x="-88" y="-44" width="176" height="88" rx="22" fill="#FFFDF7" stroke="#0284C7" strokeWidth="3" />
+          <polygon points="-24,-24 14,-24 24,-34 -14,-34" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.5" />
+          <rect x="-24" y="-24" width="38" height="32" rx="4" fill="url(#triIce)" stroke="#0369A1" strokeWidth="1.8" />
+          <polygon points="14,-24 24,-34 24,-2 14,8" fill="#38BDF8" stroke="#0369A1" strokeWidth="1.5" />
+          <text x="0" y="31" textAnchor="middle" fill="#0C4A6E" fontSize="14" fontWeight="900">🧊 SOLID (Padat)</text>
+        </g>
+
+        {/* BOTTOM-RIGHT: LIQUID */}
+        <g transform="translate(632, 265)" filter="url(#triShadow)">
+          <rect x="-88" y="-44" width="176" height="88" rx="22" fill="#FFFDF7" stroke="#1D4ED8" strokeWidth="3" />
+          <path d="M0,-36 C16,-14 22,-4 22,2 A22,18 0 0,1 -22,2 C-22,-4 -16,-14 0,-36 Z" fill="url(#triWater)" stroke="#1E3A8A" strokeWidth="1.8" />
+          <text x="0" y="31" textAnchor="middle" fill="#1E3A8A" fontSize="14" fontWeight="900">💧 LIQUID (Cair)</text>
+        </g>
+
+        {/* 6 CLICKABLE PHASE-CHANGE PILLS */}
+        {/* Sublimation (outer left) */}
+        <g onClick={() => setActive('subl')} className="cursor-pointer">
+          <rect x="28" y="102" width="176" height="32" rx="16" fill={active === 'subl' ? '#EA580C' : '#FEE2E2'} stroke="#991B1B" strokeWidth="2" />
+          <text x="116" y="123" textAnchor="middle" fill={active === 'subl' ? '#FFFFFF' : '#991B1B'} fontSize="11.5" fontWeight="900">
+            🔥 {lang === 'id' ? 'Menyublim ↑' : 'Sublimation ↑'}
+          </text>
+        </g>
+
+        {/* Deposition (inner left) */}
+        <g onClick={() => setActive('depos')} className="cursor-pointer">
+          <rect x="192" y="152" width="172" height="32" rx="16" fill={active === 'depos' ? '#0284C7' : '#E0F2FE'} stroke="#0369A1" strokeWidth="2" />
+          <text x="278" y="173" textAnchor="middle" fill={active === 'depos' ? '#FFFFFF' : '#0369A1'} fontSize="11.5" fontWeight="900">
+            ❄️ {lang === 'id' ? 'Mengkristal ↓' : 'Deposition ↓'}
+          </text>
+        </g>
+
+        {/* Evaporation (outer right) */}
+        <g onClick={() => setActive('evap')} className="cursor-pointer">
+          <rect x="556" y="102" width="176" height="32" rx="16" fill={active === 'evap' ? '#EA580C' : '#FEE2E2'} stroke="#991B1B" strokeWidth="2" />
+          <text x="644" y="123" textAnchor="middle" fill={active === 'evap' ? '#FFFFFF' : '#991B1B'} fontSize="11.5" fontWeight="900">
+            🔥 {lang === 'id' ? 'Menguap ↑' : 'Evaporation ↑'}
+          </text>
+        </g>
+
+        {/* Condensation (inner right) */}
+        <g onClick={() => setActive('cond')} className="cursor-pointer">
+          <rect x="396" y="152" width="172" height="32" rx="16" fill={active === 'cond' ? '#0284C7' : '#E0F2FE'} stroke="#0369A1" strokeWidth="2" />
+          <text x="482" y="173" textAnchor="middle" fill={active === 'cond' ? '#FFFFFF' : '#0369A1'} fontSize="11.5" fontWeight="900">
+            ❄️ {lang === 'id' ? 'Mengembun ↓' : 'Condensation ↓'}
+          </text>
+        </g>
+
+        {/* Melting (bottom upper) */}
+        <g onClick={() => setActive('melt')} className="cursor-pointer">
+          <rect x="292" y="232" width="176" height="32" rx="16" fill={active === 'melt' ? '#EA580C' : '#FEE2E2'} stroke="#991B1B" strokeWidth="2" />
+          <text x="380" y="253" textAnchor="middle" fill={active === 'melt' ? '#FFFFFF' : '#991B1B'} fontSize="11.5" fontWeight="900">
+            🔥 {lang === 'id' ? 'Mencair →' : 'Melting →'}
+          </text>
+        </g>
+
+        {/* Freezing (bottom lower) */}
+        <g onClick={() => setActive('freeze')} className="cursor-pointer">
+          <rect x="292" y="272" width="176" height="32" rx="16" fill={active === 'freeze' ? '#0284C7' : '#E0F2FE'} stroke="#0369A1" strokeWidth="2" />
+          <text x="380" y="293" textAnchor="middle" fill={active === 'freeze' ? '#FFFFFF' : '#0369A1'} fontSize="11.5" fontWeight="900">
+            ❄️ {lang === 'id' ? '← Membeku' : '← Freezing'}
+          </text>
+        </g>
+      </svg>
+
+      {/* Live Selected Phase-Change Detail Box */}
+      <div
+        className={`rounded-xl border-2 px-4 py-3 text-xs sm:text-sm font-semibold ${
+          CHANGES[active].heat === 'add'
+            ? 'bg-[#FFF0DB] border-[#EA580C] text-[#7C2D12]'
+            : 'bg-[#E3F1FA] border-[#0284C7] text-[#0C4A6E]'
+        }`}
+      >
+        <span className="font-fun font-bold mr-1.5">
+          {lang === 'id' ? CHANGES[active].label.id : CHANGES[active].label.en}:
+        </span>
+        <Bi inline lang={lang} text={CHANGES[active].example} />
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 7. CHAPTER 2 — 3D CUTAWAY DISSOLVING & FILTRATION CHEMISTRY LAB DIAGRAM
+// =========================================================================
+const MatterDissolveFilterDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🧪 <Bi inline lang={lang} text={{ en: '3D Cutaway Lab: Dissolving (Mass Conserved!) vs. Filtration', id: 'Lab 3D Cutaway: Pelarutan (Massa Kekal!) vs. Penyaringan (Filtrasi)' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34]/40">
+          Cambridge 5Cc.04 & 5Cm.02
+        </span>
+      </div>
+
+      <svg viewBox="0 0 780 285" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-gradient-to-b from-[#FFFDF7] to-[#F2F6FA] select-none">
+        <defs>
+          <linearGradient id="flaskGlass3d" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#BAE6FD" stopOpacity="0.4" />
+            <stop offset="25%" stopColor="#FFFFFF" stopOpacity="0.65" />
+            <stop offset="75%" stopColor="#E0F2FE" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#7DD3FC" stopOpacity="0.48" />
+          </linearGradient>
+          <radialGradient id="saltCrystal3d" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="65%" stopColor="#FEF08A" />
+            <stop offset="100%" stopColor="#F59E0B" />
+          </radialGradient>
+        </defs>
+
+        {/* Center divider */}
+        <line x1="390" y1="16" x2="390" y2="270" stroke="#94A3B8" strokeWidth="2" strokeDasharray="6 6" />
+
+        {/* LEFT PANEL: DISSOLVING & MASS CONSERVATION */}
+        <text x="195" y="34" textAnchor="middle" fill="#1D476E" fontSize="14.5" fontWeight="900">
+          🥤 {lang === 'id' ? '1. Melarut (Solute + Solvent)' : '1. Dissolving (Solute + Solvent)'}
+        </text>
+
+        {/* Spoon dropping salt */}
+        <path d="M198,54 L268,46" stroke="#B45309" strokeWidth="6" strokeLinecap="round" />
+        <ellipse cx="188" cy="56" rx="16" ry="7" fill="#D97706" stroke="#78350F" strokeWidth="1.8" />
+        <circle cx="184" cy="72" r="3" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1" />
+        <circle cx="192" cy="84" r="3" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1" />
+        <circle cx="186" cy="96" r="3" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1" />
+        <text x="276" y="54" fill="#92400E" fontSize="11" fontWeight="900">10 g Salt</text>
+
+        {/* Beaker of Water Solution */}
+        <ellipse cx="190" cy="98" rx="64" ry="11" fill="#E0F2FE" stroke="#475569" strokeWidth="2" />
+        <path d="M126,98 L126,214 A64,11 0 0,0 254,214 L254,98 Z" fill="url(#flaskGlass3d)" stroke="#475569" strokeWidth="2" />
+        <path d="M129,128 L129,213 A61,10 0 0,0 251,213 L251,128 Z" fill="#38BDF8" fillOpacity="0.42" />
+        <ellipse cx="190" cy="128" rx="61" ry="9" fill="#7DD3FC" fillOpacity="0.6" />
+
+        {/* Dispersed dissolved solute particles inside solution */}
+        {[[152, 152], [186, 146], [220, 158], [164, 182], [202, 178], [232, 192], [148, 200], [184, 202]].map(([sx, sy], i) => (
+          <circle key={i} cx={sx} cy={sy} r="4.5" fill="url(#saltCrystal3d)" stroke="#B45309" strokeWidth="0.8" />
+        ))}
+
+        {/* Digital Mass Balance Base */}
+        <rect x="96" y="218" width="188" height="36" rx="10" fill="#1E293B" stroke="#0F172A" strokeWidth="2" />
+        <rect x="134" y="225" width="112" height="22" rx="6" fill="#10B981" />
+        <text x="190" y="241" textAnchor="middle" fill="#064E3B" fontSize="13.5" fontWeight="900">110.0 g ✓</text>
+        <text x="195" y="272" textAnchor="middle" fill="#334155" fontSize="11" fontWeight="800">
+          {lang === 'id' ? '100g Air + 10g Garam = 110g (Massa Kekal!)' : '100g Water + 10g Salt = 110g (Mass Conserved!)'}
+        </text>
+
+        {/* RIGHT PANEL: 3D CUTAWAY FILTRATION FUNNEL + CONICAL FLASK */}
+        <text x="585" y="34" textAnchor="middle" fill="#1D5A20" fontSize="14.5" fontWeight="900">
+          ☕ {lang === 'id' ? '2. Penyaringan (Filtrasi Pasir + Air)' : '2. Filtration (Sand + Water)'}
+        </text>
+
+        {/* Cutaway 3D Glass Funnel + Folded White Filter Paper */}
+        <polygon points="498,64 632,64 576,144 554,144" fill="url(#flaskGlass3d)" stroke="#475569" strokeWidth="2.5" />
+        <rect x="556" y="144" width="18" height="34" fill="url(#flaskGlass3d)" stroke="#475569" strokeWidth="2" />
+        {/* White Filter Paper Cone Inside Cutaway */}
+        <polygon points="508,68 622,68 572,138 558,138" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.8" />
+        {/* Trapped Insoluble Golden-Brown Sand Residue on Filter Paper! */}
+        <path d="M528,96 Q565,86 602,96 L572,134 L558,134 Z" fill="#D97706" opacity="0.82" />
+        {[[544, 104], [558, 100], [574, 102], [588, 106], [552, 114], [568, 116], [580, 114], [564, 126]].map(([px, py], i) => (
+          <circle key={i} cx={px} cy={py} r="3.5" fill="#78350F" />
+        ))}
+
+        {/* Clean Pure Water Droplets Dripping Out */}
+        <circle cx="565" cy="186" r="4.5" fill="#38BDF8" className="animate-pulse" />
+        <circle cx="565" cy="202" r="4.5" fill="#0EA5E9" />
+
+        {/* Conical Erlenmeyer Flask catching Clear Filtrate */}
+        <path d="M546,162 L584,162 L628,246 A12,10 0 0,1 616,256 L514,256 A12,10 0 0,1 502,246 Z" fill="url(#flaskGlass3d)" stroke="#475569" strokeWidth="2.5" />
+        <path d="M524,214 L606,214 L624,247 A8,6 0 0,1 616,254 L514,254 A8,6 0 0,1 506,247 Z" fill="#38BDF8" fillOpacity="0.45" />
+
+        {/* Precision Labels Right Side */}
+        <line x1="600" y1="104" x2="646" y2="96" stroke="#92400E" strokeWidth="2" />
+        <rect x="646" y="78" width="122" height="36" rx="10" fill="#FEF3C7" stroke="#D97706" strokeWidth="2" />
+        <text x="707" y="95" textAnchor="middle" fill="#92400E" fontSize="11" fontWeight="900">
+          {lang === 'id' ? 'Residu (Pasir)' : 'Residue (Sand)'}
+        </text>
+        <text x="707" y="109" textAnchor="middle" fill="#78350F" fontSize="9.5" fontWeight="700">
+          {lang === 'id' ? 'Tertahan di kertas' : 'Trapped on paper'}
+        </text>
+
+        <line x1="612" y1="234" x2="646" y2="228" stroke="#0284C7" strokeWidth="2" />
+        <rect x="646" y="210" width="122" height="36" rx="10" fill="#E0F2FE" stroke="#0284C7" strokeWidth="2" />
+        <text x="707" y="227" textAnchor="middle" fill="#0369A1" fontSize="11" fontWeight="900">
+          {lang === 'id' ? 'Filtrat (Air)' : 'Clear Filtrate'}
+        </text>
+        <text x="707" y="241" textAnchor="middle" fill="#0C4A6E" fontSize="9.5" fontWeight="700">
+          {lang === 'id' ? 'Lolos jernih!' : 'Pure liquid drips!'}
+        </text>
+
+        <text x="585" y="274" textAnchor="middle" fill="#1D5A20" fontSize="10.2" fontWeight="800">
+          {lang === 'id' ? 'Filtrasi: padat tak larut • Garam larut: Penguapan!' : 'Filtration: insoluble solids • Dissolved salt: Evaporation!'}
+        </text>
+      </svg>
+    </div>
+  );
+};
+
 export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
   switch (diagramId) {
     case 'plant-organs-types':
@@ -837,6 +1259,12 @@ export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
       return <FlowerAnatomyDiagram lang={lang} />;
     case 'plant-life-cycle':
       return <PlantLifeCycleDiagram lang={lang} />;
+    case 'matter-particles-3d':
+      return <MatterParticles3DDiagram lang={lang} />;
+    case 'matter-phase-triangle-3d':
+      return <MatterPhaseTriangleDiagram lang={lang} />;
+    case 'matter-dissolve-filter-3d':
+      return <MatterDissolveFilterDiagram lang={lang} />;
     default:
       return null;
   }
