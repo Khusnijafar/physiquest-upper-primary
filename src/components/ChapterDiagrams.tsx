@@ -4264,6 +4264,749 @@ const EcoWaterCycle3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
   );
 };
 
+// =========================================================================
+// 23. CHAPTER 8 — VOLUMETRIC 3D CUTAWAY EARTH CORE & GEOMAGNETIC SHIELD
+// =========================================================================
+const MagEarthField3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type EarthPin = 'core' | 'field' | 'compass' | 'shield';
+  const [pin, setPin] = useState<EarthPin>('core');
+
+  const PINS: Record<
+    EarthPin,
+    { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }
+  > = {
+    core: {
+      emoji: '🔥',
+      title: { en: '1. Swirling Liquid Iron Outer Core (Geodynamo)', id: '1. Inti Luar Besi Cair Berputar (Geodinamo)' },
+      desc: {
+        en: 'Deep beneath the crust and orange mantle, a spinning ocean of molten liquid iron & nickel acts like a giant natural electrical dynamo — generating Earth’s magnetic field!',
+        id: 'Jauh di bawah kerak dan mantel Bumi, lautan besi-nikel cair panas yang berputar bekerja bak dinamo raksasa penghasil medan magnet Bumi!',
+      },
+    },
+    field: {
+      emoji: '🌀',
+      title: { en: '2. Invisible 3D Magnetic Field Lines', id: '2. Garis Medan Magnet 3D Tak Terlihat' },
+      desc: {
+        en: 'Invisible magnetic arcs loop symmetrically around the entire planet! Fun science twist: Geographic North acts magnetically like a South pole — attracting every compass North tip!',
+        id: 'Garis gaya magnet melengkung simetris mengelilingi seluruh Bumi! Fakta uniknya: Utara Geografis bersifat seperti kutub Selatan magnet sehingga menarik ujung Utara kompas!',
+      },
+    },
+    compass: {
+      emoji: '🧭',
+      title: { en: '3. Compass Needle Aligns North–South', id: '3. Jarum Kompas Selalu Mengarah Utara–Selatan' },
+      desc: {
+        en: 'Inside every compass is a tiny floating magnet! Its red North tip swings automatically along Earth’s field lines to guide hikers, ships, and migrating sea turtles!',
+        id: 'Di dalam kompas terdapat magnet jarum ringan yang otomatis sejajar mengikuti garis medan magnet Bumi — memandu pendaki, kapal, dan penyu laut!',
+      },
+    },
+    shield: {
+      emoji: '🛡️',
+      title: { en: '4. Solar Wind Shield & Glowing Auroras', id: '4. Perisai Angin Matahari & Cahaya Aurora' },
+      desc: {
+        en: 'Earth’s geomagnetic field deflects harmful high-energy solar wind particles safely around our atmosphere — and near the poles paints dazzling green & purple Auroras!',
+        id: 'Medan magnet Bumi menangkis radiasi angin matahari berbahaya menjauhi atmosfer kita — dan di dekat kutub menciptakan cahaya Aurora hijau-ungu yang indah!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🌍 <Bi inline lang={lang} text={{ en: '3D Cutaway Earth Core & Geomagnetic Shield — Tap Pins 1–4!', id: 'Potongan 3D Inti Bumi & Medan Magnet — Ketuk Pin 1–4!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34]/40">
+          Merdeka Kls 5 Bab 3 • Geodynamo
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#0B162C] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <defs>
+            <radialGradient id="magSpaceBg" cx="50%" cy="50%" r="72%">
+              <stop offset="0%" stopColor="#162E52" />
+              <stop offset="60%" stopColor="#0D1E3A" />
+              <stop offset="100%" stopColor="#071022" />
+            </radialGradient>
+            <radialGradient id="magSunSide" cx="0%" cy="50%" r="100%">
+              <stop offset="0%" stopColor="#FDE047" stopOpacity="0.9" />
+              <stop offset="45%" stopColor="#F59E0B" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="magEarthOcean" cx="35%" cy="32%" r="68%">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="55%" stopColor="#0284C7" />
+              <stop offset="100%" stopColor="#0C4A6E" />
+            </radialGradient>
+            <radialGradient id="magMantle3d" cx="35%" cy="35%" r="70%">
+              <stop offset="0%" stopColor="#FB923C" />
+              <stop offset="65%" stopColor="#EA580C" />
+              <stop offset="100%" stopColor="#9A3412" />
+            </radialGradient>
+            <radialGradient id="magOuterCore3d" cx="40%" cy="40%" r="65%">
+              <stop offset="0%" stopColor="#FEF08A" />
+              <stop offset="55%" stopColor="#FACC15" />
+              <stop offset="100%" stopColor="#D97706" />
+            </radialGradient>
+            <radialGradient id="magInnerCore3d" cx="38%" cy="38%" r="65%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="65%" stopColor="#FEF9C3" />
+              <stop offset="100%" stopColor="#FDE047" />
+            </radialGradient>
+            <filter id="magGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="0" stdDeviation="6" floodColor="#38BDF8" floodOpacity="0.55" />
+            </filter>
+          </defs>
+
+          {/* Deep Space Starfield Backdrop */}
+          <rect x="0" y="0" width="1000" height="562" fill="url(#magSpaceBg)" />
+          {[
+            [62, 68, 2], [148, 224, 1.5], [186, 444, 2.2], [296, 86, 1.8], [344, 472, 1.6],
+            [642, 74, 2.1], [728, 466, 1.8], [912, 82, 2], [936, 336, 1.6], [858, 456, 2],
+            [424, 488, 1.5], [612, 492, 1.9], [774, 162, 1.4], [122, 344, 1.8],
+          ].map(([sx, sy, sr], idx) => (
+            <circle key={idx} cx={sx} cy={sy} r={sr} fill="#E0F2FE" opacity={idx % 2 === 0 ? 0.85 : 0.55} />
+          ))}
+
+          {/* Left Edge Solar Wind Glow + Deflected Golden Solar Wind Waves */}
+          <ellipse cx="0" cy="282" rx="138" ry="220" fill="url(#magSunSide)" />
+          <path d="M22,226 C118,226 178,220 228,176 C262,146 286,118 320,96" fill="none" stroke="#FACC15" strokeWidth="3.5" strokeDasharray="10 7" opacity="0.82" className="animate-dash-flow" />
+          <path d="M22,282 C108,282 162,276 206,246 C234,226 244,198 272,162" fill="none" stroke="#FDE047" strokeWidth="3.2" strokeDasharray="9 7" opacity="0.72" className="animate-dash-flow" />
+          <path d="M22,338 C118,338 178,344 228,388 C262,418 286,446 320,468" fill="none" stroke="#FACC15" strokeWidth="3.5" strokeDasharray="10 7" opacity="0.82" className="animate-dash-flow" />
+          {/* Glowing Cyan Magnetopause Shield Arc */}
+          <path d="M332,90 C196,154 196,410 332,474" fill="none" stroke="#38BDF8" strokeWidth="5" opacity="0.55" filter="url(#magGlow)" />
+
+          {/* SYMMETRIC 3D TOROIDAL GEOMAGNETIC FIELD ARCS (Looping Bottom -> Top) */}
+          <g fill="none" strokeLinecap="round">
+            {/* Left Side Loops */}
+            <path d="M510,434 C340,462 292,356 292,286 C292,216 340,110 510,138" stroke="#38BDF8" strokeWidth="3.2" strokeDasharray="10 7" opacity="0.88" className="animate-dash-flow" />
+            <path d="M510,436 C384,430 342,344 342,286 C342,228 384,142 510,136" stroke="#7DD3FC" strokeWidth="2.4" strokeDasharray="8 6" opacity="0.7" className="animate-dash-flow" />
+            {/* Right Side Loops */}
+            <path d="M510,434 C680,462 728,356 728,286 C728,216 680,110 510,138" stroke="#38BDF8" strokeWidth="3.2" strokeDasharray="10 7" opacity="0.88" className="animate-dash-flow" />
+            <path d="M510,436 C636,430 678,344 678,286 C678,228 636,142 510,136" stroke="#7DD3FC" strokeWidth="2.4" strokeDasharray="8 6" opacity="0.7" className="animate-dash-flow" />
+          </g>
+
+          {/* Shimmering Polar Aurora Crown */}
+          <path d="M456,138 Q510,112 564,138" fill="none" stroke="#4ADE80" strokeWidth="6" strokeLinecap="round" opacity="0.78" />
+          <path d="M472,146 Q510,126 548,146" fill="none" stroke="#A78BFA" strokeWidth="4" strokeLinecap="round" opacity="0.72" />
+
+          {/* ========================================================== */}
+          {/* SCULPTED 3D CUTAWAY PLANET EARTH (CX=510, CY=286, R=144) */}
+          {/* ========================================================== */}
+          <circle cx="510" cy="286" r="144" fill="url(#magEarthOcean)" stroke="#7DD3FC" strokeWidth="3" />
+          {/* Stylized Emerald Continents on Left/Upper Sphere */}
+          <path d="M402,212 C424,186 472,174 504,190 C492,216 474,238 446,246 C420,252 396,236 402,212 Z" fill="#22C55E" opacity="0.88" />
+          <path d="M376,282 C398,266 436,274 452,304 C462,334 446,374 422,382 C394,370 370,322 376,282 Z" fill="#16A34A" opacity="0.86" />
+          <ellipse cx="486" cy="252" rx="22" ry="11" fill="#4ADE80" opacity="0.85" />
+          <ellipse cx="470" cy="340" rx="18" ry="12" fill="#22C55E" opacity="0.82" />
+
+          {/* FRONT-RIGHT 90° GEOLOGICAL CUTAWAY SLICE */}
+          {/* Mantle Wedge */}
+          <path d="M510,286 L510,148 A138,138 0 0,1 648,286 L648,286 A138,138 0 0,1 510,424 Z" fill="url(#magMantle3d)" stroke="#7C2D12" strokeWidth="2.5" />
+          {/* Liquid Iron Outer Core (Swirling Geodynamo!) */}
+          <path d="M510,286 L510,196 A90,90 0 0,1 600,286 A90,90 0 0,1 510,376 Z" fill="url(#magOuterCore3d)" stroke="#92400E" strokeWidth="2.2" />
+          {/* Swirling Molten Iron Current Arcs */}
+          <path d="M532,226 A56,56 0 0,1 576,278" fill="none" stroke="#9A3412" strokeWidth="3" strokeDasharray="7 5" opacity="0.7" className="animate-dash-flow" />
+          <path d="M574,302 A56,56 0 0,1 530,348" fill="none" stroke="#9A3412" strokeWidth="3" strokeDasharray="7 5" opacity="0.7" className="animate-dash-flow" />
+          {/* Radiant Solid Inner Core */}
+          <circle cx="510" cy="286" r="42" fill="url(#magInnerCore3d)" stroke="#F59E0B" strokeWidth="2.5" />
+
+          {/* Subtle Internal Magnetic Axis Reference Bar */}
+          <rect x="496" y="218" width="28" height="68" rx="6" fill="#2563EB" fillOpacity="0.88" stroke="#FFFFFF" strokeWidth="2" />
+          <rect x="496" y="286" width="28" height="68" rx="6" fill="#DC2626" fillOpacity="0.88" stroke="#FFFFFF" strokeWidth="2" />
+          <text x="510" y="258" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">S</text>
+          <text x="510" y="326" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">N</text>
+
+          {/* Geographic Pole Mini-Tags */}
+          <rect x="454" y="96" width="112" height="26" rx="13" fill="#FFFDF7" stroke="#2563EB" strokeWidth="2" />
+          <text x="510" y="114" textAnchor="middle" fill="#1E3A8A" fontSize="12" fontWeight="900">
+            ↑ {lang === 'id' ? 'Utara Bumi' : 'Geo North'}
+          </text>
+          <rect x="450" y="446" width="120" height="26" rx="13" fill="#FFFDF7" stroke="#DC2626" strokeWidth="2" />
+          <text x="510" y="464" textAnchor="middle" fill="#991B1B" fontSize="12" fontWeight="900">
+            ↓ {lang === 'id' ? 'Selatan Bumi' : 'Geo South'}
+          </text>
+
+          {/* FLOATING 3D BRASS EXPLORER COMPASS (Right Side) */}
+          <g transform="translate(848, 266)">
+            <circle cx="0" cy="0" r="64" fill="#D97706" stroke="#FEF08A" strokeWidth="3.5" />
+            <circle cx="0" cy="0" r="54" fill="#FFFDF7" stroke="#1F2933" strokeWidth="2.5" />
+            <text x="0" y="-36" textAnchor="middle" fill="#DC2626" fontSize="15" fontWeight="900">N</text>
+            <text x="0" y="48" textAnchor="middle" fill="#1F2933" fontSize="14" fontWeight="900">S</text>
+            <text x="-40" y="5" textAnchor="middle" fill="#475569" fontSize="13" fontWeight="800">W</text>
+            <text x="40" y="5" textAnchor="middle" fill="#475569" fontSize="13" fontWeight="800">E</text>
+            {/* Magnetized Red/Blue Needle Pointing North */}
+            <polygon points="0,-32 -10,0 10,0" fill="#DC2626" stroke="#1F2933" strokeWidth="1.5" />
+            <polygon points="0,32 -10,0 10,0" fill="#2563EB" stroke="#1F2933" strokeWidth="1.5" />
+            <circle cx="0" cy="0" r="6" fill="#FACC15" stroke="#1F2933" strokeWidth="2" />
+          </g>
+
+          {/* ========================================================== */}
+          {/* NON-OVERLAPPING TOP TITLE, 4 CALLOUT BADGES & INTERACTIVE PINS */}
+          {/* ========================================================== */}
+          <rect x="206" y="10" width="588" height="36" rx="18" fill="#FFFDF7" fillOpacity="0.96" stroke="#38BDF8" strokeWidth="2.8" />
+          <text x="500" y="34" textAnchor="middle" fill="#0C4A6E" fontSize="16" fontWeight="900">
+            {lang === 'id' ? '🌍 POTONGAN 3D INTI BUMI & PERISAI MEDAN MAGNET' : '🌍 3D CUTAWAY EARTH CORE & GEOMAGNETIC SHIELD'}
+          </text>
+
+          {/* PIN 1: Liquid Iron Core */}
+          <g onClick={() => setPin('core')} className="cursor-pointer">
+            <line x1="684" y1="406" x2="564" y2="332" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" opacity="0.85" />
+            <line x1="684" y1="406" x2="564" y2="332" stroke="#F59E0B" strokeWidth="2.5" strokeLinecap="round" />
+            <rect x="684" y="386" width="286" height="40" rx="20" fill={pin === 'core' ? '#FEF3C7' : '#FFFDF7'} stroke={pin === 'core' ? '#EE7B24' : '#F59E0B'} strokeWidth="2.8" />
+            <text x="827" y="411" textAnchor="middle" fill="#92400E" fontSize="14" fontWeight="900">
+              🔥 {lang === 'id' ? '1. Inti Luar Besi Cair' : '1. Liquid Iron Outer Core'}
+            </text>
+            <circle cx="564" cy="332" r="20" fill="#FACC15" fillOpacity="0.45" />
+            <circle cx="564" cy="332" r="14" fill={pin === 'core' ? '#EE7B24' : '#D97706'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="564" y="337" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">1</text>
+          </g>
+
+          {/* PIN 2: Invisible Field Lines */}
+          <g onClick={() => setPin('field')} className="cursor-pointer">
+            <line x1="274" y1="396" x2="306" y2="316" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" opacity="0.85" />
+            <line x1="274" y1="396" x2="306" y2="316" stroke="#38BDF8" strokeWidth="2.5" strokeLinecap="round" />
+            <rect x="28" y="384" width="256" height="40" rx="20" fill={pin === 'field' ? '#E0F2FE' : '#FFFDF7'} stroke={pin === 'field' ? '#EE7B24' : '#0284C7'} strokeWidth="2.8" />
+            <text x="156" y="409" textAnchor="middle" fill="#0C4A6E" fontSize="14" fontWeight="900">
+              🌀 {lang === 'id' ? '2. Garis Medan Magnet' : '2. Magnetic Field Lines'}
+            </text>
+            <circle cx="306" cy="316" r="20" fill="#38BDF8" fillOpacity="0.45" />
+            <circle cx="306" cy="316" r="14" fill={pin === 'field' ? '#EE7B24' : '#0284C7'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="306" y="321" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">2</text>
+          </g>
+
+          {/* PIN 3: Compass Alignment */}
+          <g onClick={() => setPin('compass')} className="cursor-pointer">
+            <rect x="708" y="100" width="266" height="40" rx="20" fill={pin === 'compass' ? '#FEE2E2' : '#FFFDF7'} stroke={pin === 'compass' ? '#EE7B24' : '#DC2626'} strokeWidth="2.8" />
+            <text x="841" y="125" textAnchor="middle" fill="#991B1B" fontSize="14" fontWeight="900">
+              🧭 {lang === 'id' ? '3. Kompas → Utara Bumi' : '3. Compass Points North'}
+            </text>
+            <circle cx="848" cy="182" r="20" fill="#F87171" fillOpacity="0.45" />
+            <circle cx="848" cy="182" r="14" fill={pin === 'compass' ? '#EE7B24' : '#DC2626'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="848" y="187" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">3</text>
+          </g>
+
+          {/* PIN 4: Solar Shield & Aurora */}
+          <g onClick={() => setPin('shield')} className="cursor-pointer">
+            <line x1="186" y1="140" x2="242" y2="178" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" opacity="0.85" />
+            <line x1="186" y1="140" x2="242" y2="178" stroke="#4ADE80" strokeWidth="2.5" strokeLinecap="round" />
+            <rect x="28" y="100" width="276" height="40" rx="20" fill={pin === 'shield' ? '#DCFCE7' : '#FFFDF7'} stroke={pin === 'shield' ? '#EE7B24' : '#16A34A'} strokeWidth="2.8" />
+            <text x="166" y="125" textAnchor="middle" fill="#14532D" fontSize="14" fontWeight="900">
+              🛡️ {lang === 'id' ? '4. Perisai Surya & Aurora' : '4. Solar Shield & Aurora'}
+            </text>
+            <circle cx="242" cy="178" r="20" fill="#4ADE80" fillOpacity="0.45" />
+            <circle cx="242" cy="178" r="14" fill={pin === 'shield' ? '#EE7B24' : '#16A34A'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="242" y="183" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">4</text>
+          </g>
+
+          {/* Bottom Summary Ribbon */}
+          <rect x="28" y="512" width="944" height="38" rx="19" fill="#0F172A" fillOpacity="0.92" stroke="#38BDF8" strokeWidth="1.8" />
+          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
+            {lang === 'id'
+              ? '🌍 Inti Besi Cair Berputar → Medan Magnet Bumi → Memandu Kompas & Penyu + Menangkis Radiasi Matahari!'
+              : '🌍 Spinning Liquid Iron Core → Geomagnetic Field → Guides Compasses & Turtles + Shields Solar Wind!'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['core', 'field', 'compass', 'shield'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 24. CHAPTER 8 — INTERACTIVE 3D WORKSHOP: 3 WAYS TO MAKE A MAGNET + DOMAINS
+// =========================================================================
+const Mag3Ways3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  type MagMethod = 'stroke' | 'induction' | 'electro' | 'demag';
+  const [method, setMethod] = useState<MagMethod>('stroke');
+
+  const aligned = method !== 'demag';
+
+  const NOTES: Record<MagMethod, { en: string; id: string }> = {
+    stroke: {
+      en: 'Stroking ONE WAY repeatedly aligns internal domains! Rule: Starting end A = SAME pole (N), Final tip B = OPPOSITE pole (S)!',
+      id: 'Menggosok SEARAH berulang menata domain magnet! Aturan: Ujung awal A = kutub SAMA (U), ujung terakhir B = kutub BERLAWANAN (S)!',
+    },
+    induction: {
+      en: 'Holding a strong permanent magnet near soft iron temporarily lines up its domains — nearest tip gets OPPOSITE pole & lifts paperclips!',
+      id: 'Mendekatkan magnet tetap ke besi lunak membuat domainnya sejajar sementara — ujung terdekat jadi kutub BERLAWANAN & menarik klip!',
+    },
+    electro: {
+      en: 'DC battery current spiraling through coiled copper wire creates a powerful aligned magnetic field — disconnect battery to turn OFF!',
+      id: 'Arus listrik DC pada lilitan tembaga menciptakan medan magnet kuat — putus baterai untuk langsung mematikan kemagnetannya!',
+    },
+    demag: {
+      en: 'Extreme FIRE HEAT, repeated HAMMERING/DROPPING, or AC current violently shake domains back into chaos — destroying the magnet!',
+      id: 'DIBAKAR/panas ekstrem, DIPUKUL/dijatuhkan berulang, atau arus AC mengacak domain kembali berantakan — sifat magnet pun hilang!',
+    },
+  };
+
+  const randomAngles = [-145, 52, -78, 128, -22, 165, 92, -110, 34, -158];
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D5A20]">
+          🔬 <Bi inline lang={lang} text={{ en: 'Interactive 3D Magnet Workshop + Domain X-Ray!', id: 'Bengkel 3D Cara Membuat Magnet + X-Ray Domain!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E5F6DF] text-[#1D5A20] border border-[#3A7D34]/40">
+          Merdeka IPAS Kls 5 Bab 3
+        </span>
+      </div>
+
+      {/* 4 Mode Buttons */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(
+          [
+            { id: 'stroke', label: { en: '1. ✋ Stroking', id: '1. ✋ Menggosok' } },
+            { id: 'induction', label: { en: '2. 🧲 Induction', id: '2. 🧲 Induksi' } },
+            { id: 'electro', label: { en: '3. 🔋 Electromagnet', id: '3. 🔋 Elektromagnet' } },
+            { id: 'demag', label: { en: '4. 🔨 Demagnetize', id: '4. 🔨 Hilang Sifat' } },
+          ] as const
+        ).map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => setMethod(m.id)}
+            className={`px-2.5 py-2 min-h-[38px] rounded-xl font-fun font-bold text-xs border-2 border-[#1F2933] cursor-pointer transition ${
+              method === m.id
+                ? m.id === 'demag'
+                  ? 'bg-[#DC2626] text-white shadow-[3px_3px_0px_#1F2933]'
+                  : 'bg-[#3A7D34] text-white shadow-[3px_3px_0px_#1F2933]'
+                : 'bg-white hover:bg-[#FFF8D6]'
+            }`}
+          >
+            {lang === 'id' ? m.label.id : m.label.en}
+          </button>
+        ))}
+      </div>
+
+      <svg viewBox="0 0 780 326" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-gradient-to-b from-[#FFFDF7] to-[#F3EAD6] select-none">
+        <defs>
+          <linearGradient id="nailSteel3d" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#E2E8F0" />
+            <stop offset="45%" stopColor="#94A3B8" />
+            <stop offset="100%" stopColor="#475569" />
+          </linearGradient>
+        </defs>
+
+        {/* TOP WORKSHOP STAGE (y=12..214) */}
+        {method === 'stroke' && (
+          <g>
+            {/* One-Way Looping Stroke Path */}
+            <path
+              d="M232,126 L536,126 C578,126 576,42 418,42 L262,42 C202,42 198,108 228,124"
+              fill="none"
+              stroke="#EE7B24"
+              strokeWidth="4.5"
+              strokeDasharray="10 6"
+              className="animate-dash-flow"
+            />
+            <polygon points="416,126 398,117 398,135" fill="#EE7B24" />
+            <polygon points="354,42 372,33 372,51" fill="#EE7B24" />
+
+            {/* Moving Bar Magnet Tilted */}
+            <g transform="translate(362, 62) rotate(-28)">
+              <rect x="0" y="0" width="54" height="32" rx="5" fill="#2563EB" stroke="#1F2933" strokeWidth="2.5" />
+              <rect x="54" y="0" width="54" height="32" rx="5" fill="#DC2626" stroke="#1F2933" strokeWidth="2.5" />
+              <text x="27" y="22" textAnchor="middle" fill="#FFF" fontSize="16" fontWeight="900">S</text>
+              <text x="81" y="22" textAnchor="middle" fill="#FFF" fontSize="16" fontWeight="900">N</text>
+            </g>
+
+            {/* Steel Bar Being Magnetized */}
+            <rect x="218" y="142" width="344" height="36" rx="10" fill="url(#nailSteel3d)" stroke="#1F2933" strokeWidth="3" />
+            <rect x="220" y="144" width="66" height="32" rx="8" fill="#DC2626" opacity="0.88" />
+            <rect x="494" y="144" width="66" height="32" rx="8" fill="#2563EB" opacity="0.88" />
+            <text x="253" y="166" textAnchor="middle" fill="#FFF" fontSize="15" fontWeight="900">A (N)</text>
+            <text x="527" y="166" textAnchor="middle" fill="#FFF" fontSize="15" fontWeight="900">B (S)</text>
+            <text x="390" y="165" textAnchor="middle" fill="#0F172A" fontSize="13" fontWeight="900">
+              {lang === 'id' ? 'Batang Baja → Searah!' : 'Steel Bar → One Way!'}
+            </text>
+
+            {/* Helpful Callout Labels */}
+            <rect x="30" y="140" width="166" height="40" rx="12" fill="#FEE2E2" stroke="#DC2626" strokeWidth="2" />
+            <text x="113" y="165" textAnchor="middle" fill="#991B1B" fontSize="12" fontWeight="900">
+              {lang === 'id' ? 'Awal A = Sama (U)' : 'Start A = Same (N)'}
+            </text>
+            <rect x="584" y="140" width="174" height="40" rx="12" fill="#E0F2FE" stroke="#2563EB" strokeWidth="2" />
+            <text x="671" y="165" textAnchor="middle" fill="#1E3A8A" fontSize="12" fontWeight="900">
+              {lang === 'id' ? 'Akhir B = Lawan (S)!' : 'Last B = Opposite (S)!'}
+            </text>
+          </g>
+        )}
+
+        {method === 'induction' && (
+          <g>
+            {/* Upper Permanent Magnet Held Close (Non-Contact Gap!) */}
+            <rect x="322" y="18" width="136" height="34" rx="8" fill="#2563EB" stroke="#1F2933" strokeWidth="2.5" />
+            <rect x="322" y="52" width="136" height="34" rx="8" fill="#DC2626" stroke="#1F2933" strokeWidth="2.5" />
+            <text x="390" y="41" textAnchor="middle" fill="#FFF" fontSize="16" fontWeight="900">S ({lang === 'id' ? 'Magnet Tetap' : 'Permanent'})</text>
+            <text x="390" y="75" textAnchor="middle" fill="#FFF" fontSize="16" fontWeight="900">N</text>
+
+            {/* Invisible Induction Field Lines Across Air Gap */}
+            {[354, 390, 426].map((gx) => (
+              <line key={gx} x1={gx} y1="88" x2={gx} y2="116" stroke="#0284C7" strokeWidth="3.5" strokeDasharray="5 4" className="animate-dash-flow" />
+            ))}
+            <rect x="490" y="88" width="234" height="32" rx="12" fill="#E0F2FE" stroke="#0284C7" strokeWidth="2" />
+            <text x="607" y="109" textAnchor="middle" fill="#0C4A6E" fontSize="12" fontWeight="900">
+              ✨ {lang === 'id' ? 'Induksi Tanpa Sentuh!' : 'Non-Contact Induction!'}
+            </text>
+
+            {/* Induced Soft Iron Nail */}
+            <rect x="366" y="118" width="48" height="62" rx="8" fill="url(#nailSteel3d)" stroke="#1F2933" strokeWidth="2.5" />
+            <rect x="368" y="120" width="44" height="24" rx="6" fill="#2563EB" opacity="0.88" />
+            <rect x="368" y="154" width="44" height="24" rx="6" fill="#DC2626" opacity="0.88" />
+            <text x="390" y="137" textAnchor="middle" fill="#FFF" fontSize="14" fontWeight="900">S</text>
+            <text x="390" y="171" textAnchor="middle" fill="#FFF" fontSize="14" fontWeight="900">N</text>
+
+            {/* Hanging Paperclips Chain */}
+            <text x="390" y="204" textAnchor="middle" fontSize="22">📎📎📎</text>
+            <rect x="52" y="132" width="276" height="44" rx="12" fill="#E5F6DF" stroke="#15803D" strokeWidth="2" />
+            <text x="190" y="159" textAnchor="middle" fill="#14532D" fontSize="12.5" fontWeight="900">
+              {lang === 'id' ? 'Ujung Terdekat → Kutub Berlawanan (S)!' : 'Nearest Tip → Opposite Pole (S)!'}
+            </text>
+          </g>
+        )}
+
+        {method === 'electro' && (
+          <g>
+            {/* DC Battery Box Left */}
+            <rect x="64" y="64" width="128" height="76" rx="14" fill="#F7CB3D" stroke="#1F2933" strokeWidth="3" />
+            <rect x="192" y="88" width="14" height="28" rx="4" fill="#1F2933" />
+            <text x="128" y="96" textAnchor="middle" fill="#1F2933" fontSize="16" fontWeight="900">🔋 1.5V DC</text>
+            <text x="128" y="120" textAnchor="middle" fill="#92400E" fontSize="12.5" fontWeight="900">
+              + {lang === 'id' ? 'Arus Searah' : 'Direct Current'} −
+            </text>
+
+            {/* Connecting Insulated Wires */}
+            <path d="M206,102 L262,102 L262,82 L310,82" fill="none" stroke="#DC2626" strokeWidth="5" strokeDasharray="8 5" className="animate-dash-flow" />
+            <path d="M128,140 L128,176 L588,176 L588,128 L556,128" fill="none" stroke="#1F2933" strokeWidth="5" strokeDasharray="8 5" className="animate-dash-flow" />
+
+            {/* Soft Iron Nail Core */}
+            <rect x="292" y="86" width="286" height="36" rx="10" fill="url(#nailSteel3d)" stroke="#1F2933" strokeWidth="3" />
+            <text x="314" y="110" textAnchor="middle" fill="#DC2626" fontSize="16" fontWeight="900">N</text>
+            <text x="556" y="110" textAnchor="middle" fill="#2563EB" fontSize="16" fontWeight="900">S</text>
+
+            {/* Tight Orange Copper Coil Windings */}
+            {[340, 362, 384, 406, 428, 450, 472, 494, 516].map((cx) => (
+              <rect key={cx} x={cx} y="76" width="11" height="56" rx="5.5" fill="#EA580C" stroke="#7C2D12" strokeWidth="2" />
+            ))}
+
+            {/* Glowing Magnetic Field Arcs + Lifted Clips */}
+            <path d="M310,68 Q435,16 560,68" fill="none" stroke="#0284C7" strokeWidth="3.5" strokeDasharray="8 5" className="animate-dash-flow" />
+            <text x="652" y="110" textAnchor="middle" fontSize="28">📎📎📎</text>
+            <text x="652" y="142" textAnchor="middle" fill="#15803D" fontSize="12.5" fontWeight="900">
+              {lang === 'id' ? 'ON → Menarik Kuat!' : 'ON → Strong Pull!'}
+            </text>
+          </g>
+        )}
+
+        {method === 'demag' && (
+          <g>
+            {/* 3 Demagnetization Causes Side-by-Side */}
+            <g transform="translate(36, 30)">
+              <rect x="0" y="0" width="220" height="164" rx="16" fill="#FEE2E2" stroke="#DC2626" strokeWidth="2.5" />
+              <text x="110" y="64" textAnchor="middle" fontSize="48">🔥</text>
+              <text x="110" y="108" textAnchor="middle" fill="#991B1B" fontSize="15" fontWeight="900">
+                1. {lang === 'id' ? 'Dibakar / Panas' : 'Extreme Heat'}
+              </text>
+              <text x="110" y="134" textAnchor="middle" fill="#7F1D1D" fontSize="12" fontWeight="700">
+                {lang === 'id' ? 'Atom bergetar liar → acak!' : 'Atoms jiggle → domains scatter!'}
+              </text>
+            </g>
+
+            <g transform="translate(280, 30)">
+              <rect x="0" y="0" width="220" height="164" rx="16" fill="#FEF3C7" stroke="#D97706" strokeWidth="2.5" />
+              <text x="110" y="64" textAnchor="middle" fontSize="48">🔨</text>
+              <text x="110" y="108" textAnchor="middle" fill="#92400E" fontSize="15" fontWeight="900">
+                2. {lang === 'id' ? 'Dipukul / Dijatuhkan' : 'Hammering / Drops'}
+              </text>
+              <text x="110" y="134" textAnchor="middle" fill="#78350F" fontSize="12" fontWeight="700">
+                {lang === 'id' ? 'Benturan goyahkan domain!' : 'Hard shocks knock rows loose!'}
+              </text>
+            </g>
+
+            <g transform="translate(524, 30)">
+              <rect x="0" y="0" width="220" height="164" rx="16" fill="#EDE9FE" stroke="#7C3AED" strokeWidth="2.5" />
+              <text x="110" y="64" textAnchor="middle" fontSize="48">⚡</text>
+              <text x="110" y="108" textAnchor="middle" fill="#5B21B6" fontSize="15" fontWeight="900">
+                3. {lang === 'id' ? 'Arus Bolak-Balik (AC)' : 'Alternating Current'}
+              </text>
+              <text x="110" y="134" textAnchor="middle" fill="#4C1D95" fontSize="12" fontWeight="700">
+                {lang === 'id' ? 'Arah kutub terus dibalik!' : 'Rapid flips scramble poles!'}
+              </text>
+            </g>
+          </g>
+        )}
+
+        {/* BOTTOM MICROSCOPIC MAGNETIC DOMAINS X-RAY WINDOW (y=220..312) */}
+        <rect x="34" y="218" width="712" height="94" rx="16" fill="#0F172A" stroke={aligned ? '#22C55E' : '#EF4444'} strokeWidth="3" />
+        <text x="390" y="242" textAnchor="middle" fill={aligned ? '#86EFAC' : '#FCA5A5'} fontSize="13.5" fontWeight="900">
+          {aligned
+            ? lang === 'id'
+              ? '🔬 X-RAY MAGNET ELEMENTER (DOMAIN): SEJAJAR RAPI → MAGNET KUAT!'
+              : '🔬 MICROSCOPIC MAGNETIC DOMAINS: NEATLY ALIGNED → STRONG MAGNET!'
+            : lang === 'id'
+              ? '💥 X-RAY MAGNET ELEMENTER (DOMAIN): ACAK BERANTAKAN → SIFAT MAGNET HILANG!'
+              : '💥 MICROSCOPIC MAGNETIC DOMAINS: SCRAMBLED CHAOS → MAGNETISM LOST!'}
+        </text>
+        {Array.from({ length: 10 }).map((_, idx) => {
+          const cx = 86 + idx * 67;
+          const cy = 278;
+          const deg = aligned ? 0 : randomAngles[idx];
+          return (
+            <g key={idx} transform={`translate(${cx}, ${cy}) rotate(${deg})`}>
+              <rect x="-24" y="-12" width="48" height="24" rx="12" fill={aligned ? '#1E3A5F' : '#3F1D2B'} stroke={aligned ? '#38BDF8' : '#F87171'} strokeWidth="2" />
+              <line x1="-14" y1="0" x2="10" y2="0" stroke={aligned ? '#4ADE80' : '#FCA5A5'} strokeWidth="3.5" strokeLinecap="round" />
+              <polygon points="16,0 7,-6 7,6" fill={aligned ? '#4ADE80' : '#FCA5A5'} />
+            </g>
+          );
+        })}
+      </svg>
+
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 text-xs sm:text-sm font-semibold text-[#1F2933]">
+        <span className="font-fun font-bold text-[#D95B24] mr-1.5">💡 {lang === 'id' ? 'Aturan Kunci:' : 'Key Rule:'}</span>
+        <Bi inline lang={lang} text={NOTES[method]} />
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 25. CHAPTER 8 — 3D CUTAWAY SCRAPYARD ELECTROMAGNET CRANE (ON/OFF SWITCH!)
+// =========================================================================
+const MagElectromagnet3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  const [powered, setPowered] = useState(true);
+  type CranePin = 'power' | 'coil' | 'core' | 'sort';
+  const [pin, setPin] = useState<CranePin>('coil');
+
+  const PINS: Record<
+    CranePin,
+    { emoji: string; title: { en: string; id: string }; desc: { en: string; id: string } }
+  > = {
+    power: {
+      emoji: '⚡',
+      title: { en: '1. Switchable DC Power Supply', id: '1. Sumber Listrik DC Bersakelar' },
+      desc: {
+        en: 'Closing the switch sends strong electric current into the crane coils (magnet ON!). Opening the switch cuts current so magnetism vanishes instantly (OFF!).',
+        id: 'Menutup sakelar mengalirkan arus listrik kuat ke kumparan derek (magnet ON!). Membuka sakelar memutus arus sehingga sifat magnet langsung hilang (OFF!).',
+      },
+    },
+    coil: {
+      emoji: '🌀',
+      title: { en: '2. Hundreds of Insulated Copper Coils', id: '2. Ratusan Lilitan Kawat Tembaga' },
+      desc: {
+        en: 'Copper conducts electricity smoothly with low resistance. The MORE tight copper turns wrapped around the core, the stronger the magnetic lifting field!',
+        id: 'Tembaga menghantarkan listrik sangat lancar. Semakin BANYAK lilitan tembaga rapat mengelilingi inti, semakin kuat daya angkat magnetnya!',
+      },
+    },
+    core: {
+      emoji: '🔩',
+      title: { en: '3. Soft-Iron Core (Inti Besi Lunak)', id: '3. Inti Besi Lunak (Amplifier Medan)' },
+      desc: {
+        en: 'Soft iron amplifies the coil’s magnetic field over 100× when powered ON — AND immediately loses its magnetism when switched OFF so cars drop cleanly!',
+        id: 'Besi lunak memperkuat medan magnet lilitan hingga >100× saat ON — DAN langsung melepaskan kemagnetan saat OFF agar besi jatuh mulus!',
+      },
+    },
+    sort: {
+      emoji: '♻️',
+      title: { en: '4. Smart Metal Sorting: Steel vs. Aluminum', id: '4. Pemilahan Cerdas: Baja vs. Aluminium' },
+      desc: {
+        en: 'Even at full crane power, only ferromagnetic STEEL jumps upward — leaving non-magnetic Aluminum soda cans and plastic bottles cleanly behind on the ground!',
+        id: 'Meski derek menyala penuh, hanya BAJA feromagnetik yang terangkat — kaleng Aluminium dan botol plastik tetap tertinggal di bawah!',
+      },
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🏗️ <Bi inline lang={lang} text={{ en: '3D Cutaway Electromagnet Crane — Flip the Power Switch!', id: 'Potongan 3D Derek Elektromagnet — Tekan Sakelar Listrik!' }} />
+        </span>
+        <button
+          type="button"
+          onClick={() => setPowered((p) => !p)}
+          className={`px-3.5 py-1.5 min-h-[38px] rounded-xl font-fun font-bold text-xs sm:text-sm border-2 border-[#1F2933] shadow-[3px_3px_0px_#1F2933] cursor-pointer transition ${
+            powered ? 'bg-[#16A34A] text-white' : 'bg-[#DC2626] text-white'
+          }`}
+        >
+          {powered
+            ? lang === 'id' ? '⚡ Listrik ON (Menarik Baja!)' : '⚡ Power ON (Lifting Steel!)'
+            : lang === 'id' ? '🔌 Listrik OFF (Lepas Baja!)' : '🔌 Power OFF (Dropped!)'}
+        </button>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#DBEAFE] shadow-inner">
+        <svg viewBox="0 0 820 364" className="w-full h-auto block select-none">
+          <defs>
+            <linearGradient id="craneSky" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#BAE6FD" />
+              <stop offset="72%" stopColor="#E0F2FE" />
+              <stop offset="100%" stopColor="#E2E8F0" />
+            </linearGradient>
+            <linearGradient id="craneIron" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#475569" />
+              <stop offset="50%" stopColor="#94A3B8" />
+              <stop offset="100%" stopColor="#334155" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="820" height="364" fill="url(#craneSky)" />
+          {/* Scrapyard Ground Concrete Floor */}
+          <rect x="0" y="294" width="820" height="70" fill="#94A3B8" stroke="#334155" strokeWidth="2.5" />
+
+          {/* Yellow Industrial Crane Boom Arm */}
+          <rect x="20" y="22" width="520" height="24" rx="6" fill="#F59E0B" stroke="#1F2933" strokeWidth="3" />
+          <line x1="364" y1="46" x2="364" y2="96" stroke="#1F2933" strokeWidth="7" />
+
+          {/* DC Power Generator Box on Left */}
+          <g onClick={() => setPin('power')} className="cursor-pointer">
+            <rect x="34" y="68" width="166" height="86" rx="14" fill="#1E293B" stroke={powered ? '#22C55E' : '#EF4444'} strokeWidth="3.5" />
+            <text x="117" y="96" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="900">
+              ⚡ {lang === 'id' ? 'SUMBER DC' : 'DC POWER'}
+            </text>
+            <rect x="58" y="108" width="118" height="30" rx="10" fill={powered ? '#16A34A' : '#DC2626'} />
+            <text x="117" y="128" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">
+              {powered ? 'SWITCH: ON' : 'SWITCH: OFF'}
+            </text>
+          </g>
+
+          {/* Power Cable From Generator -> Crane Electromagnet */}
+          <path
+            d="M200,112 C250,112 274,98 310,112"
+            fill="none"
+            stroke={powered ? '#F59E0B' : '#64748B'}
+            strokeWidth="5.5"
+            strokeDasharray={powered ? '10 6' : 'none'}
+            className={powered ? 'animate-dash-flow' : undefined}
+          />
+
+          {/* 3D CUTAWAY ELECTROMAGNET DISC (Showing Copper Coils + Soft Iron Core!) */}
+          <g>
+            {/* Outer Steel Housing */}
+            <rect x="262" y="94" width="204" height="72" rx="18" fill="#334155" stroke="#1F2933" strokeWidth="3.5" />
+            {/* Cutaway Front Window Revealing Coils + Iron Core */}
+            <rect x="276" y="104" width="176" height="52" rx="10" fill="#0F172A" stroke="#CBD5E1" strokeWidth="2" />
+            {/* Soft Iron Core Center */}
+            <rect x="328" y="106" width="72" height="48" rx="6" fill="url(#craneIron)" stroke="#E2E8F0" strokeWidth="2" />
+            <text x="364" y="135" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="900">
+              {lang === 'id' ? 'INTI BESI' : 'IRON CORE'}
+            </text>
+            {/* Left & Right Copper Coil Windings */}
+            {[286, 300, 314, 404, 418, 432].map((cx) => (
+              <rect key={cx} x={cx} y="108" width="10" height="44" rx="4" fill={powered ? '#FB923C' : '#9A3412'} stroke="#431407" strokeWidth="1.5" />
+            ))}
+          </g>
+
+          {/* Glowing Magnetic Field Arcs (ONLY Visible When Power ON!) */}
+          {powered && (
+            <g fill="none" stroke="#0284C7" strokeWidth="3.5" strokeDasharray="8 6" className="animate-dash-flow">
+              <path d="M294,166 Q364,218 434,166" />
+              <path d="M324,166 Q364,200 404,166" />
+            </g>
+          )}
+
+          {/* FERROMAGNETIC SCRAP STEEL CAR (Lifts Smoothly When ON, Drops When OFF!) */}
+          <g style={{ transform: `translateY(${powered ? -72 : 0}px)`, transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)' }}>
+            <rect x="280" y="246" width="168" height="48" rx="12" fill="#DC2626" stroke="#1F2933" strokeWidth="3" />
+            <rect x="308" y="226" width="112" height="24" rx="8" fill="#EF4444" stroke="#1F2933" strokeWidth="2.5" />
+            <circle cx="316" cy="294" r="14" fill="#1F2933" />
+            <circle cx="412" cy="294" r="14" fill="#1F2933" />
+            <text x="364" y="276" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="900">
+              🚗 {lang === 'id' ? 'MOBIL BAJA (2 TON)' : 'STEEL CAR (2 TONS)'}
+            </text>
+          </g>
+
+          {/* NON-MAGNETIC ALUMINUM CAN & PLASTIC BOTTLE LEFT BEHIND ON GROUND */}
+          <g onClick={() => setPin('sort')} className="cursor-pointer">
+            <rect x="574" y="232" width="212" height="62" rx="14" fill="#FFFDF7" stroke="#64748B" strokeWidth="2.5" />
+            <text x="680" y="260" textAnchor="middle" fill="#1F2933" fontSize="13.5" fontWeight="900">
+              🥫 {lang === 'id' ? 'Kaleng Aluminium' : 'Aluminum Can'}
+            </text>
+            <text x="680" y="280" textAnchor="middle" fill="#DC2626" fontSize="12" fontWeight="800">
+              {lang === 'id' ? '✗ Non-Magnetik (Tetap Diam!)' : '✗ Non-Magnetic (Stays Put!)'}
+            </text>
+          </g>
+
+          {/* 4 INTERACTIVE NUMBERED PINS */}
+          {[
+            { k: 'power' as CranePin, x: 117, y: 170, n: '1', c: '#D97706' },
+            { k: 'coil' as CranePin, x: 294, y: 80, n: '2', c: '#EA580C' },
+            { k: 'core' as CranePin, x: 432, y: 80, n: '3', c: '#0284C7' },
+            { k: 'sort' as CranePin, x: 680, y: 214, n: '4', c: '#15803D' },
+          ].map((p) => (
+            <g key={p.k} onClick={() => setPin(p.k)} className="cursor-pointer">
+              <circle cx={p.x} cy={p.y} r="19" fill="#FFFFFF" fillOpacity="0.45" />
+              <circle cx={p.x} cy={p.y} r="13" fill={pin === p.k ? '#EE7B24' : p.c} stroke="#FFFFFF" strokeWidth="2.8" />
+              <text x={p.x} y={p.y + 5} textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="900">{p.n}</text>
+            </g>
+          ))}
+
+          {/* Status Footer Bar */}
+          <rect x="44" y="320" width="732" height="32" rx="16" fill="#0F172A" fillOpacity="0.92" />
+          <text x="410" y="341" textAnchor="middle" fill={powered ? '#86EFAC' : '#FEF08A'} fontSize="13" fontWeight="800">
+            {powered
+              ? lang === 'id'
+                ? '⚡ Listrik ON → Lilitan Tembaga + Inti Besi Lunak menjadi Elektromagnet Super Kuat → Baja Terangkat!'
+                : '⚡ Power ON → Copper Coils + Soft-Iron Core become a Giant Electromagnet → Lifts Steel Cleanly!'
+              : lang === 'id'
+                ? '🔌 Listrik OFF → Arus Terputus → Medan Magnet Hilang Seketika → Baja Dilepas Aman ke Bak Daur Ulang!'
+                : '🔌 Power OFF → Current Stops → Magnetism Vanishes Instantly → Steel Drops Safely Into Recycling Bin!'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Pin Inspector Strip */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933]">
+          <span className="font-fun font-bold text-[#D95B24] mr-1.5">
+            {PINS[pin].emoji} {lang === 'id' ? PINS[pin].title.id : PINS[pin].title.en}:
+          </span>
+          <Bi inline lang={lang} text={PINS[pin].desc} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          {(['power', 'coil', 'core', 'sort'] as const).map((k, idx) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setPin(k)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                pin === k ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              Pin {idx + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
   switch (diagramId) {
     case 'plant-organs-types':
@@ -4310,6 +5053,12 @@ export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
       return <EcoSymbiosis3DDiagram lang={lang} />;
     case 'eco-watercycle-3d':
       return <EcoWaterCycle3DDiagram lang={lang} />;
+    case 'mag-earth-field-3d':
+      return <MagEarthField3DDiagram lang={lang} />;
+    case 'mag-3ways-3d':
+      return <Mag3Ways3DDiagram lang={lang} />;
+    case 'mag-electromagnet-3d':
+      return <MagElectromagnet3DDiagram lang={lang} />;
     default:
       return null;
   }
