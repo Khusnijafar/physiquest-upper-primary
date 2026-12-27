@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { LangMode } from '../types/curriculum';
 import { Bi } from './CollageDecor';
+import { IndoBiodiversity3DDiagram, IndoHistory3DDiagram, WorldContinents3DDiagram } from './IndonesiaWorldDiagrams';
 
 interface DiagramProps {
   diagramId: string;
@@ -7316,6 +7317,12 @@ export const ChapterDiagram: React.FC<DiagramProps> = ({ diagramId, lang }) => {
       return <SpaceSolarSystem3DDiagram lang={lang} />;
     case 'space-eclipses-3d':
       return <SpaceEclipses3DDiagram lang={lang} />;
+    case 'indo-biodiversity-3d':
+      return <IndoBiodiversity3DDiagram lang={lang} />;
+    case 'indo-history-3d':
+      return <IndoHistory3DDiagram lang={lang} />;
+    case 'world-continents-3d':
+      return <WorldContinents3DDiagram lang={lang} />;
     default:
       return null;
   }

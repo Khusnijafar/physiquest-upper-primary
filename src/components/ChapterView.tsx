@@ -96,7 +96,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6 min-w-0 w-full">
       {/* Grade-Grouped Chapter Quick Navigator + Back to Home */}
       <div className="scrapbook-card rounded-2xl p-3.5 bg-[#FFFDF7] space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -267,7 +267,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 <div
                   key={concept.id}
                   id={`concept-${concept.id}`}
-                  className="relative scrapbook-card rounded-3xl p-5 sm:p-7 bg-[#FFFDF7] scroll-mt-24"
+                  className="relative scrapbook-card rounded-3xl p-4 sm:p-7 bg-[#FFFDF7] scroll-mt-24 min-w-0 max-w-full"
                 >
                   <WashiTape color={tapeColors[idx % 4]} className="absolute -top-2.5 right-8 rotate-2" />
 
@@ -331,13 +331,13 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
 
                   {/* Optional Comparison Table */}
                   {concept.comparisonTable && (
-                    <div className="mt-5 rounded-2xl border-2 border-[#1F2933] bg-white overflow-hidden">
+                    <div className="mt-5 rounded-2xl border-2 border-[#1F2933] bg-white overflow-hidden max-w-full">
                       {concept.comparisonTable.title && (
                         <div className="px-4 py-2.5 bg-[#224E7A] text-white font-fun font-bold text-xs sm:text-sm">
                           📊 <Bi inline lang={lang} text={concept.comparisonTable.title} />
                         </div>
                       )}
-                      <div className="overflow-x-auto">
+                      <div className="overflow-x-auto max-w-full">
                         <table className="w-full text-left border-collapse text-xs sm:text-sm">
                           <thead>
                             <tr className="bg-[#FAF5E8] border-b-2 border-[#1F2933]">

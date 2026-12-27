@@ -47,7 +47,7 @@ export const ChapterLabRenderer: React.FC<{
     case 'energy-heat-space':
       return <EnergySpaceLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     case 'indonesia-history-world':
-      return <IndonesiaWorldLab lang={lang} onInteract={onInteract} />;
+      return <IndonesiaWorldLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
     default:
       return <PlantsLab lang={lang} onInteract={onInteract} completedQuests={completedQuests} onQuestComplete={onQuestComplete} />;
   }
@@ -95,7 +95,7 @@ export const PhysicsLabHub: React.FC<{
             <div className="bg-[#F7CB3D] text-[#1F2933] rounded-2xl border-2 border-[#1F2933] px-4 py-2.5 text-center shadow-[4px_4px_0px_#1F2933]">
               <div className="font-fun font-bold text-2xl text-[#9A3412]">🎯 {completedLabQuests.length} / {TOTAL_IPA_LAB_QUESTS}</div>
               <div className="text-[11px] font-fun font-bold">
-                <Bi inline lang={lang} text={{ en: 'IPA Lab Quests', id: 'Misi Lab IPA' }} />
+                <Bi inline lang={lang} text={{ en: 'IPAS Lab Quests', id: 'Misi Lab IPAS' }} />
               </div>
             </div>
           </div>

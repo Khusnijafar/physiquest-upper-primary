@@ -326,7 +326,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col pb-20 md:pb-0">
+    <div className="min-h-screen flex flex-col pb-20 md:pb-0 overflow-x-clip">
       <Header
         activeTab={activeTab}
         onNavigate={handleNavigate}
@@ -337,7 +337,7 @@ export default function App() {
         onToggleMute={handleToggleMute}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 min-w-0 w-full">
         {activeTab === 'home' && (
           <HomeView
             lang={lang}
@@ -425,8 +425,8 @@ export default function App() {
           <div className="flex flex-wrap justify-center gap-2 text-xs font-fun font-bold">
             <span className="px-3 py-1 rounded-full bg-white/10">12 IPAS Chapters</span>
             <span className="px-3 py-1 rounded-full bg-white/10">36 YT Videos (ID + EN)</span>
-            <span className="px-3 py-1 rounded-full bg-white/10">12 Labs + 30 Quests</span>
-            <span className="px-3 py-1 rounded-full bg-white/10">300+ Tests & Challenges</span>
+            <span className="px-3 py-1 rounded-full bg-white/10">12 Labs + 36 Quests</span>
+            <span className="px-3 py-1 rounded-full bg-white/10">400+ Tests & Challenges</span>
           </div>
         </div>
       </footer>

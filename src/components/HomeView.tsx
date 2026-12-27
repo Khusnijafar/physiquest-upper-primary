@@ -172,7 +172,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Lab Seru' : 'Live Labs'}</div>
                   </div>
                   <div>
-                    <div className="font-fun font-bold text-base sm:text-lg text-[#B87D00]">300+</div>
+                    <div className="font-fun font-bold text-base sm:text-lg text-[#B87D00]">400+</div>
                     <div className="text-[11px] font-bold opacity-80">{lang === 'id' ? 'Soal & Misi' : 'Tests & Quests'}</div>
                   </div>
                 </div>

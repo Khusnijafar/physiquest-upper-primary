@@ -402,7 +402,7 @@ export const MATCH_BLITZ_ROUNDS: MatchBlitzRound[] = [
 ];
 
 // =========================================================================
-// 5. GUIDED LAB QUEST METADATA (3 Quests per 10 IPA Labs = 30 Total Quests!)
+// 5. GUIDED LAB QUEST METADATA (3 Quests per 12 IPAS Labs = 36 Total Quests!)
 // =========================================================================
 export const IPA_LAB_QUEST_IDS: Record<string, string[]> = {
   'plants-photosynthesis': ['plants-q1', 'plants-q2', 'plants-q3'],
@@ -416,6 +416,7 @@ export const IPA_LAB_QUEST_IDS: Record<string, string[]> = {
   'human-body-systems': ['body-q1', 'body-q2', 'body-q3'],
   'electricity-circuits': ['elec-q1', 'elec-q2', 'elec-q3'],
   'energy-heat-space': ['energy-q1', 'energy-q2', 'energy-q3'],
+  'indonesia-history-world': ['indo-q1', 'indo-q2', 'indo-q3'],
 };
 
 export const TOTAL_IPA_LAB_QUESTS = Object.values(IPA_LAB_QUEST_IDS).reduce(

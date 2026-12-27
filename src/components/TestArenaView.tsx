@@ -126,7 +126,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="inline-block px-3 py-1 rounded-full bg-[#224E7A] text-white font-fun font-bold text-xs">
-              🏆 <Bi inline lang={lang} text={{ en: '300+ Interactive Challenges • Grades 4, 5 & 6 • 7 Test Modes', id: '300+ Tantangan Interaktif • Kelas 4, 5 & 6 • 7 Mode Uji Pemahaman' }} />
+              🏆 <Bi inline lang={lang} text={{ en: '400+ Interactive Challenges • Grades 4, 5 & 6 • 7 Test Modes', id: '400+ Tantangan Interaktif • Kelas 4, 5 & 6 • 7 Mode Uji Pemahaman' }} />
             </span>
             <h1 className="text-3xl sm:text-4xl font-editorial font-extrabold mt-2 text-[#1F2933]">
               <Bi lang={lang} text={{ en: 'IPAS Understanding Test Arena', id: 'Arena Test Uji Pemahaman IPAS SD' }} idClassName="text-lg sm:text-xl text-[#224E7A] italic mt-1" />
