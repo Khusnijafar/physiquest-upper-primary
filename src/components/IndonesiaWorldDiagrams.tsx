@@ -11,21 +11,6 @@ const LABEL_STROKE: React.CSSProperties = { paintOrder: 'stroke' };
 // =========================================================================
 type BioZone = 'asiatis' | 'peralihan' | 'australis';
 
-const ISLANDS: { id: string; d: string; zone: BioZone }[] = [
-  { id: 'sumatra', zone: 'asiatis', d: 'M70,120 L120,150 L180,210 L240,280 L262,318 L240,330 L190,290 L130,230 L80,180 L52,140 Z' },
-  { id: 'java', zone: 'asiatis', d: 'M268,348 L390,356 L396,374 L270,370 Z' },
-  { id: 'bali', zone: 'asiatis', d: 'M402,360 L420,360 L422,373 L402,373 Z' },
-  { id: 'kalimantan', zone: 'asiatis', d: 'M300,150 L380,128 L420,170 L412,250 L362,282 L302,262 L282,202 Z' },
-  { id: 'sulawesi', zone: 'peralihan', d: 'M470,170 L560,165 L556,186 L502,190 L522,248 L550,278 L532,290 L502,262 L498,310 L478,312 L476,250 L462,210 Z' },
-  { id: 'lombok', zone: 'peralihan', d: 'M440,362 L470,362 L472,375 L440,375 Z' },
-  { id: 'nusatenggara', zone: 'peralihan', d: 'M480,366 L560,368 L562,381 L480,379 Z' },
-  { id: 'timor', zone: 'peralihan', d: 'M572,372 L640,376 L638,389 L572,386 Z' },
-  { id: 'halmahera', zone: 'peralihan', d: 'M598,190 L616,190 L612,240 L598,238 Z' },
-  { id: 'seram', zone: 'peralihan', d: 'M590,280 L632,276 L634,291 L592,293 Z' },
-  { id: 'papua', zone: 'australis', d: 'M680,200 L760,190 L880,230 L960,262 L955,330 L880,322 L800,302 L740,272 L690,242 Z' },
-  { id: 'aru', zone: 'australis', d: 'M772,352 L790,350 L792,368 L774,370 Z' },
-];
-
 const BIO_ZONES: Record<BioZone, {
   num: number;
   emoji: string;
@@ -82,15 +67,15 @@ const BIO_ZONES: Record<BioZone, {
 };
 
 const ANIMALS: { emoji: string; x: number; y: number; zone: BioZone; name: BiText }[] = [
-  { emoji: '🐅', x: 175, y: 240, zone: 'asiatis', name: { en: 'Tiger', id: 'Harimau' } },
-  { emoji: '🦧', x: 350, y: 205, zone: 'asiatis', name: { en: 'Orangutan', id: 'Orangutan' } },
-  { emoji: '🦏', x: 300, y: 362, zone: 'asiatis', name: { en: 'Javan Rhino', id: 'Badak Jawa' } },
-  { emoji: '🐃', x: 505, y: 228, zone: 'peralihan', name: { en: 'Anoa', id: 'Anoa' } },
-  { emoji: '🦎', x: 540, y: 410, zone: 'peralihan', name: { en: 'Komodo', id: 'Komodo' } },
-  { emoji: '🐗', x: 612, y: 322, zone: 'peralihan', name: { en: 'Babirusa', id: 'Babirusa' } },
-  { emoji: '🦜', x: 800, y: 258, zone: 'australis', name: { en: 'Cenderawasih', id: 'Cenderawasih' } },
-  { emoji: '🦘', x: 905, y: 290, zone: 'australis', name: { en: 'Tree Kangaroo', id: 'Kanguru Pohon' } },
-  { emoji: '🐦', x: 742, y: 345, zone: 'australis', name: { en: 'Cassowary', id: 'Kasuari' } },
+  { emoji: '🐅', x: 162, y: 262, zone: 'asiatis', name: { en: 'Tiger', id: 'Harimau' } },
+  { emoji: '🦧', x: 406, y: 222, zone: 'asiatis', name: { en: 'Orangutan', id: 'Orangutan' } },
+  { emoji: '🦏', x: 300, y: 386, zone: 'asiatis', name: { en: 'Javan Rhino', id: 'Badak Jawa' } },
+  { emoji: '🐃', x: 554, y: 266, zone: 'peralihan', name: { en: 'Anoa', id: 'Anoa' } },
+  { emoji: '🦎', x: 576, y: 408, zone: 'peralihan', name: { en: 'Komodo', id: 'Komodo' } },
+  { emoji: '🐗', x: 696, y: 236, zone: 'peralihan', name: { en: 'Babirusa', id: 'Babirusa' } },
+  { emoji: '🦜', x: 858, y: 304, zone: 'australis', name: { en: 'Cenderawasih', id: 'Cenderawasih' } },
+  { emoji: '🦘', x: 942, y: 356, zone: 'australis', name: { en: 'Tree Kangaroo', id: 'Kanguru Pohon' } },
+  { emoji: '🐦', x: 822, y: 392, zone: 'australis', name: { en: 'Cassowary', id: 'Kasuari' } },
 ];
 
 export const IndoBiodiversity3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => {
@@ -98,133 +83,94 @@ export const IndoBiodiversity3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }
   const z = BIO_ZONES[zone];
 
   const zoneRects: { id: BioZone; x: number; w: number }[] = [
-    { id: 'asiatis', x: 0, w: 437 },
-    { id: 'peralihan', x: 437, w: 222 },
-    { id: 'australis', x: 659, w: 341 },
+    { id: 'asiatis', x: 0, w: 486 },
+    { id: 'peralihan', x: 486, w: 274 },
+    { id: 'australis', x: 760, w: 240 },
   ];
 
   const pills: { id: BioZone; x: number; w: number; label: BiText }[] = [
-    { id: 'asiatis', x: 24, w: 390, label: { en: '🐅 1. ASIATIC (West)', id: '🐅 1. ASIATIS (Barat)' } },
-    { id: 'peralihan', x: 446, w: 202, label: { en: '🦎 2. TRANSITIONAL', id: '🦎 2. PERALIHAN' } },
-    { id: 'australis', x: 668, w: 308, label: { en: '🦜 3. AUSTRALIS (East)', id: '🦜 3. AUSTRALIS (Timur)' } },
+    { id: 'asiatis', x: 20, w: 416, label: { en: '🐅 1. ASIATIC (West)', id: '🐅 1. ASIATIS (Barat)' } },
+    { id: 'peralihan', x: 448, w: 256, label: { en: '🦎 2. TRANSITIONAL', id: '🦎 2. PERALIHAN' } },
+    { id: 'australis', x: 716, w: 264, label: { en: '🦜 3. AUSTRALIS (East)', id: '🦜 3. AUSTRALIS (Timur)' } },
   ];
 
   return (
-    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3 min-w-0 max-w-full">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
-          🗺️ <Bi inline lang={lang} text={{ en: '3D Relief Archipelago: Wallace & Weber Lines — Tap a Zone!', id: 'Peta Relief 3D Nusantara: Garis Wallace & Weber — Ketuk Zona!' }} />
+          🗺️ <Bi inline lang={lang} text={{ en: '3D Topographic Archipelago: Wallace & Weber Lines — Tap a Zone!', id: 'Peta Relief 3D Nusantara: Garis Wallace & Weber — Ketuk Zona!' }} />
         </span>
         <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1FA] text-[#1D476E] border border-[#224E7A]/40">
           Merdeka IPAS Kls 5 Bab 6
         </span>
       </div>
 
-      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] shadow-inner">
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#0B3B5C] shadow-inner">
         <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
-          <defs>
-            <linearGradient id="bioOcean" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#0E7490" />
-              <stop offset="55%" stopColor="#155E75" />
-              <stop offset="100%" stopColor="#0B3B5C" />
-            </linearGradient>
-            <radialGradient id="bioShelf" cx="50%" cy="50%" r="60%">
-              <stop offset="0%" stopColor="#67E8F9" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="#67E8F9" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="bioLandAsia" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#86EFAC" />
-              <stop offset="100%" stopColor="#15803D" />
-            </linearGradient>
-            <linearGradient id="bioLandWallacea" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FDE68A" />
-              <stop offset="100%" stopColor="#B45309" />
-            </linearGradient>
-            <linearGradient id="bioLandSahul" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#C4B5FD" />
-              <stop offset="100%" stopColor="#5B21B6" />
-            </linearGradient>
-          </defs>
+          {/* Real Sculpted 3D Relief Map of the Indonesian Archipelago */}
+          <image
+            href="/images/diagrams/ch12-archipelago-3d.webp"
+            x="0"
+            y="0"
+            width="1000"
+            height="562"
+            preserveAspectRatio="xMidYMid slice"
+          />
 
-          {/* Ocean + shallow continental shelves */}
-          <rect x="0" y="0" width="1000" height="562" fill="url(#bioOcean)" />
-          <ellipse cx="230" cy="260" rx="260" ry="170" fill="url(#bioShelf)" />
-          <ellipse cx="830" cy="300" rx="200" ry="130" fill="url(#bioShelf)" />
-
-          {/* Subtle wave lines */}
-          {[90, 150, 430, 470].map((y) => (
-            <path key={y} d={`M0,${y} Q60,${y - 8} 120,${y} T240,${y} T360,${y} T480,${y} T600,${y} T720,${y} T840,${y} T960,${y} T1080,${y}`} fill="none" stroke="#A5F3FC" strokeOpacity="0.16" strokeWidth="2" />
-          ))}
-
-          {/* 3 clickable zone tints */}
+          {/* Subtle Clickable Zone Highlight Overlays */}
           {zoneRects.map((r) => (
             <rect
               key={r.id}
               x={r.x}
-              y="58"
+              y="56"
               width={r.w}
-              height="446"
+              height="450"
               fill={BIO_ZONES[r.id].tint}
-              fillOpacity={zone === r.id ? 0.2 : 0.06}
+              fillOpacity={zone === r.id ? 0.16 : 0.02}
               onClick={() => setZone(r.id)}
               className="cursor-pointer transition-all"
             />
           ))}
 
-          {/* Equator */}
-          <line x1="0" y1="205" x2="1000" y2="205" stroke="#FDE047" strokeOpacity="0.55" strokeWidth="1.8" strokeDasharray="4 7" />
-          <text x="990" y="198" textAnchor="end" fill="#FEF08A" fontSize="11.5" fontWeight="800">
+          {/* 0° Equator passing Sumatra, Pontianak (Kalimantan) & North Sulawesi */}
+          <line x1="0" y1="232" x2="1000" y2="232" stroke="#FDE047" strokeOpacity="0.68" strokeWidth="1.8" strokeDasharray="5 7" />
+          <rect x="12" y="206" width="106" height="22" rx="11" fill="#0F172A" fillOpacity="0.8" />
+          <text x="65" y="221" textAnchor="middle" fill="#FEF08A" fontSize="11" fontWeight="900">
             {lang === 'id' ? '0° Khatulistiwa' : '0° Equator'}
           </text>
 
-          {/* 3D extruded islands */}
-          {ISLANDS.map((isl) => (
-            <path key={`${isl.id}-depth`} d={isl.d} transform="translate(5,8)" fill="#062A3F" opacity="0.7" />
-          ))}
-          {ISLANDS.map((isl) => (
-            <path
-              key={isl.id}
-              d={isl.d}
-              fill={isl.zone === 'asiatis' ? 'url(#bioLandAsia)' : isl.zone === 'peralihan' ? 'url(#bioLandWallacea)' : 'url(#bioLandSahul)'}
-              stroke={zone === isl.zone ? '#FFFFFF' : '#0F172A'}
-              strokeWidth={zone === isl.zone ? 3 : 2}
-              strokeLinejoin="round"
-              onClick={() => setZone(isl.zone)}
-              className="cursor-pointer"
-            />
-          ))}
+          {/* REAL WALLACE LINE (Makassar Strait between Kalimantan & Sulawesi, then Bali–Lombok!) */}
+          <path d="M538,54 C526,150 510,245 486,335 C476,375 466,408 464,454" fill="none" stroke="#FACC15" strokeOpacity="0.4" strokeWidth="11" />
+          <path d="M538,54 C526,150 510,245 486,335 C476,375 466,408 464,454" fill="none" stroke="#FDE047" strokeWidth="3.8" strokeDasharray="10 7" className="animate-dash-flow" />
 
-          {/* WALLACE LINE */}
-          <path d="M444,62 C442,170 446,240 440,310 C436,345 431,362 431,422" fill="none" stroke="#FACC15" strokeOpacity="0.35" strokeWidth="10" />
-          <path d="M444,62 C442,170 446,240 440,310 C436,345 431,362 431,422" fill="none" stroke="#FDE047" strokeWidth="3.5" strokeDasharray="10 7" className="animate-dash-flow" />
-          {/* WEBER LINE */}
-          <path d="M662,62 C660,170 668,240 660,300 C656,340 653,380 652,422" fill="none" stroke="#F472B6" strokeOpacity="0.35" strokeWidth="10" />
-          <path d="M662,62 C660,170 668,240 660,300 C656,340 653,380 652,422" fill="none" stroke="#F9A8D4" strokeWidth="3.5" strokeDasharray="10 7" className="animate-dash-flow" />
+          {/* REAL WEBER LINE (Between Maluku/Banda Sea & Papua/Sahul Shelf!) */}
+          <path d="M748,54 C746,155 760,245 776,332 C784,380 778,420 772,454" fill="none" stroke="#F472B6" strokeOpacity="0.4" strokeWidth="11" />
+          <path d="M748,54 C746,155 760,245 776,332 C784,380 778,420 772,454" fill="none" stroke="#F9A8D4" strokeWidth="3.8" strokeDasharray="10 7" className="animate-dash-flow" />
 
           {/* Line name pills */}
-          <rect x="361" y="428" width="140" height="30" rx="15" fill="#1F2933" fillOpacity="0.92" stroke="#FDE047" strokeWidth="2" />
-          <text x="431" y="448" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="900">
+          <rect x="394" y="454" width="140" height="28" rx="14" fill="#0F172A" fillOpacity="0.93" stroke="#FDE047" strokeWidth="2.2" />
+          <text x="464" y="473" textAnchor="middle" fill="#FEF08A" fontSize="13" fontWeight="900">
             {lang === 'id' ? 'Garis Wallace' : 'Wallace Line'}
           </text>
-          <rect x="582" y="428" width="140" height="30" rx="15" fill="#1F2933" fillOpacity="0.92" stroke="#F9A8D4" strokeWidth="2" />
-          <text x="652" y="448" textAnchor="middle" fill="#FBCFE8" fontSize="13.5" fontWeight="900">
+          <rect x="702" y="454" width="140" height="28" rx="14" fill="#0F172A" fillOpacity="0.93" stroke="#F9A8D4" strokeWidth="2.2" />
+          <text x="772" y="473" textAnchor="middle" fill="#FBCFE8" fontSize="13" fontWeight="900">
             {lang === 'id' ? 'Garis Weber' : 'Weber Line'}
           </text>
 
-          {/* Endemic animal medallions */}
+          {/* Endemic animal medallions on their exact real islands */}
           {ANIMALS.map((a) => {
             const active = zone === a.zone;
             return (
               <g key={a.name.en} onClick={() => setZone(a.zone)} className="cursor-pointer">
-                <circle cx={a.x} cy={a.y} r={active ? 21 : 18} fill="#FFFDF7" stroke={BIO_ZONES[a.zone].color} strokeWidth={active ? 3.5 : 2.5} opacity={active ? 1 : 0.85} />
-                <text x={a.x} y={a.y + 7} textAnchor="middle" fontSize={active ? 21 : 18}>{a.emoji}</text>
+                <circle cx={a.x} cy={a.y} r={active ? 21 : 17} fill="#FFFDF7" stroke={BIO_ZONES[a.zone].color} strokeWidth={active ? 3.5 : 2.5} opacity={active ? 1 : 0.9} />
+                <text x={a.x} y={a.y + 7} textAnchor="middle" fontSize={active ? 20 : 17}>{a.emoji}</text>
                 <text
                   x={a.x}
-                  y={a.y + 36}
+                  y={a.y + 35}
                   textAnchor="middle"
                   fill="#FFFFFF"
                   stroke="#0F172A"
-                  strokeWidth="3.5"
+                  strokeWidth="4"
                   style={LABEL_STROKE}
                   fontSize="11.5"
                   fontWeight="900"
@@ -242,7 +188,7 @@ export const IndoBiodiversity3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }
               <g key={p.id} onClick={() => setZone(p.id)} className="cursor-pointer">
                 <rect
                   x={p.x}
-                  y="12"
+                  y="10"
                   width={p.w}
                   height="36"
                   rx="18"
@@ -251,27 +197,27 @@ export const IndoBiodiversity3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }
                   stroke={BIO_ZONES[p.id].color}
                   strokeWidth="3"
                 />
-                <text x={p.x + p.w / 2} y="36" textAnchor="middle" fill={active ? '#FFFFFF' : BIO_ZONES[p.id].color} fontSize="15" fontWeight="900">
+                <text x={p.x + p.w / 2} y="34" textAnchor="middle" fill={active ? '#FFFFFF' : BIO_ZONES[p.id].color} fontSize="15" fontWeight="900">
                   {t(lang, p.label)}
                 </text>
               </g>
             );
           })}
 
-          {/* Shelf labels */}
-          <text x="200" y="488" textAnchor="middle" fill="#CFFAFE" fontSize="13" fontWeight="800">
-            {lang === 'id' ? '🌏 Paparan Sunda (dulu menyatu dengan Asia)' : '🌏 Sunda Shelf (once joined to Asia)'}
+          {/* Bathymetric Shelf Labels in open ocean */}
+          <text x="190" y="496" textAnchor="middle" fill="#E0F2FE" stroke="#082F49" strokeWidth="3.5" style={LABEL_STROKE} fontSize="12.5" fontWeight="900">
+            {lang === 'id' ? '🌏 Paparan Sunda (Laut Dangkal)' : '🌏 Sunda Shelf (Shallow Sea)'}
           </text>
-          <text x="545" y="488" textAnchor="middle" fill="#FEF3C7" fontSize="13" fontWeight="800">
-            {lang === 'id' ? '🌊 Wallacea: laut dalam' : '🌊 Wallacea: deep sea'}
+          <text x="618" y="496" textAnchor="middle" fill="#FEF3C7" stroke="#082F49" strokeWidth="3.5" style={LABEL_STROKE} fontSize="12.5" fontWeight="900">
+            {lang === 'id' ? '🌊 Palung Laut Dalam Wallacea' : '🌊 Deep Wallacea Trenches'}
           </text>
-          <text x="835" y="488" textAnchor="middle" fill="#EDE9FE" fontSize="13" fontWeight="800">
-            {lang === 'id' ? '🦘 Paparan Sahul (eks. Australia)' : '🦘 Sahul Shelf (joined Australia)'}
+          <text x="908" y="496" textAnchor="middle" fill="#EDE9FE" stroke="#082F49" strokeWidth="3.5" style={LABEL_STROKE} fontSize="12.5" fontWeight="900">
+            {lang === 'id' ? '🦘 Paparan Sahul' : '🦘 Sahul Shelf'}
           </text>
 
           {/* Bottom summary ribbon */}
-          <rect x="24" y="512" width="952" height="38" rx="19" fill="#1F2933" fillOpacity="0.94" stroke="#FDE047" strokeWidth="1.8" />
-          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
+          <rect x="24" y="514" width="952" height="38" rx="19" fill="#0F172A" fillOpacity="0.94" stroke="#FDE047" strokeWidth="1.8" />
+          <text x="500" y="538" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
             {lang === 'id'
               ? '🧭 Asiatis (Barat) | Garis Wallace | Peralihan (Tengah) | Garis Weber | Australis (Timur)'
               : '🧭 Asiatic (West) | Wallace Line | Transitional (Central) | Weber Line | Australis (East)'}
@@ -543,20 +489,20 @@ export const IndoHistory3DDiagram: React.FC<{ lang: LangMode }> = ({ lang }) => 
 type ContinentId = 'asia' | 'africa' | 'europe' | 'namerica' | 'samerica' | 'australia' | 'antarctica';
 
 const CONTINENTS: Record<ContinentId, {
-  d: string;
   lx: number;
   ly: number;
+  pillW: number;
   color: string;
   emoji: string;
   name: BiText;
+  shortName?: BiText;
   landmark: BiText;
   climate: BiText;
   wildlife: BiText;
   fact: BiText;
 }> = {
   namerica: {
-    d: 'M80,90 L240,80 L300,120 L270,170 L230,200 L200,250 L170,240 L150,200 L100,170 L70,130 Z',
-    lx: 182, ly: 152, color: '#EA580C', emoji: '🦅',
+    lx: 190, ly: 186, pillW: 138, color: '#EA580C', emoji: '🦅',
     name: { en: 'North America', id: 'Amerika Utara' },
     landmark: { en: 'Grand Canyon, Rocky Mountains, Great Lakes', id: 'Grand Canyon, Pegunungan Rocky, Danau-Danau Besar' },
     climate: { en: 'Polar (Arctic Canada) → Temperate → Tropical (Mexico & Caribbean)', id: 'Kutub (Kanada utara) → Sedang → Tropis (Meksiko & Karibia)' },
@@ -564,17 +510,16 @@ const CONTINENTS: Record<ContinentId, {
     fact: { en: 'Lake Superior is one of the largest freshwater lakes on Earth!', id: 'Danau Superior adalah salah satu danau air tawar terluas di Bumi!' },
   },
   samerica: {
-    d: 'M220,270 L290,280 L320,320 L300,380 L270,440 L250,470 L240,420 L225,350 L205,300 Z',
-    lx: 262, ly: 352, color: '#16A34A', emoji: '🐆',
+    lx: 306, ly: 356, pillW: 122, color: '#16A34A', emoji: '🐆',
     name: { en: 'South America', id: 'Amerika Selatan' },
+    shortName: { en: 'S. America', id: 'Amerika Sel.' },
     landmark: { en: 'Amazon Rainforest, Andes Mountains, Machu Picchu', id: 'Hutan Hujan Amazon, Pegunungan Andes, Machu Picchu' },
     climate: { en: 'Mostly Tropical rainforest + cold Alpine Andes', id: 'Sebagian besar Tropis basah + pegunungan Andes yang dingin' },
     wildlife: { en: 'Jaguar, Toucan, Llama, Sloth', id: 'Jaguar, Burung Toucan, Llama, Kungkang' },
     fact: { en: 'The Amazon and Indonesia’s rainforests are both called “lungs of the Earth”!', id: 'Hutan Amazon dan hutan tropis Indonesia sama-sama dijuluki “paru-paru dunia”!' },
   },
   europe: {
-    d: 'M440,110 L500,90 L545,110 L535,150 L500,175 L460,170 L435,145 Z',
-    lx: 489, ly: 137, color: '#2563EB', emoji: '🏰',
+    lx: 518, ly: 158, pillW: 100, color: '#2563EB', emoji: '🏰',
     name: { en: 'Europe', id: 'Eropa' },
     landmark: { en: 'Swiss Alps, Eiffel Tower, Dutch dikes & polders', id: 'Pegunungan Alpen, Menara Eiffel, tanggul & polder Belanda' },
     climate: { en: 'Temperate 4 seasons (Spring, Summer, Autumn, Winter)', id: 'Sedang 4 musim (Semi, Panas, Gugur, Dingin)' },
@@ -582,8 +527,7 @@ const CONTINENTS: Record<ContinentId, {
     fact: { en: 'Europe is small in area but has around 44 countries!', id: 'Eropa luasnya kecil tetapi memiliki sekitar 44 negara!' },
   },
   africa: {
-    d: 'M440,200 L540,190 L580,240 L565,300 L540,360 L510,420 L490,400 L470,320 L440,270 L428,230 Z',
-    lx: 507, ly: 292, color: '#D97706', emoji: '🦁',
+    lx: 518, ly: 288, pillW: 96, color: '#D97706', emoji: '🦁',
     name: { en: 'Africa', id: 'Afrika' },
     landmark: { en: 'Sahara Desert, Nile River, Mount Kilimanjaro', id: 'Gurun Sahara, Sungai Nil, Gunung Kilimanjaro' },
     climate: { en: 'Tropical rainforest (Congo), Savanna & Hot Desert — crossed by the Equator', id: 'Hutan hujan tropis (Kongo), sabana & gurun panas — dilalui Khatulistiwa' },
@@ -591,8 +535,7 @@ const CONTINENTS: Record<ContinentId, {
     fact: { en: 'The Nile is one of the longest rivers on Earth (~6,650 km)!', id: 'Sungai Nil adalah salah satu sungai terpanjang di Bumi (±6.650 km)!' },
   },
   asia: {
-    d: 'M560,100 L700,70 L860,90 L880,140 L830,190 L790,230 L740,250 L690,230 L640,240 L600,200 L570,160 Z',
-    lx: 722, ly: 152, color: '#DC2626', emoji: '🐼',
+    lx: 734, ly: 180, pillW: 92, color: '#DC2626', emoji: '🐼',
     name: { en: 'Asia', id: 'Asia' },
     landmark: { en: 'Mount Everest, Great Wall, Borobudur & the Nusantara archipelago', id: 'Gunung Everest, Tembok Besar, Borobudur & Kepulauan Nusantara' },
     climate: { en: 'Every zone! Polar Siberia → Temperate Japan → Tropical Indonesia', id: 'Semua zona! Kutub Siberia → Sedang Jepang → Tropis Indonesia' },
@@ -600,17 +543,16 @@ const CONTINENTS: Record<ContinentId, {
     fact: { en: 'Largest continent (~30% of land) and home to more than half of all people — including Indonesia!', id: 'Benua terluas (±30% daratan) dan dihuni lebih dari separuh penduduk dunia — termasuk Indonesia!' },
   },
   australia: {
-    d: 'M790,350 L860,340 L900,370 L890,420 L840,430 L800,410 L782,380 Z',
-    lx: 842, ly: 390, color: '#7C3AED', emoji: '🦘',
+    lx: 842, ly: 386, pillW: 112, color: '#7C3AED', emoji: '🦘',
     name: { en: 'Australia / Oceania', id: 'Australia / Oseania' },
+    shortName: { en: 'Australia', id: 'Australia' },
     landmark: { en: 'Great Barrier Reef, Uluru, Sydney Opera House', id: 'Great Barrier Reef, Uluru, Gedung Opera Sydney' },
     climate: { en: 'Dry Outback desert + Tropical north coast + Temperate south', id: 'Gurun kering Outback + pesisir utara Tropis + selatan beriklim Sedang' },
     wildlife: { en: 'Kangaroo, Koala, Platypus', id: 'Kanguru, Koala, Platipus' },
     fact: { en: 'Indonesia’s southern neighbor — Papua was once joined to Australia on the Sahul Shelf!', id: 'Tetangga selatan Indonesia — Papua dulu menyatu dengan Australia di Paparan Sahul!' },
   },
   antarctica: {
-    d: 'M120,494 Q500,462 880,494 L868,508 Q500,496 132,508 Z',
-    lx: 500, ly: 497, color: '#0891B2', emoji: '🐧',
+    lx: 500, ly: 526, pillW: 122, color: '#0891B2', emoji: '🐧',
     name: { en: 'Antarctica', id: 'Antarktika' },
     landmark: { en: 'South Pole ice sheet & international research stations', id: 'Lapisan es Kutub Selatan & stasiun riset internasional' },
     climate: { en: 'Extreme Polar — the coldest, windiest continent', id: 'Kutub ekstrem — benua terdingin dan berangin paling kencang' },
@@ -625,133 +567,116 @@ export const WorldContinents3DDiagram: React.FC<{ lang: LangMode }> = ({ lang })
   const [sel, setSel] = useState<ContinentId>('asia');
   const c = CONTINENTS[sel];
 
-  const bands: { y: number; h: number; fill: string; label: BiText; ly: number }[] = [
-    { y: 44, h: 56, fill: '#E0F2FE', label: { en: 'POLAR', id: 'KUTUB' }, ly: 76 },
-    { y: 100, h: 95, fill: '#BBF7D0', label: { en: 'TEMPERATE', id: 'SEDANG' }, ly: 140 },
-    { y: 200, h: 140, fill: '#FDE68A', label: { en: 'TROPICAL', id: 'TROPIS' }, ly: 222 },
-    { y: 345, h: 92, fill: '#BBF7D0', label: { en: 'TEMPERATE', id: 'SEDANG' }, ly: 398 },
-    { y: 440, h: 66, fill: '#E0F2FE', label: { en: 'POLAR', id: 'KUTUB' }, ly: 456 },
+  const climateTags: { label: BiText; y: number }[] = [
+    { label: { en: 'POLAR', id: 'KUTUB' }, y: 54 },
+    { label: { en: 'TEMPERATE', id: 'SEDANG' }, y: 152 },
+    { label: { en: 'TROPICAL', id: 'TROPIS' }, y: 298 },
+    { label: { en: 'TEMPERATE', id: 'SEDANG' }, y: 416 },
+    { label: { en: 'POLAR', id: 'KUTUB' }, y: 486 },
   ];
 
   return (
-    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3">
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3 min-w-0 max-w-full">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
-          🌍 <Bi inline lang={lang} text={{ en: '3D World Explorer: 7 Continents, 5 Oceans & Climate Bands — Tap a Continent!', id: 'Penjelajah Dunia 3D: 7 Benua, 5 Samudra & Zona Iklim — Ketuk Benua!' }} />
+          🌍 <Bi inline lang={lang} text={{ en: '3D Topographic World Explorer: 7 Continents & 5 Oceans — Tap Any Continent!', id: 'Peta Relief Dunia 3D: 7 Benua & 5 Samudra — Ketuk Benua Mana Saja!' }} />
         </span>
         <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1FA] text-[#1D476E] border border-[#224E7A]/40">
           Merdeka IPAS Kls 6 Bab 3
         </span>
       </div>
 
-      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] shadow-inner">
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#0B4A6F] shadow-inner">
         <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
-          <defs>
-            <radialGradient id="worldOcean" cx="50%" cy="48%" r="70%">
-              <stop offset="0%" stopColor="#38BDF8" />
-              <stop offset="60%" stopColor="#0284C7" />
-              <stop offset="100%" stopColor="#0C4A6E" />
-            </radialGradient>
-            <linearGradient id="worldLandShine" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-            </linearGradient>
-          </defs>
+          {/* Real Sculpted 3D Relief World Map */}
+          <image
+            href="/images/diagrams/ch12-world-relief-3d.webp"
+            x="0"
+            y="0"
+            width="1000"
+            height="562"
+            preserveAspectRatio="xMidYMid slice"
+          />
 
-          <rect x="0" y="0" width="1000" height="562" fill="url(#worldOcean)" />
-
-          {/* Climate bands */}
-          {bands.map((b, i) => (
-            <rect key={i} x="0" y={b.y} width="1000" height={b.h} fill={b.fill} fillOpacity="0.16" />
-          ))}
-
-          {/* Equator & Tropics */}
-          <line x1="0" y1="270" x2="1000" y2="270" stroke="#FDE047" strokeWidth="2.5" strokeDasharray="10 6" />
-          <line x1="0" y1="200" x2="1000" y2="200" stroke="#FEF3C7" strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="4 6" />
-          <line x1="0" y1="340" x2="1000" y2="340" stroke="#FEF3C7" strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="4 6" />
-          <text x="372" y="263" textAnchor="middle" fill="#FEF08A" fontSize="11.5" fontWeight="900">
+          {/* Real 0° Equator crossing Northern South America, Central Africa & Indonesia */}
+          <line x1="0" y1="298" x2="918" y2="298" stroke="#FDE047" strokeOpacity="0.82" strokeWidth="2.2" strokeDasharray="10 6" />
+          <rect x="342" y="274" width="96" height="20" rx="10" fill="#0F172A" fillOpacity="0.82" />
+          <text x="390" y="288" textAnchor="middle" fill="#FEF08A" fontSize="10.5" fontWeight="900">
             {lang === 'id' ? '0° Khatulistiwa' : '0° Equator'}
           </text>
 
-          {/* Ocean names */}
-          <g fill="#E0F2FE" fontSize="13" fontWeight="800" fontStyle="italic" opacity="0.9">
-            <text x="110" y="330" textAnchor="middle">{lang === 'id' ? 'Samudra Pasifik' : 'Pacific Ocean'}</text>
-            <text x="375" y="330" textAnchor="middle">{lang === 'id' ? 'S. Atlantik' : 'Atlantic'}</text>
-            <text x="675" y="365" textAnchor="middle">{lang === 'id' ? 'Samudra Hindia' : 'Indian Ocean'}</text>
-            <text x="500" y="64" textAnchor="middle">{lang === 'id' ? 'Samudra Arktik' : 'Arctic Ocean'}</text>
-            <text x="500" y="460" textAnchor="middle">{lang === 'id' ? 'Samudra Selatan' : 'Southern Ocean'}</text>
+          {/* 5 Ocean Names placed cleanly in open ocean spaces */}
+          <g fill="#E0F2FE" stroke="#082F49" strokeWidth="3.5" style={LABEL_STROKE} fontSize="12.5" fontWeight="800" fontStyle="italic">
+            <text x="112" y="360" textAnchor="middle">{lang === 'id' ? 'Samudra Pasifik' : 'Pacific Ocean'}</text>
+            <text x="394" y="236" textAnchor="middle">{lang === 'id' ? 'S. Atlantik' : 'Atlantic Ocean'}</text>
+            <text x="676" y="392" textAnchor="middle">{lang === 'id' ? 'Samudra Hindia' : 'Indian Ocean'}</text>
+            <text x="628" y="48" textAnchor="middle">{lang === 'id' ? 'Samudra Arktik' : 'Arctic Ocean'}</text>
+            <text x="500" y="468" textAnchor="middle">{lang === 'id' ? 'Samudra Selatan' : 'Southern Ocean'}</text>
           </g>
 
-          {/* 3D extruded continents */}
-          {CONTINENT_ORDER.map((id) => (
-            <path key={`${id}-depth`} d={CONTINENTS[id].d} transform="translate(5,8)" fill="#082F49" opacity="0.6" />
-          ))}
+          {/* Glowing Indonesia Highlight Pin right on the real 3D archipelago */}
+          <g onClick={() => setSel('asia')} className="cursor-pointer">
+            <circle cx="792" cy="316" r="24" fill="#FACC15" fillOpacity="0.24" stroke="#FEF08A" strokeWidth="2" strokeDasharray="4 4" />
+            <line x1="768" y1="316" x2="722" y2="316" stroke="#FFFFFF" strokeWidth="3" />
+            <rect x="616" y="302" width="108" height="28" rx="14" fill="#FFFDF7" fillOpacity="0.96" stroke="#B91C1C" strokeWidth="2.5" />
+            <text x="670" y="321" textAnchor="middle" fill="#991B1B" fontSize="12.5" fontWeight="900">🇮🇩 Indonesia</text>
+          </g>
+
+          {/* 7 Clickable High-Contrast Continent Pills */}
           {CONTINENT_ORDER.map((id) => {
+            const item = CONTINENTS[id];
             const active = sel === id;
+            const labelText = item.shortName ? t(lang, item.shortName) : t(lang, item.name);
             return (
               <g key={id} onClick={() => setSel(id)} className="cursor-pointer">
-                <path
-                  d={CONTINENTS[id].d}
-                  fill={CONTINENTS[id].color}
-                  fillOpacity={active ? 1 : 0.82}
-                  stroke={active ? '#FFFFFF' : '#0F172A'}
-                  strokeWidth={active ? 4 : 2}
-                  strokeLinejoin="round"
+                <rect
+                  x={item.lx - item.pillW / 2}
+                  y={item.ly - 15}
+                  width={item.pillW}
+                  height="30"
+                  rx="15"
+                  fill={active ? item.color : '#0F172A'}
+                  fillOpacity={active ? 0.98 : 0.84}
+                  stroke={active ? '#FEF08A' : '#FFFFFF'}
+                  strokeWidth={active ? 3 : 1.8}
                 />
-                <path d={CONTINENTS[id].d} fill="url(#worldLandShine)" pointerEvents="none" />
+                <text
+                  x={item.lx}
+                  y={item.ly + 5}
+                  textAnchor="middle"
+                  fill="#FFFFFF"
+                  fontSize="12.5"
+                  fontWeight="900"
+                >
+                  {item.emoji} {labelText}
+                </text>
               </g>
             );
           })}
 
-          {/* Indonesia archipelago highlight */}
-          <g>
-            <circle cx="800" cy="284" r="34" fill="#FACC15" opacity="0.28" />
-            <path d="M748,276 L770,288 L766,294 L746,282 Z M774,296 L806,298 L806,303 L774,301 Z M784,272 L806,268 L808,284 L788,286 Z M814,272 L828,272 L824,292 L816,292 Z M836,282 L862,288 L860,298 L836,294 Z" fill="#B91C1C" stroke="#FFFFFF" strokeWidth="1.6" />
-            <rect x="868" y="270" width="104" height="28" rx="14" fill="#FFFDF7" stroke="#B91C1C" strokeWidth="2.5" />
-            <text x="920" y="289" textAnchor="middle" fill="#991B1B" fontSize="13" fontWeight="900">🇮🇩 Indonesia</text>
-          </g>
-
-          {/* Continent labels */}
-          {CONTINENT_ORDER.map((id) => (
-            <text
-              key={`${id}-label`}
-              x={CONTINENTS[id].lx}
-              y={CONTINENTS[id].ly}
-              textAnchor="middle"
-              fill="#FFFFFF"
-              stroke="#0F172A"
-              strokeWidth="4"
-              style={LABEL_STROKE}
-              fontSize={id === 'antarctica' ? 12 : 14}
-              fontWeight="900"
-              pointerEvents="none"
-            >
-              {CONTINENTS[id].emoji} {id === 'samerica' ? (lang === 'id' ? 'Amerika Sel.' : 'S. America') : id === 'australia' ? 'Australia' : t(lang, CONTINENTS[id].name)}
-            </text>
-          ))}
-
-          {/* Climate band tags (right edge, in open ocean) */}
-          {bands.map((b, i) => (
+          {/* Climate Zone Tags cleanly along far-right ocean margin */}
+          {climateTags.map((ct, i) => (
             <g key={`tag-${i}`}>
-              <rect x="924" y={b.ly - 13} width="68" height="18" rx="9" fill="#0F172A" fillOpacity="0.75" />
-              <text x="958" y={b.ly} textAnchor="middle" fill="#F8FAFC" fontSize="10" fontWeight="900">{t(lang, b.label)}</text>
+              <rect x="920" y={ct.y - 10} width="72" height="20" rx="10" fill="#0F172A" fillOpacity="0.82" stroke="#38BDF8" strokeOpacity="0.5" strokeWidth="1.2" />
+              <text x="956" y={ct.y + 4} textAnchor="middle" fill="#F8FAFC" fontSize="10" fontWeight="900">
+                {t(lang, ct.label)}
+              </text>
             </g>
           ))}
 
-          {/* Title pill */}
-          <rect x="300" y="8" width="400" height="32" rx="16" fill="#FFFDF7" fillOpacity="0.96" stroke="#1D476E" strokeWidth="2.5" />
-          <text x="500" y="30" textAnchor="middle" fill="#1D476E" fontSize="15" fontWeight="900">
-            {lang === 'id' ? '🌍 7 BENUA & 5 SAMUDRA BUMI' : '🌍 EARTH’S 7 CONTINENTS & 5 OCEANS'}
-          </text>
-
-          {/* Bottom ribbon */}
-          <rect x="24" y="514" width="952" height="38" rx="19" fill="#0F172A" fillOpacity="0.94" stroke="#FDE047" strokeWidth="1.8" />
-          <text x="500" y="538" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
-            {lang === 'id'
-              ? '🌡️ Makin jauh dari Khatulistiwa → makin dingin: Tropis → Subtropis → Sedang (4 musim) → Kutub'
-              : '🌡️ Farther from the Equator → colder: Tropical → Subtropical → Temperate (4 seasons) → Polar'}
+          {/* Title pill tucked neatly in top ocean margin */}
+          <rect x="300" y="6" width="400" height="30" rx="15" fill="#FFFDF7" fillOpacity="0.96" stroke="#1D476E" strokeWidth="2.5" />
+          <text x="500" y="26" textAnchor="middle" fill="#1D476E" fontSize="14.5" fontWeight="900">
+            {lang === 'id' ? '🌍 PETA RELIEF 3D: 7 BENUA & 5 SAMUDRA' : '🌍 3D RELIEF MAP: 7 CONTINENTS & 5 OCEANS'}
           </text>
         </svg>
+
+        {/* Crisp Climate Summary Strip neatly below the map so Antarctica stays 100% unobstructed */}
+        <div className="bg-[#0F172A] text-[#FEF08A] px-4 py-2 text-center font-fun font-bold text-xs sm:text-sm border-t-2 border-[#FDE047]">
+          {lang === 'id'
+            ? '🌡️ Makin jauh dari Khatulistiwa → makin dingin: Tropis → Subtropis → Sedang (4 musim) → Kutub'
+            : '🌡️ Farther from the Equator → colder: Tropical → Subtropical → Temperate (4 seasons) → Polar'}
+        </div>
       </div>
 
       <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 space-y-2">

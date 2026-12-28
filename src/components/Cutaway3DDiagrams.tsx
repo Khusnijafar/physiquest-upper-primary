@@ -102,21 +102,21 @@ const CutawayDiagramShell: React.FC<CutawayDiagramShellProps> = ({
             <g>
               <rect
                 x={topTitlePill.x}
-                y="10"
+                y="6"
                 width={topTitlePill.w}
-                height="36"
-                rx="18"
+                height="34"
+                rx="17"
                 fill={topTitlePill.bgFill || '#FFFDF7'}
-                fillOpacity="0.96"
+                fillOpacity="0.99"
                 stroke={topTitlePill.border}
                 strokeWidth="2.8"
               />
               <text
                 x={topTitlePill.x + topTitlePill.w / 2}
-                y="34"
+                y="29"
                 textAnchor="middle"
                 fill={topTitlePill.textFill}
-                fontSize="16"
+                fontSize="15.5"
                 fontWeight="900"
               >
                 {txt(topTitlePill.text)}
@@ -1194,3 +1194,392 @@ export const BodyHeartCutaway3D: React.FC<{ lang: LangMode }> = ({ lang }) => (
     }}
   />
 );
+
+// =========================================================================
+// 11. CHAPTER 10 — 3D MACRO CUTAWAY: ELECTRICAL CABLE (CONDUCTOR VS INSULATOR)
+// =========================================================================
+export const ElecCableCutaway3D: React.FC<{ lang: LangMode }> = ({ lang }) => (
+  <CutawayDiagramShell
+    lang={lang}
+    headerEmoji="🔌"
+    headerTitle={{ en: '3D Macro Cutaway Power Cable — Tap Layers 1–4!', id: 'Potongan Makro 3D Kabel Listrik — Ketuk Lapisan 1–4!' }}
+    standardBadge="Cambridge 6Pe.02 • Conductors & Insulators"
+    imageHref="/images/diagrams/ch10-cable-cutaway-3d.webp"
+    topTitlePill={{
+      x: 225,
+      w: 550,
+      text: { en: '🔌 3D CABLE CUTAWAY: COPPER CONDUCTOR + PVC INSULATOR', id: '🔌 POTONGAN 3D KABEL: KONDUKTOR TEMBAGA + ISOLATOR PVC' },
+      border: '#D97706',
+      textFill: '#92400E',
+    }}
+    defaultPinId="copper"
+    pins={[
+      {
+        id: 'outer', num: 1, emoji: '🛡️', color: '#334155',
+        px: 316, py: 266, boxX: 20, boxY: 66, boxW: 230, anchor: 'bottom',
+        label: { en: 'Outer Rubber Jacket', id: 'Jaket Karet Luar' },
+        sub: { en: 'INSULATOR protects hands!', id: 'ISOLATOR lindungi tangan!' },
+        title: { en: '1. Outer Rubber / PVC Jacket (Isolator Luar)', id: '1. Jaket Karet / PVC Luar (Isolator)' },
+        desc: {
+          en: 'Thick flexible rubber-plastic insulator blocks electricity from escaping — keeping your fingers 100% safe when plugging in appliances!',
+          id: 'Lapisan karet-plastik isolator tebal menahan arus listrik agar tidak bocor — menjaga tanganmu aman saat memegang kabel!',
+        },
+      },
+      {
+        id: 'sleeves', num: 2, emoji: '🎨', color: '#0284C7',
+        px: 586, py: 226, boxX: 378, boxY: 66, boxW: 244, anchor: 'bottom',
+        label: { en: 'Colored PVC Sleeves', id: 'Selubung PVC Warna' },
+        sub: { en: 'Stops short circuits!', id: 'Cegah korsleting!' },
+        title: { en: '2. Individual Colored Insulators (Live & Neutral)', id: '2. Selubung Isolator Warna-Warni (Fasa & Netral)' },
+        desc: {
+          en: 'Separate brown (Live) and blue (Neutral) plastic coatings keep the copper wires from touching and causing dangerous short circuits!',
+          id: 'Lapisan plastik cokelat (Fasa) dan biru (Netral) memisahkan kabel tembaga agar tidak bersentuhan dan memicu korsleting!',
+        },
+      },
+      {
+        id: 'copper', num: 3, emoji: '⚡', color: '#EA580C',
+        px: 742, py: 280, boxX: 744, boxY: 66, boxW: 236, anchor: 'bottom',
+        label: { en: 'Copper Strands', id: 'Serat Tembaga' },
+        sub: { en: 'Super CONDUCTOR metal!', id: 'Logam KONDUKTOR cepat!' },
+        title: { en: '3. Braided Copper Core (Konduktor Tembaga)', id: '3. Inti Serat Tembaga (Konduktor Listrik)' },
+        desc: {
+          en: 'Copper metal is an outstanding electrical CONDUCTOR with super low resistance — letting electric current zip smoothly to bulbs and fans!',
+          id: 'Logam tembaga adalah KONDUKTOR listrik unggul berhambatan sangat rendah — menghantarkan arus lancar menuju lampu dan alat rumah!',
+        },
+      },
+      {
+        id: 'earth', num: 4, emoji: '🌿', color: '#15803D',
+        px: 588, py: 332, boxX: 360, boxY: 424, boxW: 280, anchor: 'top',
+        label: { en: 'Yellow-Green Earth Wire', id: 'Kabel Ground (Kuning-Hijau)' },
+        sub: { en: 'Safety ground path!', id: 'Pengaman arus bocor ke tanah!' },
+        title: { en: '4. Yellow-Green Earth / Ground Safety Wire', id: '4. Kabel Pembumian / Ground (Kuning-Hijau)' },
+        desc: {
+          en: 'Special international safety wire that guides accidental stray current safely into the ground so metal appliances never shock you!',
+          id: 'Kabel pengaman standar internasional yang menyalurkan arus bocor ke tanah agar bodi logam kulkas atau mesin cuci tidak menyetrum!',
+        },
+      },
+    ]}
+    bottomRibbon={{
+      en: '⚡ Smart Safety Design: Copper CONDUCTOR inside moves electricity • PVC Rubber INSULATOR outside keeps people safe!',
+      id: '⚡ Desain Cerdas & Aman: Tembaga KONDUKTOR di dalam mengalirkan listrik • Karet PVC ISOLATOR di luar melindungi kita!',
+    }}
+  />
+);
+
+// =========================================================================
+// 12. CHAPTER 11 — 3D CUTAWAY VACUUM THERMOS FLASK (3 HEAT TRANSFER BLOCKERS)
+// =========================================================================
+export const SpaceHeatThermosCutaway3D: React.FC<{ lang: LangMode }> = ({ lang }) => (
+  <CutawayDiagramShell
+    lang={lang}
+    headerEmoji="🫖"
+    headerTitle={{ en: '3D Cutaway Vacuum Thermos — How It Beats ALL 3 Heat Losses!', id: 'Potongan 3D Termos Vakum — Cara Menahan 3 Perpindahan Kalor!' }}
+    standardBadge="Merdeka IPAS Kls 6 • Conduction, Convection & Radiation"
+    imageHref="/images/diagrams/ch11-thermos-cutaway-3d.webp"
+    topTitlePill={{
+      x: 235,
+      w: 530,
+      text: { en: '🫖 3D VACUUM THERMOS: CONDUCTION • CONVECTION • RADIATION', id: '🫖 POTONGAN 3D TERMOS: KONDUKSI • KONVEKSI • RADIASI' },
+      border: '#0284C7',
+      textFill: '#0C4A6E',
+    }}
+    defaultPinId="vacuum"
+    pins={[
+      {
+        id: 'lid', num: 1, emoji: '🔒', color: '#1E3A8A',
+        px: 500, py: 102, boxX: 16, boxY: 74, boxW: 224,
+        label: { en: 'Insulated Lid', id: 'Tutup Isolator Rapat' },
+        sub: { en: 'Blocks CONVECTION!', id: 'Menahan KONVEKSI!' },
+        title: { en: '1. Plastic Screw Lid & Silicone Seal (Tutup Isolator)', id: '1. Tutup Plastik & Karet Rapat (Penahan Konveksi)' },
+        desc: {
+          en: 'Traps warm rising steam inside so hot air cannot circulate out — stopping heat escape by CONVECTION and evaporation!',
+          id: 'Mengunci uap panas agar udara panas tidak mengalir keluar — menghentikan hilangnya kalor secara KONVEKSI dan penguapan!',
+        },
+      },
+      {
+        id: 'vacuum', num: 2, emoji: '🌌', color: '#0284C7',
+        px: 446, py: 256, boxX: 16, boxY: 222, boxW: 224,
+        label: { en: 'Empty Vacuum Gap', id: 'Ruang Hampa (Vakum)' },
+        sub: { en: '0 air → 0 Conduction!', id: 'Tanpa udara → 0 Konduksi!' },
+        title: { en: '2. Double-Wall Vacuum Gap (Ruang Hampa Udara)', id: '2. Ruang Hampa Udara (Vakum) di Antara Dinding' },
+        desc: {
+          en: 'All air is pumped out between the walls! With ZERO particles inside the vacuum, heat cannot cross by CONDUCTION or CONVECTION!',
+          id: 'Seluruh udara disedot keluar dari celah dinding ganda! Tanpa partikel udara, panas tidak bisa merambat lewat KONDUKSI maupun KONVEKSI!',
+        },
+      },
+      {
+        id: 'pad', num: 3, emoji: '🛡️', color: '#475569',
+        px: 470, py: 486, boxX: 16, boxY: 370, boxW: 224,
+        label: { en: 'Rubber Cushion', id: 'Bantalan Karet Bawah' },
+        sub: { en: 'Insulator base support', id: 'Isolator penahan kaca' },
+        title: { en: '3. Insulating Rubber Cushion Base (Bantalan Isolator)', id: '3. Bantalan Karet Isolator Penopang' },
+        desc: {
+          en: 'Cushions the fragile glass flask safely away from the metal outer wall while blocking conductive heat leaks downward!',
+          id: 'Menahan botol kaca bagian dalam agar tidak menyentuh logam luar sekaligus mencegah perpindahan panas konduksi ke bawah!',
+        },
+      },
+      {
+        id: 'shell', num: 4, emoji: '✨', color: '#0D9488',
+        px: 572, py: 204, boxX: 760, boxY: 74, boxW: 224,
+        label: { en: 'Outer Steel Shell', id: 'Dinding Luar Pelindung' },
+        sub: { en: 'Cool to touch outside!', id: 'Tetap dingin dipegang!' },
+        title: { en: '4. Sturdy Outer Stainless Shell (Cangkang Luar)', id: '4. Cangkang Luar Baja Tahan Karat' },
+        desc: {
+          en: 'Protects the inner vacuum chamber from bumps — notice the outside feels cool even when boiling tea sits inches away!',
+          id: 'Melindungi tabung vakum di dalam dari benturan — bagian luarnya tetap terasa sejuk meski teh di dalam sangat panas!',
+        },
+      },
+      {
+        id: 'silver', num: 5, emoji: '🪞', color: '#D97706',
+        px: 544, py: 296, boxX: 760, boxY: 222, boxW: 224,
+        label: { en: 'Silvered Mirror Wall', id: 'Dinding Kaca Perak' },
+        sub: { en: 'Reflects RADIATION!', id: 'Pantulkan RADIASI!' },
+        title: { en: '5. Shiny Silvered Inner Wall (Dinding Kaca Mengilap)', id: '5. Lapisan Kaca Perak Mengilap (Penahan Radiasi)' },
+        desc: {
+          en: 'Even though RADIATION waves can cross empty vacuum, the mirror-bright silver coating reflects infrared heat right back into your tea!',
+          id: 'Meski gelombang RADIASI bisa menembus ruang hampa, lapisan perak mengilap memantulkan pancaran panas kembali ke dalam teh!',
+        },
+      },
+      {
+        id: 'tea', num: 6, emoji: '☕', color: '#EA580C',
+        px: 500, py: 356, boxX: 760, boxY: 370, boxW: 224,
+        label: { en: 'Hot Tea Inside', id: 'Teh Panas di Dalam' },
+        sub: { en: 'Stays warm for hours!', id: 'Tetap panas berjam-jam!' },
+        title: { en: '6. Trapped Thermal Energy (Kalor Terjaga Lama)', id: '6. Energi Panas Terjaga Berjam-Jam' },
+        desc: {
+          en: 'Works in reverse too! Pour icy water inside and the exact same 3 barriers stop outside heat from entering, keeping ice cold all day!',
+          id: 'Berlaku sebaliknya juga! Jika diisi air es, 3 pelindung yang sama mencegah panas dari luar masuk sehingga minuman tetap dingin seharian!',
+        },
+      },
+    ]}
+    bottomRibbon={{
+      en: '🔥 Genius Physics: Vacuum blocks Conduction & Convection • Silver Mirror reflects Radiation • Tight Lid traps rising Steam!',
+      id: '🔥 Fisika Cerdas: Vakum tahan Konduksi & Konveksi • Cermin Perak pantulkan Radiasi • Tutup Rapat kunci uap panas!',
+    }}
+  />
+);
+
+// =========================================================================
+// 13. CHAPTER 11 — 3D PLANETARIUM SOLAR SYSTEM (SUN + ALL 8 PLANETS!)
+// =========================================================================
+interface SolarBody {
+  id: string;
+  num: number;
+  emoji: string;
+  px: number;
+  py: number;
+  tagY: number;
+  color: string;
+  name: BiText;
+  category: BiText;
+  orbit: BiText;
+  fact: BiText;
+}
+
+const SOLAR_BODIES: SolarBody[] = [
+  {
+    id: 'sun', num: 0, emoji: '☀️', px: 64, py: 282, tagY: 102, color: '#F59E0B',
+    name: { en: 'The Sun', id: 'Matahari' },
+    category: { en: 'G-Type Yellow Star (99.8% of System Mass)', id: 'Bintang Pusat (99,8% Massa Tata Surya)' },
+    orbit: { en: 'Center anchor — gravity holds all 8 planets!', id: 'Pusat gravitasi pengikat seluruh 8 planet!' },
+    fact: { en: 'Produces light & heat via nuclear fusion; sunlight takes 8 minutes 20 seconds to reach Earth!', id: 'Menghasilkan cahaya & panas; sinar Matahari butuh 8 menit 20 detik untuk tiba di Bumi!' },
+  },
+  {
+    id: 'mercury', num: 1, emoji: '🪨', px: 180, py: 282, tagY: 348, color: '#94A3B8',
+    name: { en: '1. Mercury', id: '1. Merkurius' },
+    category: { en: 'Inner Rocky Planet • Smallest & Closest', id: 'Planet Dalam Berbatu • Terkecil & Terdekat' },
+    orbit: { en: '88 Earth days (fastest orbit!)', id: '88 hari Bumi (revolusi tercepat!)' },
+    fact: { en: 'No thick atmosphere to trap heat — scorching +430°C by day and freezing −180°C at night!', id: 'Hampir tanpa atmosfer sehingga sangat panas siang hari (+430°C) dan sangat beku malam hari (−180°C)!' },
+  },
+  {
+    id: 'venus', num: 2, emoji: '🟡', px: 252, py: 282, tagY: 206, color: '#FBBF24',
+    name: { en: '2. Venus', id: '2. Venus' },
+    category: { en: 'Inner Rocky Planet • Hottest Planet!', id: 'Planet Dalam Berbatu • Planet Terpanas!' },
+    orbit: { en: '225 Earth days • Spins backward (East→West)!', id: '225 hari Bumi • Rotasi berlawanan (Timur→Barat)!' },
+    fact: { en: 'Thick CO₂ clouds create a runaway greenhouse effect (~465°C) — glowing bright as the Morning Star!', id: 'Awan CO₂ tebal memicu efek rumah kaca ekstrem (~465°C) — bersinar paling terang sebagai Bintang Kejora!' },
+  },
+  {
+    id: 'earth', num: 3, emoji: '🌍', px: 338, py: 282, tagY: 364, color: '#38BDF8',
+    name: { en: '3. Earth', id: '3. Bumi' },
+    category: { en: 'Inner Rocky Planet • Only Known Life!', id: 'Planet Dalam Berbatu • Planet Kehidupan!' },
+    orbit: { en: '365¼ days orbit • 24h spin • 23.5° tilt (Seasons!)', id: '365¼ hari revolusi • 24 jam rotasi • miring 23,5°!' },
+    fact: { en: 'Liquid oceans, breathable O₂ atmosphere, protective magnetic shield, and 1 faithful Moon!', id: 'Memiliki air cair, atmosfer kaya O₂, perisai medan magnet, dan 1 satelit alami (Bulan)!' },
+  },
+  {
+    id: 'mars', num: 4, emoji: '🔴', px: 422, py: 282, tagY: 212, color: '#EF4444',
+    name: { en: '4. Mars', id: '4. Mars' },
+    category: { en: 'Inner Rocky Planet • The Red Planet', id: 'Planet Dalam Berbatu • Planet Merah' },
+    orbit: { en: '687 Earth days • 2 tiny moons (Phobos & Deimos)', id: '687 hari Bumi • 2 bulan kecil (Phobos & Deimos)' },
+    fact: { en: 'Rusty iron-oxide dust paints Mars red — home to Olympus Mons, the tallest volcano in the Solar System!', id: 'Debu oksida besi membuat Mars tampak merah — rumah bagi Olympus Mons, gunung tertinggi di Tata Surya!' },
+  },
+  {
+    id: 'jupiter', num: 5, emoji: '🟠', px: 530, py: 282, tagY: 386, color: '#FB923C',
+    name: { en: '5. Jupiter', id: '5. Jupiter' },
+    category: { en: 'Outer Gas Giant • Largest Planet!', id: 'Planet Luar Raksasa Gas • Terbesar!' },
+    orbit: { en: '11.9 Earth years • Fastest 10-hour spin!', id: '11,9 tahun Bumi • Rotasi tercepat (~10 jam)!' },
+    fact: { en: 'So massive over 1,300 Earths fit inside, with the Great Red Spot storm raging for centuries and 95+ moons!', id: 'Sangat raksasa (muat >1.300 Bumi) dengan badai Bintik Merah Besar dan lebih dari 95 bulan!' },
+  },
+  {
+    id: 'saturn', num: 6, emoji: '🪐', px: 686, py: 282, tagY: 186, color: '#FDE047',
+    name: { en: '6. Saturn', id: '6. Saturnus' },
+    category: { en: 'Outer Gas Giant • Ringed Jewel!', id: 'Planet Luar Raksasa Gas • Bercincin Indah!' },
+    orbit: { en: '29.5 Earth years • 140+ moons (Titan!)', id: '29,5 tahun Bumi • >140 bulan (termasuk Titan!)' },
+    fact: { en: 'Its dazzling wide rings are made of billions of orbiting water-ice chunks and rocky dust!', id: 'Cincin lebarnya tersusun dari miliaran bongkahan es dan debu batuan yang mengorbit indah!' },
+  },
+  {
+    id: 'uranus', num: 7, emoji: '🩵', px: 826, py: 282, tagY: 368, color: '#22D3EE',
+    name: { en: '7. Uranus', id: '7. Uranus' },
+    category: { en: 'Outer Ice Giant • Sideways Roller!', id: 'Planet Luar Raksasa Es • Berputar Miring 98°!' },
+    orbit: { en: '84 Earth years • Tilted ~98° on its side!', id: '84 tahun Bumi • Poros miring ekstrem ~98°!' },
+    fact: { en: 'Methane gas gives Uranus its pale ice-cyan glow, and it literally rolls sideways around the Sun!', id: 'Gas metana memberi warna biru es lembut, dan poros miringnya membuatnya menggelinding menyamping!' },
+  },
+  {
+    id: 'neptune', num: 8, emoji: '🔵', px: 924, py: 282, tagY: 206, color: '#3B82F6',
+    name: { en: '8. Neptune', id: '8. Neptunus' },
+    category: { en: 'Outer Ice Giant • Farthest & Windiest!', id: 'Planet Luar Raksasa Es • Terjauh & Terkencang!' },
+    orbit: { en: '165 Earth years (longest orbit!)', id: '165 tahun Bumi (revolusi terlama!)' },
+    fact: { en: 'Deep royal-blue world whipped by supersonic winds over 2,000 km/h — the farthest major planet from the Sun!', id: 'Planet biru tua terjauh dari Matahari dengan hembusan angin supersonik lebih dari 2.000 km/jam!' },
+  },
+];
+
+export const SpaceSolarSystemCutaway3D: React.FC<{ lang: LangMode }> = ({ lang }) => {
+  const [selectedId, setSelectedId] = useState('earth');
+  const body = SOLAR_BODIES.find((b) => b.id === selectedId) || SOLAR_BODIES[3];
+  const txt = (b: BiText) => (lang === 'id' ? b.id : b.en);
+
+  return (
+    <div className="rounded-2xl border-2 border-[#1F2933] bg-[#FAF5E8] p-4 space-y-3 min-w-0 max-w-full">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-fun font-bold text-xs uppercase text-[#1D476E]">
+          🪐 <Bi inline lang={lang} text={{ en: '3D Planetarium Solar System — Tap the Sun or Any Planet 1–8!', id: 'Planetarium 3D Tata Surya — Ketuk Matahari atau Planet 1–8!' }} />
+        </span>
+        <span className="text-[11px] font-fun font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1FA] text-[#1D476E] border border-[#224E7A]/40">
+          Merdeka IPAS Kls 6 Bab 5 • Cambridge 6ESs
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#1F2933] bg-[#070D1D] shadow-inner">
+        <svg viewBox="0 0 1000 562" className="w-full h-auto block select-none">
+          <image
+            href="/images/diagrams/ch11-solar-system-3d.webp"
+            x="0"
+            y="0"
+            width="1000"
+            height="562"
+            preserveAspectRatio="xMidYMid slice"
+          />
+
+          {/* Top Title Pill */}
+          <rect x="235" y="10" width="530" height="36" rx="18" fill="#0F172A" fillOpacity="0.94" stroke="#FACC15" strokeWidth="2.5" />
+          <text x="500" y="34" textAnchor="middle" fill="#FEF08A" fontSize="15.5" fontWeight="900">
+            {lang === 'id' ? '🪐 MODEL 3D TATA SURYA: MATAHARI + 8 PLANET BERURUTAN' : '🪐 3D SOLAR SYSTEM: THE SUN + 8 PLANETS IN ORDER'}
+          </text>
+
+          {/* Asteroid Belt Divider (Inner Rocky vs Outer Gas/Ice Giants) */}
+          <line x1="462" y1="62" x2="462" y2="494" stroke="#94A3B8" strokeOpacity="0.65" strokeWidth="2.2" strokeDasharray="6 7" />
+          <rect x="130" y="58" width="316" height="28" rx="14" fill="#1E293B" fillOpacity="0.88" stroke="#F97316" strokeWidth="1.8" />
+          <text x="288" y="77" textAnchor="middle" fill="#FED7AA" fontSize="12.5" fontWeight="900">
+            {lang === 'id' ? '🪨 Planet Dalam Berbatu (1–4)' : '🪨 Inner Rocky Planets (1–4)'}
+          </text>
+          <rect x="480" y="58" width="356" height="28" rx="14" fill="#1E293B" fillOpacity="0.88" stroke="#38BDF8" strokeWidth="1.8" />
+          <text x="658" y="77" textAnchor="middle" fill="#BAE6FD" fontSize="12.5" fontWeight="900">
+            {lang === 'id' ? '💨 Planet Luar Raksasa Gas & Es (5–8)' : '💨 Outer Gas & Ice Giants (5–8)'}
+          </text>
+          <rect x="394" y="458" width="136" height="24" rx="12" fill="#0F172A" fillOpacity="0.9" stroke="#94A3B8" strokeWidth="1.5" />
+          <text x="462" y="474" textAnchor="middle" fill="#CBD5E1" fontSize="11" fontWeight="800">
+            {lang === 'id' ? '☄️ Sabuk Asteroid' : '☄️ Asteroid Belt'}
+          </text>
+
+          {/* Interactive Non-Overlapping Planet Hotspots + Floating Tags */}
+          {SOLAR_BODIES.map((b) => {
+            const isAct = b.id === selectedId;
+            const pillW = b.id === 'sun' ? 92 : 106;
+            const pillX = Math.max(12, Math.min(1000 - pillW - 12, b.px - pillW / 2));
+            return (
+              <g key={b.id} onClick={() => setSelectedId(b.id)} className="cursor-pointer">
+                {/* Invisible generous click hitbox over the 3D planet itself */}
+                <circle
+                  cx={b.px}
+                  cy={b.py}
+                  r={b.id === 'jupiter' ? 58 : b.id === 'saturn' ? 50 : 34}
+                  fill="transparent"
+                  stroke={isAct ? '#FDE047' : 'transparent'}
+                  strokeWidth="3.2"
+                  strokeDasharray={isAct ? '7 5' : undefined}
+                />
+                {/* Short stem to floating label pill */}
+                <line
+                  x1={b.px}
+                  y1={b.tagY > b.py ? b.tagY - 14 : b.tagY + 14}
+                  x2={b.px}
+                  y2={b.tagY > b.py ? b.py + 28 : b.py - 28}
+                  stroke={isAct ? '#FDE047' : b.color}
+                  strokeOpacity="0.75"
+                  strokeWidth="2"
+                />
+                <rect
+                  x={pillX}
+                  y={b.tagY - 14}
+                  width={pillW}
+                  height="28"
+                  rx="14"
+                  fill={isAct ? '#EE7B24' : '#0F172A'}
+                  fillOpacity="0.94"
+                  stroke={isAct ? '#FEF08A' : b.color}
+                  strokeWidth={isAct ? 2.8 : 2}
+                />
+                <text
+                  x={pillX + pillW / 2}
+                  y={b.tagY + 5}
+                  textAnchor="middle"
+                  fill="#FFFFFF"
+                  fontSize="12"
+                  fontWeight="900"
+                >
+                  {txt(b.name)}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Bottom Summary Ribbon */}
+          <rect x="24" y="512" width="952" height="38" rx="19" fill="#0F172A" fillOpacity="0.94" stroke="#FACC15" strokeWidth="1.6" />
+          <text x="500" y="536" textAnchor="middle" fill="#FEF08A" fontSize="13.5" fontWeight="800">
+            {lang === 'id'
+              ? '🌟 Hafalan Urutan 8 Planet: Me-Ve-Bu-Ma (Berbatu) | Sabuk Asteroid | Ju-Sa-U-Ne (Raksasa Gas & Es)!'
+              : '🌟 Memory Trick: My Very Educated Mother (Rocky) | Asteroid Belt | Just Served Us Noodles (Giants)!'}
+          </text>
+        </svg>
+      </div>
+
+      {/* Interactive Planet Inspector */}
+      <div className="rounded-xl bg-[#FFFDF7] border-2 border-[#1F2933] p-3 space-y-2.5">
+        <div className="flex flex-wrap gap-1.5">
+          {SOLAR_BODIES.map((b) => (
+            <button
+              key={b.id}
+              type="button"
+              onClick={() => setSelectedId(b.id)}
+              className={`px-2.5 py-1 rounded-lg font-fun font-bold text-xs border border-[#1F2933] cursor-pointer ${
+                selectedId === b.id ? 'bg-[#EE7B24] text-white' : 'bg-[#FAF5E8] hover:bg-[#FFF0DB]'
+              }`}
+            >
+              {b.emoji} {txt(b.name)}
+            </button>
+          ))}
+        </div>
+        <div className="text-xs sm:text-sm font-semibold text-[#1F2933] space-y-1">
+          <div className="font-fun font-bold text-sm text-[#1D476E]">
+            {body.emoji} {txt(body.name)} — <span className="text-[#D95B24]"><Bi inline lang={lang} text={body.category} /></span>
+          </div>
+          <div className="text-xs font-bold text-[#0369A1]">
+            🛸 <Bi inline lang={lang} text={body.orbit} />
+          </div>
+          <p className="text-xs sm:text-sm text-[#334155]">
+            💡 <Bi inline lang={lang} text={body.fact} />
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
