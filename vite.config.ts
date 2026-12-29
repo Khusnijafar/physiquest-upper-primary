@@ -32,6 +32,9 @@ export default defineConfig({
           ) {
             return 'curriculum-grade5';
           }
+          if (id.includes('/src/data/osnOlympiadQuestions')) {
+            return 'olympiad-osn';
+          }
           if (id.includes('/src/data/chapter') || id.includes('/src/data/indonesianVideos')) {
             return 'curriculum-grade6';
           }

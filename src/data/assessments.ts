@@ -422,4 +422,6 @@ export const ACHIEVEMENT_BADGES: BadgeDef[] = [
   { id: 'sequence-pro', title: { en: 'Process Sequencer', id: 'Ahli Urutan Proses IPAS' }, desc: { en: 'Solve at least 4 Process Sequencing challenges!', id: 'Selesaikan minimal 4 tantangan Urutkan Proses IPAS!' }, emoji: '🔢', color: '#EE7B24' },
   { id: 'match-blitz-ace', title: { en: 'Match Blitz Champion', id: 'Juara Cocokkan Kilat' }, desc: { en: 'Score 12+ matched pairs in Match Blitz Arena!', id: 'Raih skor 12+ pasangan cocok di Arena Match Blitz!' }, emoji: '🧩', color: '#224E7A' },
   { id: 'daily-streak', title: { en: 'Daily Quest Finisher', id: 'Pejuang Misi Harian' }, desc: { en: 'Complete today’s 3-Question Daily IPAS Quest!', id: 'Selesaikan Misi Harian 3 Soal IPAS hari ini!' }, emoji: '🔥', color: '#D95B24' },
+  { id: 'osn-challenger', title: { en: 'OSN CBT Challenger', id: 'Pejuang CBT OSN' }, desc: { en: 'Complete an official timed OSN / IMSO CBT Tryout (+4/−1/0)!', id: 'Selesaikan 1 kali Simulasi Tryout CBT OSN / IMSO (+4/−1/0)!' }, emoji: '🏅', color: '#224E7A' },
+  { id: 'osn-medalist', title: { en: 'Olympiad Medalist', id: 'Peraih Medali OSN' }, desc: { en: 'Earn Bronze, Silver, or Gold Medal (≥ 50% points) on the OSN / IMSO CBT!', id: 'Raih Medali Perunggu, Perak, atau Emas (≥ 50% poin) di Tryout CBT OSN / IMSO!' }, emoji: '🥇', color: '#F59E0B' },
 ];

@@ -2,19 +2,22 @@ import React, { useState, useEffect, useMemo } from 'react';
 import confetti from 'canvas-confetti';
 import { ALL_QUIZ_QUESTIONS, CHAPTERS, GRADE_META } from '../data/chapters';
 import { FAIR_TEST_CHALLENGES, MYTH_BUSTERS } from '../data/assessments';
-import { GradeLevel, LangMode, QuizQuestion, UserProgress } from '../types/curriculum';
+import { GradeLevel, LangMode, OsnBestRecord, QuizQuestion, UserProgress } from '../types/curriculum';
 import { Bi, WashiTape } from './CollageDecor';
 import { MultipleChoiceQuiz } from './QuizEngine';
 import { DailyQuestWidget, MatchBlitzGame, SequencingChallengeGame } from './InteractiveChallengeModes';
+import { OlympiadCbtArena } from './OlympiadCbtArena';
 import { SEQUENCING_CHALLENGES } from '../data/gamification';
 import { playCorrectSound, playQuestClearSound, playWrongSound } from '../utils/soundFx';
-import { Trophy, Zap, SearchCheck, ShieldAlert, BookCheck, Timer, RotateCcw, Award, Lightbulb, ListOrdered, Puzzle } from 'lucide-react';
+import { Trophy, Zap, SearchCheck, ShieldAlert, BookCheck, Timer, RotateCcw, Award, Lightbulb, ListOrdered, Puzzle, Medal } from 'lucide-react';
 
-type ArenaMode = 'menu' | 'mega-exam' | 'fair-test' | 'lightning' | 'myth-buster' | 'chapter-quick' | 'sequencing' | 'match-blitz';
+type ArenaMode = 'menu' | 'osn-cbt' | 'mega-exam' | 'fair-test' | 'lightning' | 'myth-buster' | 'chapter-quick' | 'sequencing' | 'match-blitz';
 
 interface TestArenaViewProps {
   lang: LangMode;
   progress: UserProgress;
+  autoOpenOsn?: boolean;
+  onConsumedAutoOsn?: () => void;
   onChapterQuizDone: (chapterId: string, score: number, total: number) => void;
   onMegaExamDone: (score: number, total: number) => void;
   onFairTestDone: (score: number, total: number) => void;
@@ -22,6 +25,7 @@ interface TestArenaViewProps {
   onMythSolved: (mythId: string) => void;
   onSequencingSolved: (challengeId: string) => void;
   onMatchBlitzScore: (score: number) => void;
+  onOsnComplete?: (record: OsnBestRecord, xpAwarded: number) => void;
   onCompleteDailyQuest: (score: number) => void;
   onInstantXp: (amount: number) => void;
 }
@@ -29,6 +33,8 @@ interface TestArenaViewProps {
 export const TestArenaView: React.FC<TestArenaViewProps> = ({
   lang,
   progress,
+  autoOpenOsn,
+  onConsumedAutoOsn,
   onChapterQuizDone,
   onMegaExamDone,
   onFairTestDone,
@@ -36,10 +42,18 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
   onMythSolved,
   onSequencingSolved,
   onMatchBlitzScore,
+  onOsnComplete,
   onCompleteDailyQuest,
   onInstantXp,
 }) => {
-  const [mode, setMode] = useState<ArenaMode>('menu');
+  const [mode, setMode] = useState<ArenaMode>(autoOpenOsn ? 'osn-cbt' : 'menu');
+
+  useEffect(() => {
+    if (autoOpenOsn) {
+      setMode('osn-cbt');
+      onConsumedAutoOsn?.();
+    }
+  }, [autoOpenOsn, onConsumedAutoOsn]);
   const [quickChapterId, setQuickChapterId] = useState(CHAPTERS[0].id);
   const [chapterListGrade, setChapterListGrade] = useState<'all' | GradeLevel>('all');
   const [examGrade, setExamGrade] = useState<'all' | GradeLevel>('all');
@@ -126,7 +140,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="inline-block px-3 py-1 rounded-full bg-[#224E7A] text-white font-fun font-bold text-xs">
-              🏆 <Bi inline lang={lang} text={{ en: '400+ Interactive Challenges • Grades 4, 5 & 6 • 7 Test Modes', id: '400+ Tantangan Interaktif • Kelas 4, 5 & 6 • 7 Mode Uji Pemahaman' }} />
+              🏆 <Bi inline lang={lang} text={{ en: '430+ Interactive Challenges • Grades 4, 5 & 6 • 8 Test Modes (+ OSN CBT!)', id: '430+ Tantangan Interaktif • Kelas 4, 5 & 6 • 8 Mode Uji (+ CBT OSN!)' }} />
             </span>
             <h1 className="text-3xl sm:text-4xl font-editorial font-extrabold mt-2 text-[#1F2933]">
               <Bi lang={lang} text={{ en: 'IPAS Understanding Test Arena', id: 'Arena Test Uji Pemahaman IPAS SD' }} idClassName="text-lg sm:text-xl text-[#224E7A] italic mt-1" />
@@ -155,6 +169,54 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
             onCompleteDaily={onCompleteDailyQuest}
             onInstantXp={onInstantXp}
           />
+
+          {/* SPOTLIGHT FEATURE: PAKET OSN-1 OLYMPIAD CBT SIMULATOR */}
+          <div className="relative rounded-3xl border-[3px] border-[#1F2933] bg-gradient-to-br from-[#1D3E63] via-[#224E7A] to-[#0F233A] text-white p-6 sm:p-7 shadow-[6px_7px_0px_#EE7B24] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <WashiTape color="yellow" className="absolute -top-2.5 right-8 rotate-2" />
+            <div className="space-y-2 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-3 py-1 rounded-full bg-[#F7CB3D] text-[#1F2933] font-fun font-bold text-xs border-2 border-[#1F2933]">
+                  🏅 BARU! Arena Olimpiade OSN & IMSO
+                </span>
+                <span className="px-3 py-1 rounded-full bg-white/15 text-[#FEF08A] font-fun font-bold text-xs">
+                  Skor Resmi +4 / −1 / 0 • Timer CBT • 30 Soal HOTS
+                </span>
+                {progress.osnBestScore && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#3A7D34] text-white font-fun font-bold text-xs">
+                    Best: {progress.osnBestScore.points >= 0 ? `+${progress.osnBestScore.points}` : progress.osnBestScore.points}/{progress.osnBestScore.maxPoints}
+                  </span>
+                )}
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-editorial font-extrabold">
+                <Bi
+                  lang={lang}
+                  text={{
+                    en: 'OSN IPA SD & IMSO Olympiad CBT Simulator',
+                    id: 'Simulasi CBT Olimpiade Sains (OSN IPA SD & IMSO)',
+                  }}
+                  idClassName="text-base sm:text-lg text-[#FEF08A] italic font-bold mt-0.5"
+                />
+              </h2>
+              <p className="text-xs sm:text-sm font-semibold text-[#DBEAFE] leading-relaxed">
+                <Bi
+                  lang={lang}
+                  text={{
+                    en: 'Master 30 HOTS Olympiad problems with 12 SVG science charts, data tables, 8 numeric short-answer calculations, "Flag / Unsure" CBT map, and 3-step Coach solutions!',
+                    id: 'Latihan 30 soal HOTS olimpiade (Kabupaten, Provinsi, Nasional/IMSO) lengkap 12 grafik SVG, tabel data, 8 isian singkat hitung, tombol Ragu-Ragu, dan pembahasan 3 langkah!',
+                  }}
+                  idClassName="text-xs italic text-[#E0F2FE] mt-1"
+                />
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setMode('osn-cbt')}
+              className="shrink-0 px-6 py-4 min-h-[54px] rounded-2xl bg-[#F7CB3D] hover:bg-[#F5B82E] text-[#1F2933] font-fun font-bold text-sm sm:text-base border-2 border-[#1F2933] shadow-[4px_4px_0px_#EE7B24] hover:-translate-y-0.5 transition cursor-pointer inline-flex items-center justify-center gap-2"
+            >
+              <Medal className="w-5 h-5" />
+              <Bi inline lang={lang} text={{ en: 'Enter OSN & IMSO CBT!', id: 'Masuk Arena CBT OSN!' }} />
+            </button>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Mode 1: Grade-Targeted or Combined Mega IPAS Exam */}
@@ -774,6 +836,17 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
           highScore={progress.matchBlitzHighScore}
           onScoreUpdate={onMatchBlitzScore}
           onInstantXp={onInstantXp}
+        />
+      )}
+
+      {/* ACTIVE MODE: PAKET OSN-1 OLYMPIAD CBT SIMULATOR */}
+      {mode === 'osn-cbt' && (
+        <OlympiadCbtArena
+          lang={lang}
+          bestRecord={progress.osnBestScore}
+          attempts={progress.osnAttempts || 0}
+          onExamComplete={(record, xpAwarded) => onOsnComplete?.(record, xpAwarded)}
+          onExitArena={() => setMode('menu')}
         />
       )}
 

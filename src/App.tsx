@@ -1,7 +1,7 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { CHAPTERS } from './data/chapters';
 import { getLocalDateKey, getYesterdayDateKey } from './data/gamification';
-import { LangMode, UserProgress } from './types/curriculum';
+import { LangMode, OsnBestRecord, UserProgress } from './types/curriculum';
 import { Header, NavTab } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { isSoundMuted, playClickSound, setSoundMuted } from './utils/soundFx';
@@ -39,6 +39,8 @@ const DEFAULT_PROGRESS: UserProgress = {
   completedLabQuests: [],
   sequencingDone: [],
   matchBlitzHighScore: 0,
+  osnBestScore: null,
+  osnAttempts: 0,
 };
 
 const STORAGE_KEY = 'ipasquest_upper_primary_v2';
@@ -77,6 +79,7 @@ export default function App() {
   const initialRoute = parseRouteFromHash(window.location.hash);
   const [activeTab, setActiveTab] = useState<NavTab>(initialRoute.tab);
   const [activeChapterId, setActiveChapterId] = useState<string>(initialRoute.chapterId);
+  const [autoOpenOsn, setAutoOpenOsn] = useState(false);
   const [lang, setLang] = useState<LangMode>('bilingual');
   const [muted, setMuted] = useState<boolean>(() => isSoundMuted());
   const [progress, setProgress] = useState<UserProgress>(() => {
@@ -319,6 +322,29 @@ export default function App() {
     setProgress((p) => ({ ...p, selectedAvatarId: avatarId }));
   };
 
+  const handleOsnComplete = (record: OsnBestRecord, xpAwarded: number) => {
+    setProgress((p) => {
+      const prevBest = p.osnBestScore;
+      const prevPct = prevBest && prevBest.maxPoints > 0 ? prevBest.points / prevBest.maxPoints : -999;
+      const nextPct = record.maxPoints > 0 ? record.points / record.maxPoints : 0;
+      const best = !prevBest || nextPct > prevPct || (nextPct === prevPct && record.points > prevBest.points)
+        ? record
+        : prevBest;
+      return {
+        ...p,
+        xp: p.xp + xpAwarded,
+        osnBestScore: best,
+        osnAttempts: (p.osnAttempts || 0) + 1,
+      };
+    });
+  };
+
+  const handleLaunchOsn = () => {
+    playClickSound();
+    setAutoOpenOsn(true);
+    pushRoute('tests', activeChapterId);
+  };
+
   const handleResetProgress = () => {
     setProgress({ ...DEFAULT_PROGRESS, lastActiveDate: getLocalDateKey() });
     localStorage.removeItem(STORAGE_KEY);
@@ -344,6 +370,7 @@ export default function App() {
             progress={progress}
             onSelectChapter={handleSelectChapter}
             onNavigate={handleNavigate}
+            onLaunchOsn={handleLaunchOsn}
             onCompleteDailyQuest={handleCompleteDailyQuest}
             onInstantXp={addXp}
           />
@@ -388,6 +415,8 @@ export default function App() {
             <TestArenaView
               lang={lang}
               progress={progress}
+              autoOpenOsn={autoOpenOsn}
+              onConsumedAutoOsn={() => setAutoOpenOsn(false)}
               onChapterQuizDone={handleChapterQuizComplete}
               onMegaExamDone={handleMegaExamDone}
               onFairTestDone={handleFairTestDone}
@@ -395,6 +424,7 @@ export default function App() {
               onMythSolved={handleMythSolved}
               onSequencingSolved={handleSequencingSolved}
               onMatchBlitzScore={handleMatchBlitzScore}
+              onOsnComplete={handleOsnComplete}
               onCompleteDailyQuest={handleCompleteDailyQuest}
               onInstantXp={addXp}
             />
@@ -426,7 +456,7 @@ export default function App() {
             <span className="px-3 py-1 rounded-full bg-white/10">12 IPAS Chapters</span>
             <span className="px-3 py-1 rounded-full bg-white/10">36 YT Videos (ID + EN)</span>
             <span className="px-3 py-1 rounded-full bg-white/10">12 Labs + 36 Quests</span>
-            <span className="px-3 py-1 rounded-full bg-white/10">400+ Tests & Challenges</span>
+            <span className="px-3 py-1 rounded-full bg-white/10">430+ Tests & OSN CBT</span>
           </div>
         </div>
       </footer>

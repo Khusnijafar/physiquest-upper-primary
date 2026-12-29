@@ -61,6 +61,8 @@ export const GlossaryBadgesView: React.FC<GlossaryBadgesViewProps> = ({
       case 'sequence-pro': return progress.sequencingDone.length >= 4;
       case 'match-blitz-ace': return progress.matchBlitzHighScore >= 12;
       case 'daily-streak': return progress.dailyQuestDoneDate === getLocalDateKey() || progress.streakDays >= 2;
+      case 'osn-challenger': return (progress.osnAttempts || 0) >= 1 || !!progress.osnBestScore;
+      case 'osn-medalist': return !!progress.osnBestScore && progress.osnBestScore.medal !== 'participant';
       default: return false;
     }
   };

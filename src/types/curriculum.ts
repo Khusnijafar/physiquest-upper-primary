@@ -195,6 +195,49 @@ export interface MatchBlitzRound {
   pairs: MatchPair[];
 }
 
+export type OsnCategory = 'physics' | 'biology' | 'matter-earth' | 'enquiry-data';
+export type OsnTier = 'kabupaten' | 'provinsi' | 'nasional-imso';
+export type OsnQuestionFormat = 'mcq' | 'short-answer';
+export type OsnTrackMode = 'osn-id' | 'imso-en' | 'bilingual';
+export type OsnMedal = 'gold' | 'silver' | 'bronze' | 'participant';
+
+export interface OsnDataTable {
+  caption: BiText;
+  headers: BiText[];
+  rows: BiText[][];
+}
+
+export interface OsnQuestion {
+  id: string;
+  code: string;
+  category: OsnCategory;
+  tier: OsnTier;
+  format: OsnQuestionFormat;
+  topicTag: BiText;
+  stem: BiText;
+  visualId?: string;
+  dataTable?: OsnDataTable;
+  options?: BiText[];
+  correctIndex?: number;
+  acceptedAnswers?: string[];
+  unitLabel?: BiText;
+  placeholder?: BiText;
+  hintStep: BiText;
+  solutionStep: BiText;
+  osnTrick: BiText;
+}
+
+export interface OsnBestRecord {
+  points: number;
+  maxPoints: number;
+  correct: number;
+  wrong: number;
+  blank: number;
+  total: number;
+  medal: OsnMedal;
+  track: OsnTrackMode;
+}
+
 export interface UserProgress {
   xp: number;
   completedChapters: string[];
@@ -216,4 +259,7 @@ export interface UserProgress {
   completedLabQuests: string[];
   sequencingDone: string[];
   matchBlitzHighScore: number;
+  // Paket OSN-1 Olympiad CBT tracking
+  osnBestScore?: OsnBestRecord | null;
+  osnAttempts?: number;
 }

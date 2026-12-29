@@ -19,6 +19,7 @@ interface HomeViewProps {
   progress: UserProgress;
   onSelectChapter: (chapterId: string) => void;
   onNavigate: (tab: NavTab) => void;
+  onLaunchOsn?: () => void;
   onCompleteDailyQuest: (score: number) => void;
   onInstantXp: (amount: number) => void;
 }
@@ -36,6 +37,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   progress,
   onSelectChapter,
   onNavigate,
+  onLaunchOsn,
   onCompleteDailyQuest,
   onInstantXp,
 }) => {
@@ -98,8 +100,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <Bi
                     lang={lang}
                     text={{
-                      en: 'Biology, Matter, Physics, Space, Culture, Geography & History — with 36 Bilingual YouTube lessons (ID & EN), 12 Interactive Labs, Audio Flashcards & 265+ Tests!',
-                      id: 'Biologi, Wujud Zat, Fisika, Tata Surya, Budaya, Geografi & Sejarah — lengkap 36 Video YouTube (ID & EN), 12 Lab Virtual, Audio Kosakata & 265+ Soal!',
+                      en: 'Biology, Matter, Physics, Space, Culture, Geography & History — with 36 Bilingual YouTube lessons, 25 3D Cutaways, 12 Labs & 430+ Tests + OSN CBT!',
+                      id: 'Biologi, Wujud Zat, Fisika, Tata Surya, Budaya, Geografi & Sejarah — lengkap 36 Video YouTube, 25 Ilustrasi 3D Cutaway, 12 Lab & 430+ Soal + CBT OSN!',
                     }}
                     idClassName="text-xs sm:text-sm text-[#475569] italic mt-1"
                   />
@@ -144,6 +146,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   >
                     <FlaskConical className="w-4 h-4" />
                     <Bi inline lang={lang} text={{ en: '12 Labs', id: '12 Lab' }} />
+                  </button>
+                  <button
+                    onClick={() => (onLaunchOsn ? onLaunchOsn() : onNavigate('tests'))}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-2xl bg-[#224E7A] hover:bg-[#163656] text-[#FEF08A] font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[4px_4px_0px_#1F2933] hover:-translate-y-0.5 transition cursor-pointer"
+                  >
+                    🏅 <Bi inline lang={lang} text={{ en: 'OSN & IMSO CBT', id: 'CBT OSN & IMSO' }} />
                   </button>
                 </div>
               </div>
