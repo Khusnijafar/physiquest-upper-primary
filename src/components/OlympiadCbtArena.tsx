@@ -34,7 +34,8 @@ import {
 } from 'lucide-react';
 
 type CbtPhase = 'lobby' | 'exam' | 'results';
-type PackageId = 'full-30' | OsnTier;
+type PackageId = 'full-45' | OsnTier | 'domain-focus';
+type DomainFilter = 'all' | OsnCategory;
 type ReviewFilter = 'all' | 'wrong' | 'blank' | 'correct';
 
 interface OlympiadCbtArenaProps {
@@ -46,66 +47,89 @@ interface OlympiadCbtArenaProps {
 }
 
 const PACKAGES: {
-  id: PackageId;
+  id: 'full-45' | OsnTier;
   emoji: string;
   minutes: number;
   title: BiText;
   subtitle: BiText;
+  mixTag: BiText;
   badge: BiText;
   accent: string;
 }[] = [
   {
-    id: 'full-30',
+    id: 'full-45',
     emoji: '🔥',
-    minutes: 60,
-    title: { en: 'Full OSN & IMSO CBT Tryout (30 Qs)', id: 'Tryout Penuh CBT OSN & IMSO (30 Soal)' },
+    minutes: 90,
+    title: { en: 'Full Balanced OSN IPA & IMSO Tryout (45 Qs)', id: 'Tryout Penuh OSN IPA Seimbang (45 Soal)' },
     subtitle: {
-      en: 'Complete 3-tier simulation (District + Provincial + National/IMSO) with SVG graphs, tables & short answers!',
-      id: 'Simulasi lengkap 3 tingkat (Kabupaten + Provinsi + Nasional/IMSO) lengkap grafik, tabel & isian singkat!',
+      en: 'Official Puspresnas-balanced mix across Biology, Chemistry, Physics & Earth/Space with 18 SVG charts, 13 data tables & 14 short answers!',
+      id: 'Komposisi seimbang standar Puspresnas (Biologi, Kimia, Fisika & Bumi) lengkap 18 grafik SVG, 13 tabel data & 14 isian singkat!',
     },
-    badge: { en: '60 Min • Max +120 Pts', id: '60 Menit • Maks +120 Poin' },
+    mixTag: {
+      en: '🧬 18 Bio • 🧪 8 Chem • ⚡ 14 Phys • 🌍 5 Earth',
+      id: '🧬 18 Bio • 🧪 8 Kim • ⚡ 14 Fis • 🌍 5 Bumi',
+    },
+    badge: { en: '90 Min • Max +180 Pts', id: '90 Menit • Maks +180 Poin' },
     accent: 'bg-[#FFF0DB] border-[#EE7B24]',
   },
   {
     id: 'kabupaten',
     emoji: '🥉',
-    minutes: 20,
-    title: { en: 'District Level Sprint (OSN-K • 10 Qs)', id: 'Simulasi OSN Kabupaten (OSN-K • 10 Soal)' },
+    minutes: 30,
+    title: { en: 'District Level Sprint (OSN-K • 15 Qs)', id: 'Simulasi OSN Kabupaten (OSN-K • 15 Soal)' },
     subtitle: {
-      en: 'Heating curve, lever math, meniscus reading, etiolation, density table, Sachs starch & Fair Test!',
-      id: 'Grafik kalor, hitung tuas, baca gelas ukur, etiolasi, tabel massa jenis, uji Sachs & Fair Test!',
+      en: 'Plant vs animal cells, stomata, pH antacid, physical vs chemical change, heart walls, antibiotics, lever math, density & Fair Test!',
+      id: 'Sel tumbuhan vs hewan, stomata, skala pH, perubahan kimia, otot jantung, antibiotik vs virus, tuas, massa jenis & Uji Adil!',
     },
-    badge: { en: '20 Min • Max +40 Pts', id: '20 Menit • Maks +40 Poin' },
+    mixTag: {
+      en: '🧬 6 Bio • 🧪 3 Chem • ⚡ 4 Phys • 🌍 2 Earth',
+      id: '🧬 6 Bio • 🧪 3 Kim • ⚡ 4 Fis • 🌍 2 Bumi',
+    },
+    badge: { en: '30 Min • Max +60 Pts', id: '30 Menit • Maks +60 Poin' },
     accent: 'bg-[#E5F6DF] border-[#3A7D34]',
   },
   {
     id: 'provinsi',
     emoji: '🥈',
-    minutes: 25,
-    title: { en: 'Provincial Level Challenge (OSN-P • 10 Qs)', id: 'Simulasi OSN Provinsi (OSN-P • 10 Soal)' },
+    minutes: 35,
+    title: { en: 'Provincial Level Challenge (OSN-P • 15 Qs)', id: 'Simulasi OSN Provinsi (OSN-P • 15 Soal)' },
     subtitle: {
-      en: 'Echo distance, mixed circuit fault, °C→°R conversion, food web cascade, dichotomous key, bimetal & time zones!',
-      id: 'Jarak gema, gangguan rangkaian campuran, konversi °C→°R, kunci determinasi, bimetal, miopi & zona waktu!',
+      en: 'Food web cascade, nymph metamorphosis, Biuret/Lugol food lab, distillation, homeostasis, mixed circuits, echo, °C→°R & Jovian planets!',
+      id: 'Jaring makanan, metamorfosis nimfa, uji zat makanan Biuret/Lugol, distilasi, termoregulasi, rangkaian listrik, gema & planet gas!',
     },
-    badge: { en: '25 Min • Max +40 Pts', id: '25 Menit • Maks +40 Poin' },
+    mixTag: {
+      en: '🧬 6 Bio • 🧪 2 Chem • ⚡ 5 Phys • 🌍 2 Earth',
+      id: '🧬 6 Bio • 🧪 2 Kim • ⚡ 5 Fis • 🌍 2 Bumi',
+    },
+    badge: { en: '35 Min • Max +60 Pts', id: '35 Menit • Maks +60 Poin' },
     accent: 'bg-[#E3F1FA] border-[#224E7A]',
   },
   {
     id: 'nasional-imso',
     emoji: '🥇',
-    minutes: 25,
-    title: { en: 'National & IMSO Elite (10 Qs)', id: 'Simulasi OSN Nasional & IMSO (10 Soal)' },
+    minutes: 35,
+    title: { en: 'National & IMSO Elite (15 Qs)', id: 'Simulasi OSN Nasional & IMSO (15 Soal)' },
     subtitle: {
-      en: 'Pulley MA, cyclist average-speed trap, mirror normal-line trap, enzymes, acid–base, inclined plane & blood path!',
-      id: 'Katrol majemuk, jebakan grafik kelajuan, jebakan sudut cermin, enzim, indikator asam-basa & bidang miring!',
+      en: 'Double circulation, 10% energy pyramid, acid–base turmeric, porang calories, plastic CO₂ chemistry, DBD vectors, pulleys, optics & eclipse!',
+      id: 'Peredaran darah ganda, piramida energi 10%, indikator kunyit, kalori porang, kimia plastik/CO₂, DBD 3M, katrol, optik & gerhana!',
     },
-    badge: { en: '25 Min • Max +40 Pts', id: '25 Menit • Maks +40 Poin' },
+    mixTag: {
+      en: '🧬 6 Bio • 🧪 3 Chem • ⚡ 5 Phys • 🌍 1 Earth',
+      id: '🧬 6 Bio • 🧪 3 Kim • ⚡ 5 Fis • 🌍 1 Bumi',
+    },
+    badge: { en: '35 Min • Max +60 Pts', id: '35 Menit • Maks +60 Poin' },
     accent: 'bg-[#FEF3C7] border-[#D97706]',
   },
 ];
 
-function normalizeAnswer(raw: string): string {
-  return raw.trim().toLowerCase().replace(',', '.').replace(/\s+/g, '');
+const DOMAIN_ORDER: OsnCategory[] = ['biology', 'chemistry', 'physics', 'earth-enquiry'];
+
+function normalizeAnswer(raw: string, isText: boolean): string {
+  const base = raw.trim().toLowerCase();
+  if (isText) {
+    return base.replace(/[-_.,]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  return base.replace(',', '.').replace(/\s+/g, '');
 }
 
 function isQuestionCorrect(q: OsnQuestion, ans: number | string | undefined): boolean {
@@ -113,17 +137,20 @@ function isQuestionCorrect(q: OsnQuestion, ans: number | string | undefined): bo
   if (q.format === 'mcq') {
     return typeof ans === 'number' && ans === q.correctIndex;
   }
-  const norm = normalizeAnswer(String(ans));
+  const isText = q.shortAnswerType === 'text';
+  const norm = normalizeAnswer(String(ans), isText);
   if (!norm) return false;
-  const accepted = (q.acceptedAnswers || []).map(normalizeAnswer);
+  const accepted = (q.acceptedAnswers || []).map((a) => normalizeAnswer(a, isText));
   if (accepted.includes(norm)) return true;
-  // Also accept numeric equivalence (e.g. "20.00" === "20")
-  const numVal = Number(norm);
-  if (!Number.isNaN(numVal)) {
-    return accepted.some((a) => {
-      const aNum = Number(a);
-      return !Number.isNaN(aNum) && Math.abs(numVal - aNum) < 1e-6;
-    });
+  if (!isText) {
+    // Also accept numeric equivalence (e.g. "20.00" === "20")
+    const numVal = Number(norm);
+    if (!Number.isNaN(numVal)) {
+      return accepted.some((a) => {
+        const aNum = Number(a);
+        return !Number.isNaN(aNum) && Math.abs(numVal - aNum) < 1e-6;
+      });
+    }
   }
   return false;
 }
@@ -184,7 +211,9 @@ export const OlympiadCbtArena: React.FC<OlympiadCbtArenaProps> = ({
     lang === 'id' ? 'osn-id' : lang === 'en' ? 'imso-en' : 'bilingual'
   );
   const [coachMode, setCoachMode] = useState(false);
-  const [selectedPkg, setSelectedPkg] = useState<PackageId>('full-30');
+  const [domainFilter, setDomainFilter] = useState<DomainFilter>('all');
+  const [selectedPkg, setSelectedPkg] = useState<PackageId>('full-45');
+  const [activeDomain, setActiveDomain] = useState<DomainFilter>('all');
 
   // Active exam state
   const [questions, setQuestions] = useState<OsnQuestion[]>([]);
@@ -192,8 +221,8 @@ export const OlympiadCbtArena: React.FC<OlympiadCbtArenaProps> = ({
   const [answers, setAnswers] = useState<Record<string, number | string>>({});
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
   const [coachHintLevel, setCoachHintLevel] = useState<Record<string, number>>({});
-  const [secondsLeft, setSecondsLeft] = useState(3600);
-  const [initialSeconds, setInitialSeconds] = useState(3600);
+  const [secondsLeft, setSecondsLeft] = useState(5400);
+  const [initialSeconds, setInitialSeconds] = useState(5400);
   const [showConfirmSubmit, setShowConfirmSubmit] = useState(false);
 
   // Post-exam review state
@@ -205,14 +234,25 @@ export const OlympiadCbtArena: React.FC<OlympiadCbtArenaProps> = ({
   const examLang: LangMode =
     track === 'osn-id' ? 'id' : track === 'imso-en' ? 'en' : 'bilingual';
 
-  const startExam = (pkgId: PackageId) => {
-    const pkg = PACKAGES.find((p) => p.id === pkgId) || PACKAGES[0];
-    const pool =
-      pkgId === 'full-30'
-        ? OSN_OLYMPIAD_QUESTIONS
-        : OSN_OLYMPIAD_QUESTIONS.filter((q) => q.tier === pkgId);
+  const startExam = (pkgId: PackageId, focusDomain: DomainFilter = 'all') => {
+    let pool: OsnQuestion[];
+    let minutes: number;
+
+    if (pkgId === 'domain-focus' && focusDomain !== 'all') {
+      pool = OSN_OLYMPIAD_QUESTIONS.filter((q) => q.category === focusDomain);
+      minutes = Math.max(12, pool.length * 2);
+    } else if (pkgId === 'full-45') {
+      pool = OSN_OLYMPIAD_QUESTIONS;
+      minutes = 90;
+    } else {
+      const pkg = PACKAGES.find((p) => p.id === pkgId) || PACKAGES[0];
+      pool = OSN_OLYMPIAD_QUESTIONS.filter((q) => q.tier === pkgId);
+      minutes = pkg.minutes;
+    }
+
     playClickSound();
     setSelectedPkg(pkgId);
+    setActiveDomain(focusDomain);
     setQuestions(pool);
     setCurrentIdx(0);
     setAnswers({});
@@ -220,8 +260,8 @@ export const OlympiadCbtArena: React.FC<OlympiadCbtArenaProps> = ({
     setCoachHintLevel({});
     setShowConfirmSubmit(false);
     setReviewFilter('all');
-    setSecondsLeft(pkg.minutes * 60);
-    setInitialSeconds(pkg.minutes * 60);
+    setSecondsLeft(minutes * 60);
+    setInitialSeconds(minutes * 60);
     setPhase('exam');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -303,8 +343,7 @@ export const OlympiadCbtArena: React.FC<OlympiadCbtArenaProps> = ({
   }, [questions, answers, flagged]);
 
   const domainStats = useMemo(() => {
-    const cats: OsnCategory[] = ['physics', 'biology', 'matter-earth', 'enquiry-data'];
-    return cats.map((cat) => {
+    return DOMAIN_ORDER.map((cat) => {
       const qs = questions.filter((q) => q.category === cat);
       const corr = qs.filter((q) => isQuestionCorrect(q, answers[q.id])).length;
       const pct = qs.length > 0 ? Math.round((corr / qs.length) * 100) : 0;
@@ -328,7 +367,7 @@ export const OlympiadCbtArena: React.FC<OlympiadCbtArenaProps> = ({
                   🏅 Paket OSN-1 • Puspresnas OSN × IMSO / VANDA
                 </span>
                 <span className="px-3 py-1 rounded-full bg-white/15 text-[#FEF08A] font-fun font-bold text-xs border border-white/25">
-                  30 Soal HOTS • 12 Grafik SVG • 8 Isian Singkat
+                  45 Soal HOTS (Biologi • Kimia • Fisika • Bumi) • 18 Grafik SVG • 14 Isian Singkat
                 </span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-editorial font-extrabold leading-tight">
@@ -516,42 +555,134 @@ export const OlympiadCbtArena: React.FC<OlympiadCbtArenaProps> = ({
           </div>
         </div>
 
-        {/* 4 Tryout Packages */}
-        <div className="space-y-3">
-          <div className="font-fun font-bold text-xs uppercase text-[#224E7A]">
-            3. <Bi inline lang={lang} text={{ en: 'Select a CBT Tryout Package to Start Immediately!', id: 'Pilih Paket Tryout CBT untuk Langsung Mulai!' }} />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {PACKAGES.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`scrapbook-card scrapbook-card-hover rounded-3xl p-5 flex flex-col justify-between gap-4 border-2 ${pkg.accent}`}
+        {/* Domain Filter + Balanced Tryout Packages */}
+        <div className="space-y-4">
+          <div className="space-y-2.5">
+            <div className="font-fun font-bold text-xs uppercase text-[#224E7A]">
+              3. <Bi inline lang={lang} text={{ en: 'Choose Subject Mix (Official OSN IPA Mix or Single-Domain Drill!)', id: 'Pilih Komposisi Bidang Ilmu (Campuran Resmi OSN IPA atau Fokus 1 Bidang!)' }} />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  playClickSound();
+                  setDomainFilter('all');
+                }}
+                className={`px-3.5 py-2 min-h-[40px] rounded-2xl font-fun font-bold text-xs sm:text-sm border-2 cursor-pointer transition ${
+                  domainFilter === 'all'
+                    ? 'bg-[#224E7A] text-[#FEF08A] border-[#1F2933] shadow-[3px_3px_0px_#EE7B24]'
+                    : 'bg-[#FFFDF7] text-[#1F2933] border-[#1F2933]/50 hover:bg-[#FFF8D6]'
+                }`}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-2xl">{pkg.emoji}</span>
-                    <span className="px-3 py-1 rounded-full bg-white border border-[#1F2933] font-fun font-bold text-xs text-[#1F2933]">
-                      ⏱️ {lang === 'id' ? pkg.badge.id : pkg.badge.en}
+                🌐 {examLang === 'en' ? 'Official OSN IPA Mix (45)' : 'Campuran Resmi OSN IPA (45)'}
+              </button>
+              {DOMAIN_ORDER.map((cat) => {
+                const meta = OSN_CATEGORY_META[cat];
+                const count = OSN_OLYMPIAD_QUESTIONS.filter((q) => q.category === cat).length;
+                const active = domainFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      playClickSound();
+                      setDomainFilter(cat);
+                    }}
+                    className={`px-3.5 py-2 min-h-[40px] rounded-2xl font-fun font-bold text-xs sm:text-sm border-2 cursor-pointer transition ${
+                      active
+                        ? 'bg-[#1F2933] text-[#FEF08A] border-[#1F2933] shadow-[3px_3px_0px_#EE7B24]'
+                        : 'bg-[#FFFDF7] text-[#1F2933] border-[#1F2933]/50 hover:bg-[#FFF8D6]'
+                    }`}
+                  >
+                    {meta.emoji} {examLang === 'en' ? meta.shortLabel.en : meta.shortLabel.id} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {domainFilter === 'all' ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {PACKAGES.map((pkg) => (
+                <div
+                  key={pkg.id}
+                  className={`scrapbook-card scrapbook-card-hover rounded-3xl p-5 flex flex-col justify-between gap-4 border-2 ${pkg.accent}`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-2xl">{pkg.emoji}</span>
+                      <span className="px-3 py-1 rounded-full bg-white border border-[#1F2933] font-fun font-bold text-xs text-[#1F2933]">
+                        ⏱️ {lang === 'id' ? pkg.badge.id : pkg.badge.en}
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-editorial font-extrabold mt-2 text-[#1F2933]">
+                      <Bi lang={lang} text={pkg.title} idClassName="text-sm text-[#224E7A] italic mt-0.5" />
+                    </h3>
+                    <div className="mt-2 inline-block px-2.5 py-1 rounded-xl bg-white/85 border border-[#1F2933]/25 font-fun font-bold text-[11px] text-[#1F2933]">
+                      {examLang === 'en' ? pkg.mixTag.en : pkg.mixTag.id}
+                    </div>
+                    <p className="text-xs sm:text-sm font-semibold text-[#334155] mt-2">
+                      <Bi lang={lang} text={pkg.subtitle} idClassName="text-xs italic opacity-85 mt-0.5" />
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => startExam(pkg.id, 'all')}
+                    className="w-full py-3 min-h-[46px] rounded-2xl bg-[#1F2933] hover:bg-[#224E7A] text-[#FEF08A] font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[3px_3px_0px_#EE7B24] cursor-pointer transition flex items-center justify-center gap-2"
+                  >
+                    <Sparkles className="w-4 h-4" />
+                    <Bi inline lang={lang} text={{ en: 'Start CBT Now!', id: 'Mulai Simulasi CBT!' }} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : (() => {
+            const meta = OSN_CATEGORY_META[domainFilter];
+            const domainPool = OSN_OLYMPIAD_QUESTIONS.filter((q) => q.category === domainFilter);
+            const kCount = domainPool.filter((q) => q.tier === 'kabupaten').length;
+            const pCount = domainPool.filter((q) => q.tier === 'provinsi').length;
+            const nCount = domainPool.filter((q) => q.tier === 'nasional-imso').length;
+            const saCount = domainPool.filter((q) => q.format === 'short-answer').length;
+            const mins = Math.max(12, domainPool.length * 2);
+            return (
+              <div className="scrapbook-card rounded-3xl p-6 bg-[#FFFDF7] border-[3px] border-[#1F2933] shadow-[5px_6px_0px_#224E7A] flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className={`px-3 py-1 rounded-full font-fun font-bold text-xs border ${meta.pillClass}`}>
+                      {meta.emoji} {lang === 'id' ? meta.label.id : meta.label.en}
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-[#FAF5E8] border border-[#1F2933]/40 font-fun font-bold text-xs text-[#1F2933]">
+                      ⏱️ {mins} {lang === 'id' ? 'Menit' : 'Min'} • {lang === 'id' ? 'Maks' : 'Max'} +{domainPool.length * 4} {lang === 'id' ? 'Poin' : 'Pts'}
                     </span>
                   </div>
-                  <h3 className="text-xl font-editorial font-extrabold mt-2 text-[#1F2933]">
-                    <Bi lang={lang} text={pkg.title} idClassName="text-sm text-[#224E7A] italic mt-0.5" />
+                  <h3 className="text-2xl font-editorial font-extrabold text-[#1F2933]">
+                    <Bi
+                      lang={lang}
+                      text={{
+                        en: `Focused ${meta.label.en} Drill (${domainPool.length} HOTS Questions)`,
+                        id: `Latihan Fokus ${meta.label.id} (${domainPool.length} Soal HOTS)`,
+                      }}
+                      idClassName="text-base text-[#224E7A] italic mt-0.5"
+                    />
                   </h3>
-                  <p className="text-xs sm:text-sm font-semibold text-[#334155] mt-1.5">
-                    <Bi lang={lang} text={pkg.subtitle} idClassName="text-xs italic opacity-85 mt-0.5" />
-                  </p>
+                  <div className="flex flex-wrap gap-2 text-xs font-fun font-bold text-[#334155]">
+                    <span className="px-2.5 py-1 rounded-lg bg-[#E5F6DF] text-[#1D5A20]">🥉 OSN-K: {kCount}</span>
+                    <span className="px-2.5 py-1 rounded-lg bg-[#FFF0DB] text-[#9A3412]">🥈 OSN-P: {pCount}</span>
+                    <span className="px-2.5 py-1 rounded-lg bg-[#FEF3C7] text-[#92400E]">🥇 Nasional/IMSO: {nCount}</span>
+                    <span className="px-2.5 py-1 rounded-lg bg-[#E3F1FA] text-[#1D476E]">✍️ {lang === 'id' ? 'Isian Singkat' : 'Short Answer'}: {saCount}</span>
+                  </div>
                 </div>
                 <button
                   type="button"
-                  onClick={() => startExam(pkg.id)}
-                  className="w-full py-3 min-h-[46px] rounded-2xl bg-[#1F2933] hover:bg-[#224E7A] text-[#FEF08A] font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[3px_3px_0px_#EE7B24] cursor-pointer transition flex items-center justify-center gap-2"
+                  onClick={() => startExam('domain-focus', domainFilter)}
+                  className="shrink-0 px-6 py-4 min-h-[54px] rounded-2xl bg-[#1F2933] hover:bg-[#224E7A] text-[#FEF08A] font-fun font-bold text-sm sm:text-base border-2 border-[#1F2933] shadow-[4px_4px_0px_#EE7B24] cursor-pointer transition inline-flex items-center justify-center gap-2"
                 >
-                  <Sparkles className="w-4 h-4" />
-                  <Bi inline lang={lang} text={{ en: 'Start CBT Now!', id: 'Mulai Simulasi CBT!' }} />
+                  <Sparkles className="w-5 h-5" />
+                  <Bi inline lang={lang} text={{ en: `Start ${meta.shortLabel.en} Drill!`, id: `Mulai Fokus ${meta.shortLabel.id}!` }} />
                 </button>
               </div>
-            ))}
-          </div>
+            );
+          })()}
         </div>
       </div>
     );
@@ -781,12 +912,19 @@ export const OlympiadCbtArena: React.FC<OlympiadCbtArenaProps> = ({
             ) : (
               <div className="rounded-2xl border-2 border-[#224E7A] bg-[#EEF6FA] p-4 space-y-2.5">
                 <label className="block font-fun font-bold text-xs uppercase text-[#1D476E]">
-                  ✍️ {examLang === 'id' ? 'Ketik Jawaban Angka Hasil Hitunganmu:' : 'Type Your Calculated Numerical Answer:'}
+                  ✍️{' '}
+                  {q.shortAnswerType === 'text'
+                    ? examLang === 'id'
+                      ? 'Ketik Istilah Sains Singkat (1 Kata / Istilah):'
+                      : 'Type Your Scientific Term (1 Word):'
+                    : examLang === 'id'
+                      ? 'Ketik Jawaban Angka Hasil Hitunganmu:'
+                      : 'Type Your Calculated Numerical Answer:'}
                 </label>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <input
                     type="text"
-                    inputMode="decimal"
+                    inputMode={q.shortAnswerType === 'text' ? 'text' : 'decimal'}
                     value={typeof currentAns === 'string' ? currentAns : ''}
                     onChange={(e) => setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))}
                     placeholder={q.placeholder ? (examLang === 'id' ? q.placeholder.id : q.placeholder.en) : '0'}
@@ -814,9 +952,13 @@ export const OlympiadCbtArena: React.FC<OlympiadCbtArenaProps> = ({
                   )}
                 </div>
                 <p className="text-[11px] font-semibold text-[#475569]">
-                  {examLang === 'id'
-                    ? 'Tip OSN: Cukup ketik angkanya saja tanpa menulis ulang satuan.'
-                    : 'Olympiad Tip: Type only the numeric value — the unit is already shown on the right.'}
+                  {q.shortAnswerType === 'text'
+                    ? examLang === 'id'
+                      ? 'Tip OSN: Tidak sensitif huruf besar/kecil — istilah Bahasa Indonesia maupun Inggris yang baku sama-sama diterima!'
+                      : 'Olympiad Tip: Case-insensitive — standard English or Indonesian scientific spelling is accepted!'
+                    : examLang === 'id'
+                      ? 'Tip OSN: Cukup ketik angkanya saja tanpa menulis ulang satuan.'
+                      : 'Olympiad Tip: Type only the numeric value — the unit is already shown on the right.'}
                 </p>
               </div>
             )}
@@ -1072,7 +1214,7 @@ export const OlympiadCbtArena: React.FC<OlympiadCbtArenaProps> = ({
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <button
               type="button"
-              onClick={() => startExam(selectedPkg)}
+              onClick={() => startExam(selectedPkg, activeDomain)}
               className="px-5 py-2.5 rounded-2xl bg-[#1F2933] hover:bg-[#224E7A] text-white font-fun font-bold text-sm border-2 border-[#1F2933] shadow-[3px_3px_0px_#EE7B24] cursor-pointer inline-flex items-center gap-2"
             >
               <RotateCcw className="w-4 h-4" />

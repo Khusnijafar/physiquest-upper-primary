@@ -195,9 +195,10 @@ export interface MatchBlitzRound {
   pairs: MatchPair[];
 }
 
-export type OsnCategory = 'physics' | 'biology' | 'matter-earth' | 'enquiry-data';
+export type OsnCategory = 'biology' | 'chemistry' | 'physics' | 'earth-enquiry';
 export type OsnTier = 'kabupaten' | 'provinsi' | 'nasional-imso';
 export type OsnQuestionFormat = 'mcq' | 'short-answer';
+export type OsnShortAnswerType = 'number' | 'text';
 export type OsnTrackMode = 'osn-id' | 'imso-en' | 'bilingual';
 export type OsnMedal = 'gold' | 'silver' | 'bronze' | 'participant';
 
@@ -213,6 +214,7 @@ export interface OsnQuestion {
   category: OsnCategory;
   tier: OsnTier;
   format: OsnQuestionFormat;
+  shortAnswerType?: OsnShortAnswerType;
   topicTag: BiText;
   stem: BiText;
   visualId?: string;

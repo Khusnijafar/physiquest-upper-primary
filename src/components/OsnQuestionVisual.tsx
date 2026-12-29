@@ -476,6 +476,308 @@ export const OsnQuestionVisual: React.FC<OsnVisualProps> = ({ visualId, lang }) 
         </svg>
       );
 
+    // 13. Biology: Plant Cell vs Animal Cell Microscopic Comparison (OSN-K)
+    case 'chart-plant-vs-animal-cell':
+      return (
+        <svg viewBox="0 0 640 250" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-[#FFFDF7]">
+          <text x="320" y="24" textAnchor="middle" fill="#1D476E" fontSize="14" fontWeight="900">
+            {isId ? 'Pengamatan Mikroskop: Preparat Sel X vs. Sel Y' : 'Microscope Observation: Slide Cell X vs. Cell Y'}
+          </text>
+          {/* Cell X (Plant Cell - rigid hexagonal wall, chloroplasts, large vacuole) */}
+          <g transform="translate(46, 42)">
+            <text x="122" y="14" textAnchor="middle" fontSize="13" fontWeight="900" fill="#15803D">
+              {isId ? 'Preparat Sel X' : 'Slide Cell X'}
+            </text>
+            <rect x="20" y="24" width="204" height="148" rx="18" fill="#166534" stroke="#1F2933" strokeWidth="3" />
+            <rect x="30" y="34" width="184" height="128" rx="12" fill="#DCFCE7" stroke="#15803D" strokeWidth="2" />
+            {/* Large central vacuole */}
+            <rect x="52" y="54" width="106" height="72" rx="22" fill="#BAE6FD" stroke="#0284C7" strokeWidth="2" />
+            <text x="105" y="94" textAnchor="middle" fontSize="11" fontWeight="900" fill="#0C4A6E">
+              {isId ? 'Vakuola Besar' : 'Large Vacuole'}
+            </text>
+            {/* Nucleus */}
+            <circle cx="182" cy="76" r="19" fill="#C084FC" stroke="#6B21A8" strokeWidth="2" />
+            <text x="182" y="80" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#FFFFFF">
+              {isId ? 'Inti' : 'Nucleus'}
+            </text>
+            {/* Green chloroplasts */}
+            {[
+              [48, 44],
+              [142, 44],
+              [52, 144],
+              [122, 144],
+              [184, 128],
+            ].map(([cx, cy], idx) => (
+              <ellipse key={idx} cx={cx} cy={cy} rx="12" ry="6" fill="#22C55E" stroke="#14532D" strokeWidth="1.5" />
+            ))}
+            <text x="122" y="190" textAnchor="middle" fontSize="11" fontWeight="800" fill="#14532D">
+              {isId ? 'Dinding sel kaku + Kloroplas hijau' : 'Rigid cell wall + Green chloroplasts'}
+            </text>
+          </g>
+          {/* Divider */}
+          <line x1="320" y1="48" x2="320" y2="232" stroke="#CBD5E1" strokeWidth="2" strokeDasharray="5 5" />
+          {/* Cell Y (Animal Cell - flexible membrane, no wall, no chloroplasts) */}
+          <g transform="translate(352, 42)">
+            <text x="122" y="14" textAnchor="middle" fontSize="13" fontWeight="900" fill="#B45309">
+              {isId ? 'Preparat Sel Y' : 'Slide Cell Y'}
+            </text>
+            <ellipse cx="122" cy="98" rx="96" ry="68" fill="#FEF3C7" stroke="#D97706" strokeWidth="3" />
+            {/* Central Nucleus */}
+            <circle cx="122" cy="96" r="24" fill="#A855F7" stroke="#581C87" strokeWidth="2.2" />
+            <text x="122" y="100" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#FFFFFF">
+              {isId ? 'Inti Sel' : 'Nucleus'}
+            </text>
+            {/* Tiny mitochondria */}
+            <ellipse cx="66" cy="76" rx="13" ry="6" fill="#FB923C" stroke="#9A3412" strokeWidth="1.5" />
+            <ellipse cx="176" cy="118" rx="13" ry="6" fill="#FB923C" stroke="#9A3412" strokeWidth="1.5" />
+            <circle cx="80" cy="130" r="8" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.5" />
+            <text x="122" y="190" textAnchor="middle" fontSize="11" fontWeight="800" fill="#9A3412">
+              {isId ? 'Membran lentur • Tanpa dinding sel/kloroplas' : 'Flexible membrane • No cell wall/chloroplasts'}
+            </text>
+          </g>
+        </svg>
+      );
+
+    // 14. Chemistry: 0-14 pH Scale & Household Acid-Base Spectrum (OSN-K)
+    case 'chart-ph-scale':
+      return (
+        <svg viewBox="0 0 640 230" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-[#FFFDF7]">
+          <text x="320" y="24" textAnchor="middle" fill="#1D476E" fontSize="14" fontWeight="900">
+            {isId ? 'Skala pH Larutan Asam (0–6), Netral (7), dan Basa (8–14)' : 'pH Scale: Acidic (0–6), Neutral (7), and Alkaline/Base (8–14)'}
+          </text>
+          {/* 15 pH tiles (0..14) */}
+          {[
+            '#DC2626', '#EF4444', '#F97316', '#FB923C', '#F59E0B', '#FACC15', '#A3E635',
+            '#22C55E',
+            '#14B8A6', '#06B6D4', '#0EA5E9', '#2563EB', '#4F46E5', '#7C3AED', '#6B21A8',
+          ].map((col, idx) => {
+            const x = 35 + idx * 38;
+            return (
+              <g key={idx}>
+                <rect x={x} y="64" width="36" height="44" rx="6" fill={col} stroke="#1F2933" strokeWidth="1.8" />
+                <text x={x + 18} y="91" textAnchor="middle" fontSize="12.5" fontWeight="900" fill={idx >= 4 && idx <= 6 ? '#1F2933' : '#FFFFFF'}>
+                  {idx}
+                </text>
+              </g>
+            );
+          })}
+          {/* Region brackets */}
+          <text x="168" y="54" textAnchor="middle" fontSize="12" fontWeight="900" fill="#DC2626">
+            ← {isId ? 'ASAM KUAT — ASAM LEMAH' : 'STRONG ACID — WEAK ACID'}
+          </text>
+          <text x="319" y="54" textAnchor="middle" fontSize="12" fontWeight="900" fill="#15803D">
+            {isId ? 'NETRAL' : 'NEUTRAL'}
+          </text>
+          <text x="476" y="54" textAnchor="middle" fontSize="12" fontWeight="900" fill="#1D4ED8">
+            {isId ? 'BASA LEMAH — BASA KUAT' : 'WEAK BASE — STRONG BASE'} →
+          </text>
+          {/* Example cards underneath */}
+          {[
+            { x: 92, p: 'pH 1–2', t: isId ? 'Asam Lambung (HCl)' : 'Stomach Acid (HCl)', bg: '#FEE2E2', b: '#DC2626' },
+            { x: 244, p: 'pH 3', t: isId ? 'Cuka & Jeruk' : 'Vinegar & Lemon', bg: '#FFEDD5', b: '#EA580C' },
+            { x: 374, p: 'pH 7', t: isId ? 'Air Murni' : 'Pure Water', bg: '#DCFCE7', b: '#15803D' },
+            { x: 528, p: 'pH 9–10', t: isId ? 'Antasida / Obat Maag' : 'Antacid Medicine', bg: '#DBEAFE', b: '#2563EB' },
+          ].map((ex) => (
+            <g key={ex.t}>
+              <rect x={ex.x - 66} y="136" width="132" height="56" rx="12" fill={ex.bg} stroke={ex.b} strokeWidth="2.2" />
+              <text x={ex.x} y="158" textAnchor="middle" fontSize="12" fontWeight="900" fill="#1F2933">{ex.p}</text>
+              <text x={ex.x} y="177" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#334155">{ex.t}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    // 15. Biology: 4-Chamber Human Heart Wall Thickness (OSN-K)
+    case 'chart-blood-heart':
+      return (
+        <svg viewBox="0 0 640 250" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-[#FFFDF7]">
+          <text x="320" y="24" textAnchor="middle" fill="#1D476E" fontSize="14" fontWeight="900">
+            {isId ? 'Penampang 4 Ruang Jantung Manusia (Perhatikan Tebal Otot!)' : '4-Chamber Human Heart Cross-Section (Watch Wall Thickness!)'}
+          </text>
+          {/* Heart chambers box */}
+          {/* Right Atrium (viewer's left) */}
+          <rect x="198" y="54" width="114" height="66" rx="16" fill="#BFDBFE" stroke="#1D4ED8" strokeWidth="3.5" />
+          <text x="255" y="84" textAnchor="middle" fontSize="12" fontWeight="900" fill="#1E3A8A">
+            {isId ? '1. Serambi Kanan' : '1. Right Atrium'}
+          </text>
+          <text x="255" y="102" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#1E40AF">
+            {isId ? 'Darah kaya CO₂' : 'CO₂-rich blood'}
+          </text>
+          {/* Left Atrium (viewer's right) */}
+          <rect x="328" y="54" width="114" height="66" rx="16" fill="#FECACA" stroke="#DC2626" strokeWidth="3.5" />
+          <text x="385" y="84" textAnchor="middle" fontSize="12" fontWeight="900" fill="#7F1D1D">
+            {isId ? '3. Serambi Kiri' : '3. Left Atrium'}
+          </text>
+          <text x="385" y="102" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#991B1B">
+            {isId ? 'Darah kaya O₂' : 'O₂-rich blood'}
+          </text>
+          {/* Right Ventricle (medium muscle wall) */}
+          <rect x="198" y="130" width="114" height="84" rx="18" fill="#93C5FD" stroke="#1E40AF" strokeWidth="5.5" />
+          <text x="255" y="168" textAnchor="middle" fontSize="12" fontWeight="900" fill="#1E3A8A">
+            {isId ? '2. Bilik Kanan' : '2. Right Ventricle'}
+          </text>
+          <text x="255" y="188" textAnchor="middle" fontSize="10" fontWeight="800" fill="#1E3A8A">
+            ➜ {isId ? 'Ke Paru-Paru' : 'To Lungs'}
+          </text>
+          {/* Left Ventricle (EXTRA THICK muscular wall!) */}
+          <rect x="328" y="130" width="118" height="86" rx="18" fill="#FCA5A5" stroke="#991B1B" strokeWidth="11" />
+          <text x="387" y="168" textAnchor="middle" fontSize="12" fontWeight="900" fill="#7F1D1D">
+            {isId ? '4. Bilik Kiri' : '4. Left Ventricle'}
+          </text>
+          <text x="387" y="188" textAnchor="middle" fontSize="10" fontWeight="900" fill="#7F1D1D">
+            ➜ {isId ? 'Seluruh Tubuh!' : 'Whole Body!'}
+          </text>
+          {/* Callout pointing to thick wall */}
+          <line x1="454" y1="176" x2="500" y2="176" stroke="#991B1B" strokeWidth="2.5" />
+          <rect x="500" y="150" width="124" height="52" rx="12" fill="#FEF08A" stroke="#B45309" strokeWidth="2.2" />
+          <text x="562" y="172" textAnchor="middle" fontSize="11" fontWeight="900" fill="#92400E">
+            {isId ? 'Dinding Otot' : 'Thickest Muscle'}
+          </text>
+          <text x="562" y="190" textAnchor="middle" fontSize="11" fontWeight="900" fill="#DC2626">
+            {isId ? 'PALING TEBAL!' : 'WALL OF ALL!'}
+          </text>
+          {/* Left label */}
+          <rect x="20" y="150" width="152" height="46" rx="12" fill="#E0F2FE" stroke="#0284C7" strokeWidth="2" />
+          <text x="96" y="170" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#0C4A6E">
+            {isId ? 'Otot sedang' : 'Medium muscle wall'}
+          </text>
+          <text x="96" y="186" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0369A1">
+            {isId ? '(jarak dekat ke paru)' : '(short trip to lungs)'}
+          </text>
+        </svg>
+      );
+
+    // 16. Biology: Complete vs Incomplete Metamorphosis (Nymph / Nimfa short-answer!)
+    case 'chart-metamorphosis':
+      return (
+        <svg viewBox="0 0 640 240" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-[#FFFDF7]">
+          <text x="320" y="24" textAnchor="middle" fill="#1D476E" fontSize="14" fontWeight="900">
+            {isId ? 'Perbandingan Metamorfosis Sempurna vs. Tidak Sempurna' : 'Complete vs. Incomplete Insect Metamorphosis'}
+          </text>
+          {/* Row 1: Complete (Butterfly) */}
+          <text x="36" y="64" fontSize="12" fontWeight="900" fill="#15803D">
+            🦋 {isId ? 'Sempurna (Kupu-kupu / Nyamuk): 4 Tahap' : 'Complete (Butterfly / Mosquito): 4 Stages'}
+          </text>
+          {[
+            { x: 36, t: isId ? '1. Telur' : '1. Egg', bg: '#FEF9C3' },
+            { x: 184, t: isId ? '2. Larva / Ulat' : '2. Larva', bg: '#DCFCE7' },
+            { x: 332, t: isId ? '3. Pupa / Kepompong' : '3. Pupa', bg: '#E0F2FE' },
+            { x: 484, t: isId ? '4. Imago (Dewasa)' : '4. Adult', bg: '#EDE9FE' },
+          ].map((s, i) => (
+            <g key={s.t}>
+              <rect x={s.x} y="74" width="124" height="36" rx="10" fill={s.bg} stroke="#1F2933" strokeWidth="2" />
+              <text x={s.x + 62} y="96" textAnchor="middle" fontSize="11.5" fontWeight="900" fill="#1F2933">{s.t}</text>
+              {i < 3 && <text x={s.x + 136} y="97" textAnchor="middle" fontSize="16" fontWeight="900" fill="#15803D">→</text>}
+            </g>
+          ))}
+          {/* Row 2: Incomplete (Grasshopper / Cockroach) */}
+          <text x="36" y="150" fontSize="12" fontWeight="900" fill="#B45309">
+            🦗 {isId ? 'Tidak Sempurna (Belalang / Kecoak): 3 Tahap (Tanpa Pupa!)' : 'Incomplete (Grasshopper / Cockroach): 3 Stages (No Pupa!)'}
+          </text>
+          <rect x="64" y="162" width="144" height="44" rx="12" fill="#FEF9C3" stroke="#1F2933" strokeWidth="2.2" />
+          <text x="136" y="189" textAnchor="middle" fontSize="12.5" fontWeight="900" fill="#1F2933">
+            {isId ? '1. Telur' : '1. Egg'}
+          </text>
+          <text x="230" y="190" textAnchor="middle" fontSize="20" fontWeight="900" fill="#EA580C">→</text>
+          <rect x="252" y="160" width="152" height="48" rx="12" fill="#FEE2E2" stroke="#DC2626" strokeWidth="3" strokeDasharray="6 3" />
+          <text x="328" y="182" textAnchor="middle" fontSize="12.5" fontWeight="900" fill="#991B1B">
+            {isId ? '2. TAHAP X = ?' : '2. STAGE X = ?'}
+          </text>
+          <text x="328" y="198" textAnchor="middle" fontSize="10" fontWeight="800" fill="#7F1D1D">
+            {isId ? '(Mirip induk, belum bersayap penuh)' : '(Looks like mini adult)'}
+          </text>
+          <text x="426" y="190" textAnchor="middle" fontSize="20" fontWeight="900" fill="#EA580C">→</text>
+          <rect x="448" y="162" width="148" height="44" rx="12" fill="#FFF0DB" stroke="#EA580C" strokeWidth="2.2" />
+          <text x="522" y="189" textAnchor="middle" fontSize="12.5" fontWeight="900" fill="#9A3412">
+            {isId ? '3. Imago (Dewasa)' : '3. Adult (Imago)'}
+          </text>
+        </svg>
+      );
+
+    // 17. Chemistry: Simple Distillation Apparatus (Pemisahan Air Murni dari Air Laut)
+    case 'chart-distillation':
+      return (
+        <svg viewBox="0 0 640 245" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-[#FFFDF7]">
+          <text x="320" y="24" textAnchor="middle" fill="#1D476E" fontSize="14" fontWeight="900">
+            {isId ? 'Rangkaian Alat Pemisahan Air Murni dari Air Garam (Beda Titik Didih)' : 'Apparatus Separating Pure Water from Saltwater (Boiling Point Method)'}
+          </text>
+          {/* Heat flame under flask */}
+          <path d="M120,214 Q130,192 140,214 Q130,222 120,214 Z" fill="#F97316" stroke="#DC2626" strokeWidth="1.8" />
+          <text x="130" y="232" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#C2410C">
+            {isId ? 'Pemanas (100°C)' : 'Burner (100°C)'}
+          </text>
+          {/* Boiling flask */}
+          <circle cx="130" cy="160" r="40" fill="#BAE6FD" stroke="#1F2933" strokeWidth="2.5" />
+          <rect x="118" y="92" width="24" height="34" fill="#E0F2FE" stroke="#1F2933" strokeWidth="2.5" />
+          <text x="130" y="164" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#0C4A6E">
+            {isId ? 'Air + Garam' : 'Saltwater'}
+          </text>
+          <text x="130" y="179" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#0369A1">
+            {isId ? '(Garam tertinggal)' : '(Salt stays)'}
+          </text>
+          {/* Vapor tube up & angled down through condenser */}
+          <polyline points="130,92 130,68 212,68 442,138" fill="none" stroke="#64748B" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+          <polyline points="130,92 130,68 212,68 442,138" fill="none" stroke="#E0F2FE" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Condenser cooling jacket */}
+          <polygon points="240,66 416,120 406,144 230,90" fill="#38BDF8" fillOpacity="0.45" stroke="#0284C7" strokeWidth="2.5" />
+          <text x="330" y="76" textAnchor="middle" fontSize="11.5" fontWeight="900" fill="#0369A1">
+            ❄️ {isId ? 'Kondensor Pendingin (Uap → Cair)' : 'Cooling Condenser (Steam → Liquid)'}
+          </text>
+          {/* Receiving Erlenmeyer flask */}
+          <polygon points="462,140 486,140 510,206 438,206" fill="#E0F2FE" stroke="#1F2933" strokeWidth="2.5" />
+          <polygon points="446,184 502,184 510,206 438,206" fill="#38BDF8" fillOpacity="0.7" />
+          <circle cx="474" cy="158" r="3.5" fill="#0284C7" />
+          <circle cx="474" cy="172" r="3.5" fill="#0284C7" />
+          <rect x="444" y="212" width="160" height="24" rx="10" fill="#DCFCE7" stroke="#15803D" strokeWidth="1.8" />
+          <text x="524" y="228" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#14532D">
+            💧 {isId ? 'Destilat (Air Tawar Murni)' : 'Pure Water Distillate'}
+          </text>
+        </svg>
+      );
+
+    // 18. Biology: Trophic Energy Pyramid (10% Rule: 10,000 -> 1,000 -> 100 -> 10 kcal)
+    case 'chart-energy-pyramid':
+      return (
+        <svg viewBox="0 0 640 250" className="w-full h-auto rounded-2xl border-2 border-[#1F2933] bg-[#FFFDF7]">
+          <text x="320" y="24" textAnchor="middle" fill="#1D476E" fontSize="14" fontWeight="900">
+            {isId ? 'Piramida Energi Ekosistem (Aturan 10% Transfer Energi Trofik)' : 'Ecosystem Energy Pyramid (10% Trophic Energy Transfer Law)'}
+          </text>
+          {/* Level 4 (Top): Consumer III */}
+          <polygon points="274,44 366,44 398,86 242,86" fill="#EDE9FE" stroke="#6D28D9" strokeWidth="2.5" />
+          <text x="320" y="70" textAnchor="middle" fontSize="11" fontWeight="900" fill="#4C1D95">
+            🦅 {isId ? 'Konsumen III: 10 kkal' : 'Consumer III: 10 kcal'}
+          </text>
+          {/* Level 3: Consumer II = ? */}
+          <polygon points="242,86 398,86 438,132 202,132" fill="#FEF08A" stroke="#DC2626" strokeWidth="3" />
+          <text x="320" y="114" textAnchor="middle" fontSize="12.5" fontWeight="900" fill="#991B1B">
+            🐸 {isId ? 'Konsumen II: ? kkal' : 'Consumer II: ? kcal'}
+          </text>
+          {/* Level 2: Consumer I */}
+          <polygon points="202,132 438,132 480,178 160,178" fill="#BBF7D0" stroke="#15803D" strokeWidth="2.5" />
+          <text x="320" y="160" textAnchor="middle" fontSize="12" fontWeight="900" fill="#14532D">
+            🦗 {isId ? 'Konsumen I (Herbivora): 1.000 kkal' : 'Consumer I (Herbivores): 1,000 kcal'}
+          </text>
+          {/* Level 1 (Base): Producers */}
+          <polygon points="160,178 480,178 524,226 116,226" fill="#4ADE80" stroke="#14532D" strokeWidth="2.5" />
+          <text x="320" y="207" textAnchor="middle" fontSize="12.5" fontWeight="900" fill="#052E16">
+            🌾 {isId ? 'Produsen (Tumbuhan Hijau): 10.000 kkal' : 'Producers (Green Plants): 10,000 kcal'}
+          </text>
+          {/* Side annotation: 90% heat loss */}
+          <text x="562" y="138" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#EA580C">
+            {isId ? '90% hilang' : '90% lost'}
+          </text>
+          <text x="562" y="154" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#EA580C">
+            {isId ? 'sbg panas' : 'as heat'}
+          </text>
+          <text x="76" y="138" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#15803D">
+            {isId ? 'Hanya 10%' : 'Only 10%'}
+          </text>
+          <text x="76" y="154" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#15803D">
+            {isId ? 'naik level!' : 'moves up!'}
+          </text>
+        </svg>
+      );
+
     default:
       return null;
   }

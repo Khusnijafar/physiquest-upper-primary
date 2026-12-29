@@ -179,7 +179,7 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                   🏅 BARU! Arena Olimpiade OSN & IMSO
                 </span>
                 <span className="px-3 py-1 rounded-full bg-white/15 text-[#FEF08A] font-fun font-bold text-xs">
-                  Skor Resmi +4 / −1 / 0 • Timer CBT • 30 Soal HOTS
+                  Skor Resmi +4 / −1 / 0 • 45 Soal Seimbang (Biologi • Kimia • Fisika • Bumi)
                 </span>
                 {progress.osnBestScore && (
                   <span className="px-2.5 py-0.5 rounded-full bg-[#3A7D34] text-white font-fun font-bold text-xs">
@@ -201,8 +201,8 @@ export const TestArenaView: React.FC<TestArenaViewProps> = ({
                 <Bi
                   lang={lang}
                   text={{
-                    en: 'Master 30 HOTS Olympiad problems with 12 SVG science charts, data tables, 8 numeric short-answer calculations, "Flag / Unsure" CBT map, and 3-step Coach solutions!',
-                    id: 'Latihan 30 soal HOTS olimpiade (Kabupaten, Provinsi, Nasional/IMSO) lengkap 12 grafik SVG, tabel data, 8 isian singkat hitung, tombol Ragu-Ragu, dan pembahasan 3 langkah!',
+                    en: 'Master 45 balanced OSN IPA & IMSO questions (Biology 40%, Physics 31%, Chemistry 18%, Earth 11%) with 18 SVG charts, 13 data tables, 14 short answers, domain drills & 3-step Coach solutions!',
+                    id: 'Latihan 45 soal HOTS seimbang standar OSN 2025 (Biologi 40%, Fisika 31%, Kimia 18%, Bumi 11%) lengkap 18 grafik SVG, 13 tabel data, 14 isian singkat, filter bidang & pembahasan 3 langkah!',
                   }}
                   idClassName="text-xs italic text-[#E0F2FE] mt-1"
                 />
